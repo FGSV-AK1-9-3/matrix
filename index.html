@@ -135,7 +135,7 @@
             data-bs-target="#tab-donate"
             type="button"
           >
-            <i class="bi bi-send me-1"></i>Daten spenden
+            <i class="bi bi-graph-up me-1"></i>Auswertung
           </button>
         </li>
       </ul>
@@ -151,7 +151,12 @@
         <h5 class="mt-3 mb-0" id="stepTitle">Grunddaten</h5>
       </div>
 
-      <form class="mt-4" id="matrixForm">
+      <form class="mt-4" id="matrixForm" novalidate>
+        <div
+          class="alert alert-danger d-none"
+          role="alert"
+          id="stepAlert"
+        ></div>
         <div class="tab-content">
           <!-- GRUNDDATEN -->
           <div class="tab-pane fade show active" id="tab-grunddaten">
@@ -163,23 +168,27 @@
                     for="grunddaten_personenzahl"
                   >
                     Personenzahl
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Personenzahl"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Erwartete Anzahl der gleichzeitig maximal anwesenden Personen auf dem Veranstaltungsgelände."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <input
                     id="grunddaten_personenzahl"
                     name="grunddaten_personenzahl"
                     class="form-control"
                     type="number"
-                    min="0"
+                    min="1"
                     max="1000000"
                     step="1"
-                    value="0"
+                    inputmode="numeric"
+                    placeholder="z. B. 2000"
                     required
                   />
                 </div>
@@ -199,13 +208,16 @@
                     class="form-label required"
                     for="veranstaltungsgelaende_flaechenverhaeltnis"
                     >Flächenverhältnis
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Flächenverhältnis"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Verhältnis der für Besuchende zugänglichen Fläche auf dem Veranstaltungsgelände zur erwarteten Besucherzahl."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="veranstaltungsgelaende_flaechenverhaeltnis"
@@ -231,13 +243,16 @@
                     class="form-label required"
                     for="veranstaltungsgelaende_verkehrsstaerke"
                     >Personenverkehrsstärke (qs)
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Personenverkehrsstärke (qs)"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Verkehrsstärke: Anzahl der Verkehrselemente eines Verkehrsstromes je Zeiteinheit an einem Querschnitt einer Strecke oder an einem Knotenpunkt."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="veranstaltungsgelaende_verkehrsstaerke"
@@ -268,13 +283,16 @@
                     class="form-label required"
                     for="veranstaltungsgelaende_stoerungen"
                     >Störungen auf Flucht‑ und Rettungswegen
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Störungen auf Flucht‑ und Rettungswegen"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Störungen durch z. B. gegenläufige Ströme, parallele Nutzungen oder Änderungen im Veranstaltungsverlauf, die Flucht- und Rettungswege beeinträchtigen können."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="veranstaltungsgelaende_stoerungen"
@@ -300,13 +318,16 @@
                     class="form-label required"
                     for="veranstaltungsgelaende_wegfuehrung"
                     >Wegführung
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Wegführung"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Topographische Gegebenheiten: Verteilung, Beschaffenheit und Zugänglichkeit von Teilflächen und Örtlichkeiten auf dem Veranstaltungsgelände, die eine übersichtliche oder unübersichtliche Orientierung bedingen."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="veranstaltungsgelaende_wegfuehrung"
@@ -332,13 +353,16 @@
                     class="form-label required"
                     for="veranstaltungsgelaende_einlass_auslass"
                     >Einlass / Auslass
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Einlass / Auslass"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Einlass: Vorgang zur Gewährung einer geordneten Anreise zu den Publikumsflächen. Auslass: Vorgang zur Gewährung einer geordneten Abreise von den Publikumsflächen."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="veranstaltungsgelaende_einlass_auslass"
@@ -370,13 +394,16 @@
                 <div class="col-md-6">
                   <label class="form-label required" for="gestalt_grundform"
                     >Grundform der Veranstaltungsfläche
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Grundform der Veranstaltungsfläche"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Gestalt: Räumliche Anordnung von Szenen- und Publikumsfläche auf dem Veranstaltungsgelände."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select id="gestalt_grundform" class="form-select" required>
                     <option value="">Bitte wählen…</option>
@@ -417,13 +444,16 @@
                     for="beschaffenheit_entlastungsflaechen"
                   >
                     Möglichkeit zur Einrichtung von Entlastungsflächen
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Möglichkeit zur Einrichtung von Entlastungsflächen"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Entlastungsflächen: Bereiche des Veranstaltungsgeländes und des angrenzenden Verkehrsraums, die zusätzlichen Platz für die Verteilung von Besuchenden bieten."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="beschaffenheit_entlastungsflaechen"
@@ -449,13 +479,16 @@
                     for="beschaffenheit_befestigung"
                   >
                     Befestigter Grund mit befahrbaren Wegen
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Befestigter Grund mit befahrbaren Wegen"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Beschaffenheit: Eigenschaften des Veranstaltungsgeländes, die für die Nutzbarkeit der Veranstaltung über den Veranstaltungsverlauf relevant sind (Untergrund, Zugänglichkeit, Befahrbarkeit)."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="beschaffenheit_befestigung"
@@ -481,13 +514,16 @@
                     for="beschaffenheit_wetterlage"
                   >
                     Wetterlage
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Wetterlage"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
-                      title="Beschaffenheit: Einfluss von Regen, Wind, Bodenbeschaffenheit u. Ä. auf die Nutzbarkeit des Veranstaltungsgeländes."
-                      >?</span
+                      title="Beschaffenheit: Einfluss von Regen, Wind, Bodenbeschaffenheit u. Ä. auf die Nutzbarkeit des Veranstaltungsgeländes."
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="beschaffenheit_wetterlage"
@@ -522,13 +558,16 @@
                     class="form-label required"
                     for="veranstaltungsverlauf_einlasskontrolle"
                     >Einlasskontrolle
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Einlasskontrolle"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Einlasskontrollstelle: Örtlichkeit der Kontrolle anreisender Personen auf Einlassberechtigung oder mitgebrachte Gegenstände."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="veranstaltungsverlauf_einlasskontrolle"
@@ -553,13 +592,16 @@
                     class="form-label required"
                     for="veranstaltungsverlauf_zuablauf"
                     >Zu‑ und Ablauf bei Ein‑/Auslass
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Zu‑ und Ablauf bei Ein‑/Auslass"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Einlasszeit: Zeitraum, in dem die Besuchenden Zugang zum Veranstaltungsgelände erhalten. Der Zu- und Ablauf beschreibt den zeitlichen Verlauf von An- und Abreise."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="veranstaltungsverlauf_zuablauf"
@@ -583,13 +625,16 @@
                     class="form-label required"
                     for="veranstaltungsverlauf_attraktionen"
                     >Attraktionen / Bühnen
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Attraktionen / Bühnen"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Attraktion: Angebot im Veranstaltungsverlauf oder Örtlichkeit auf dem Veranstaltungsgelände, das oder die einen größeren Anteil der Besuchenden anzieht."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="veranstaltungsverlauf_attraktionen"
@@ -623,13 +668,16 @@
                     class="form-label required"
                     for="wiederkehrende_veranstaltung_erfahrung"
                     >Erfahrung der Veranstaltenden
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Erfahrung der Veranstaltenden"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Erfahrung (der Veranstaltenden): Aus Wahrnehmen und Lernen erworbene Befähigung der Veranstaltenden und der eingesetzten Beschäftigten zur Planung und Umsetzung der Veranstaltung."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="wiederkehrende_veranstaltung_erfahrung"
@@ -660,13 +708,16 @@
                     class="form-label required"
                     for="wiederkehrende_veranstaltung_stoerungen"
                     >Historische Störungen
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Historische Störungen"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Wiederkehrende Veranstaltung: Mit vergleichbarem Veranstaltungsverlauf bereits durchgeführte Veranstaltung. Historische Störungen beziehen sich auf dokumentierte Vorfälle früherer Veranstaltungen."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="wiederkehrende_veranstaltung_stoerungen"
@@ -702,13 +753,16 @@
                     class="form-label required"
                     for="besuchendenverhalten_ort_ablauf"
                     >Ortskenntnis & Ablaufkenntnis
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Ortskenntnis & Ablaufkenntnis"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Ortskunde: Kenntnis der Besuchenden zum Veranstaltungsgelände sowie zur räumlichen Verteilung der Bewegungsflächen und Angebote."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="besuchendenverhalten_ort_ablauf"
@@ -735,13 +789,16 @@
                     class="form-label required"
                     for="besuchendenverhalten_involvement"
                     >Involvement (Bindung/Engagement)
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Involvement (Bindung/Engagement)"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
                       title="Involvement: Grad der Bereitschaft, Inhalte und Ideen einer Veranstaltung als die eigenen und das Miteinander auf einer Veranstaltung als erstrebenswerte Gemeinschaft zu betrachten."
-                      >?</span
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="besuchendenverhalten_involvement"
@@ -765,13 +822,16 @@
                     class="form-label required"
                     for="besuchendenverhalten_soziale_gruppen"
                     >Besondere soziale Gruppen
-                    <span
+                    <button
+                      type="button"
                       class="help-icon"
+                      aria-label="Hilfe: Besondere soziale Gruppen"
                       data-bs-toggle="tooltip"
                       data-bs-placement="top"
-                      title="Besuchendenverhalten: Prognosen zu Merkmalen und Verhaltensweisen der Besuchenden, insbesondere bei besonderen sozialen Gruppen (z. B. Jugendgruppen, Senior:innen, Familien), die die durchschnittliche Bewegungsgeschwindigkeit verändern können."
-                      >?</span
+                      title="Besuchendenverhalten: Prognosen zu Merkmalen und Verhaltensweisen der Besuchenden, insbesondere bei besonderen sozialen Gruppen (z. B. Jugendgruppen, Senior:innen, Familien), die die durchschnittliche Bewegungsgeschwindigkeit verändern können."
                     >
+                      ?
+                    </button>
                   </label>
                   <select
                     id="besuchendenverhalten_soziale_gruppen"
@@ -807,26 +867,27 @@
                   style="font-size: 3rem"
                 ></i>
                 <h3 class="mt-3 mb-2" style="font-weight: 800">
-                  Daten spenden
+                  Auswertung anzeigen
                 </h3>
-                <p class="”result-sub" mb-4”>
-                  Mit einem Klick auf „Absenden” übermitteln Sie Ihre
-                  anonymisierten Angaben zur wissenschaftlichen Auswertung.
-                  <br />
-                  <br />
-                  Im Anschluss sehen Sie eine
+                <p class="result-sub mb-4">
+                  Mit einem Klick auf „Auswertung anzeigen“ sehen Sie eine
                   <b>interaktive Auswertung</b>, die
                   <b
                     >Ihre Veranstaltung im Vergleich zu bereits vorhandenen
                     Daten einordnet</b
                   >.
+                  <br />
+                  <br />
+                  Dabei werden keine Daten übermittelt. Auf der Ergebnisseite
+                  können Sie Ihre anonymisierten Angaben anschließend
+                  <b>freiwillig</b> zur wissenschaftlichen Auswertung spenden.
                 </p>
                 <button
                   class="btn btn-primary btn-lg w-100"
                   type="submit"
                   id="submitBtn"
                 >
-                  <i class="bi bi-check2-circle me-2"></i>Absenden
+                  <i class="bi bi-check2-circle me-2"></i>Auswertung anzeigen
                 </button>
               </div>
             </div>
@@ -858,32 +919,41 @@
       </form>
     </div>
 
-    <!-- Modal Fehlende Angaben -->
+    <!-- Modal Zurücksetzen -->
     <div
       class="modal fade"
-      id="validationModal"
+      id="resetModal"
       tabindex="-1"
-      aria-labelledby="validationModalLabel"
+      aria-labelledby="resetModalLabel"
       aria-hidden="true"
     >
-      <div class="modal-dialog">
+      <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="validationModalLabel">
-              Es fehlen Angaben
+            <h5 class="modal-title" id="resetModalLabel">
+              Formular zurücksetzen?
             </h5>
             <button
+              type="button"
               class="btn-close"
               data-bs-dismiss="modal"
               aria-label="Schließen"
             ></button>
           </div>
           <div class="modal-body">
-            Bitte treffen Sie zunächst in allen Pflichtfeldern eine Auswahl:
-            <ul class="missing-list mt-3" id="missingList"></ul>
+            Alle bisher eingegebenen Angaben gehen verloren.
           </div>
           <div class="modal-footer">
-            <button class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Abbrechen
+            </button>
+            <button type="button" class="btn btn-danger" id="confirmResetBtn">
+              Zurücksetzen
+            </button>
           </div>
         </div>
       </div>
@@ -926,6 +996,11 @@
         const form = document.getElementById('matrixForm');
         const nextStepBtn = document.getElementById('nextStepBtn');
         const prevStepBtn = document.getElementById('prevStepBtn');
+        const stepAlert = document.getElementById('stepAlert');
+
+        const MAX_PERSONS = 1000000;
+        const REQUIRED = 'select[required], input[required]';
+        const TAB_SELECTOR = '#mainTabs button[data-bs-toggle="tab"]';
 
         // ── Helpers ──────────────────────────────────────────────────────────────
         function getById(id) {
@@ -982,55 +1057,118 @@
           'besuchendenverhalten_soziale_gruppen',
         ];
 
-        // ── Validation ────────────────────────────────────────────────────────────
-        function getMissingFields() {
-          return queryAll('select[required], input[required]').filter((el) => {
-            if (el.type === 'number') {
-              const n = parseFloat(el.value);
-              return !Number.isFinite(n) || n <= 0 || !Number.isInteger(n);
-            }
-            return !el.value;
-          });
+        // ── Validation (single source of truth) ───────────────────────────────────
+        // Returns an error message, or '' when the field is valid.
+        function errorMessage(el) {
+          if (el.type === 'number') {
+            const raw = el.value.trim();
+            if (raw === '')
+              return 'Bitte geben Sie die erwartete Personenzahl an.';
+            const n = Number(raw);
+            if (!Number.isInteger(n) || n < 1)
+              return 'Bitte geben Sie eine ganze Zahl größer 0 an.';
+            if (n > MAX_PERSONS)
+              return `Bitte geben Sie höchstens ${MAX_PERSONS.toLocaleString('de-DE')} Personen an.`;
+            return '';
+          }
+          return el.value ? '' : 'Bitte wählen Sie eine Antwort.';
         }
 
-        function allRequiredFilled() {
-          return getMissingFields().length === 0;
+        const missingIn = (root = document) =>
+          queryAll(REQUIRED, root).filter((el) => errorMessage(el) !== '');
+
+        // The control the user actually interacts with (custom dropdown trigger
+        // for selects, the input itself otherwise).
+        const controlOf = (el) =>
+          el.closest('.cs')?.querySelector('.cs-trigger') || el;
+
+        // Shows or clears the inline error message below a field.
+        function setError(el, msg) {
+          const id = `${el.id}-error`;
+          let box = getById(id);
+          const control = controlOf(el);
+          if (!msg) {
+            box?.remove();
+            control.removeAttribute('aria-invalid');
+            control.removeAttribute('aria-describedby');
+            return;
+          }
+          if (!box) {
+            box = document.createElement('div');
+            box.id = id;
+            box.className = 'field-error';
+            (el.closest('.cs') || el).after(box);
+          }
+          box.textContent = msg;
+          control.setAttribute('aria-invalid', 'true');
+          control.setAttribute('aria-describedby', id);
         }
 
-        function showMissingModal(missing) {
-          const list = getById('missingList');
-          list.innerHTML = '';
+        function validateField(el) {
+          const msg = errorMessage(el);
+          el.classList.remove('is-valid', 'is-invalid');
+          el.classList.add(msg ? 'is-invalid' : 'is-valid');
+          setError(el, msg);
+          return msg === '';
+        }
+
+        function clearAlert() {
+          stepAlert.classList.add('d-none');
+          stepAlert.textContent = '';
+        }
+
+        // Highlights missing fields in place, announces a summary above the
+        // form and moves focus to the first problem.
+        function showMissing(missing, intro) {
           missing.forEach((el) => {
-            const lbl =
-              document.querySelector(`label[for="${el.id}"]`)?.innerText ||
-              el.id;
-            const entry = document.createElement('li');
-            entry.textContent = lbl.replace('*', '').trim();
-            list.appendChild(entry);
+            el.classList.remove('is-valid');
+            el.classList.add('is-invalid');
+            setError(el, errorMessage(el));
           });
-          new bootstrap.Modal(getById('validationModal')).show();
+          stepAlert.textContent =
+            intro ||
+            (missing.length === 1
+              ? 'Bitte ergänzen Sie die markierte Pflichtangabe.'
+              : `Bitte ergänzen Sie die ${missing.length} markierten Pflichtangaben.`);
+          stepAlert.classList.remove('d-none');
+
+          const control = controlOf(missing[0]);
+          if (missing[0].closest('.tab-pane')?.classList.contains('active')) {
+            control.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            control.focus({ preventScroll: true });
+          }
+        }
+
+        // Switches to the first step that has missing fields, then highlights them.
+        function revealMissing(missing) {
+          const pane = missing[0].closest('.tab-pane');
+          const inPane = missing.filter(
+            (el) => el.closest('.tab-pane') === pane,
+          );
+          if (pane.classList.contains('active')) {
+            showMissing(inPane);
+            return;
+          }
+          const tab = queryAll(TAB_SELECTOR).find(
+            (t) => t.getAttribute('data-bs-target') === `#${pane.id}`,
+          );
+          tab.addEventListener('shown.bs.tab', () => showMissing(inPane), {
+            once: true,
+          });
+          new bootstrap.Tab(tab).show();
         }
 
         // ── Progress & tab indicators ─────────────────────────────────────────────
         function updateTabIndicators() {
-          queryAll('#mainTabs button[data-bs-toggle="tab"]').forEach((tab) => {
+          queryAll(TAB_SELECTOR).forEach((tab) => {
             const targetId = tab
               .getAttribute('data-bs-target')
               .replace('#', '');
             const pane = getById(targetId);
             if (!pane) return;
-            const required = queryAll(
-              'select[required], input[required]',
-              pane,
-            );
-            if (required.length === 0) return; // skip donate tab
-            const hasMissing = required.some(
-              (el) =>
-                !el.value ||
-                (el.type === 'number' &&
-                  (parseFloat(el.value) <= 0 ||
-                    !Number.isInteger(parseFloat(el.value)))),
-            );
+            const required = queryAll(REQUIRED, pane);
+            if (required.length === 0) return; // skip last step
+            const hasMissing = missingIn(pane).length > 0;
             tab.classList.toggle('tab-missing', hasMissing);
             tab.classList.toggle('tab-complete', !hasMissing);
           });
@@ -1040,8 +1178,9 @@
           updateNextStepVisibility();
           updateTabIndicators();
         }
+
         function updateMobileStepper() {
-          const tabs = queryAll('#mainTabs button[data-bs-toggle="tab"]');
+          const tabs = queryAll(TAB_SELECTOR);
 
           let activeIndex = tabs.findIndex((tab) =>
             tab.classList.contains('active'),
@@ -1084,59 +1223,61 @@
 
         // ── Next-step button ──────────────────────────────────────────────────────
         function updateNextStepVisibility() {
-          const tabs = queryAll('#mainTabs button[data-bs-toggle="tab"]');
+          const tabs = queryAll(TAB_SELECTOR);
           const activeIndex = tabs.findIndex((tab) =>
             tab.classList.contains('active'),
           );
-          // Hide "Next step" only when on the very last tab (Daten spenden)
+          // Hide "Next step" only when on the very last tab
           const onLastTab = activeIndex === tabs.length - 1;
           nextStepBtn.classList.toggle('d-none', onLastTab);
         }
 
         nextStepBtn.addEventListener('click', () => {
-          const tabs = queryAll('#mainTabs button[data-bs-toggle="tab"]');
+          const tabs = queryAll(TAB_SELECTOR);
           const activeIndex = tabs.findIndex((tab) =>
             tab.classList.contains('active'),
           );
 
-          const currentPane = document.querySelector('.tab-pane.active');
-          const missingInTab = queryAll(
-            'select[required], input[required]',
-            currentPane,
-          ).filter(
-            (el) =>
-              !el.value ||
-              (el.type === 'number' &&
-                (parseFloat(el.value) <= 0 ||
-                  !Number.isInteger(parseFloat(el.value)))),
+          const missingInTab = missingIn(
+            document.querySelector('.tab-pane.active'),
           );
-
           if (missingInTab.length > 0) {
-            showMissingModal(missingInTab);
+            showMissing(missingInTab);
             return;
           }
 
+          clearAlert();
           if (activeIndex >= 0 && activeIndex < tabs.length - 1) {
             new bootstrap.Tab(tabs[activeIndex + 1]).show();
           }
         });
 
         prevStepBtn?.addEventListener('click', () => {
-          const tabs = queryAll('#mainTabs button[data-bs-toggle="tab"]');
+          const tabs = queryAll(TAB_SELECTOR);
 
           const activeIndex = tabs.findIndex((tab) =>
             tab.classList.contains('active'),
           );
 
+          clearAlert();
           if (activeIndex > 0) {
             new bootstrap.Tab(tabs[activeIndex - 1]).show();
+          }
+        });
+
+        // Enter inside a text/number field must not submit the whole form from an
+        // early step; it behaves like "Nächster Schritt" instead.
+        form.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && e.target.matches('input')) {
+            e.preventDefault();
+            if (!nextStepBtn.classList.contains('d-none')) nextStepBtn.click();
           }
         });
 
         // ── Tab navigation guard ──────────────────────────────────────────────────
         // Block forward navigation unless all fields in every preceding tab are filled.
         getById('mainTabs').addEventListener('show.bs.tab', (e) => {
-          const tabs = queryAll('#mainTabs button[data-bs-toggle="tab"]');
+          const tabs = queryAll(TAB_SELECTOR);
           const targetIdx = tabs.indexOf(e.target);
           const activeIdx = tabs.findIndex((t) =>
             t.classList.contains('active'),
@@ -1145,26 +1286,19 @@
           // Only restrict forward navigation
           if (targetIdx <= activeIdx) return;
 
-          // Check all tabs up to (but not including) the target for missing fields
           for (let i = 0; i < targetIdx; i++) {
             const paneId = tabs[i]
               .getAttribute('data-bs-target')
               .replace('#', '');
             const pane = getById(paneId);
             if (!pane) continue;
-            const missing = queryAll(
-              'select[required], input[required]',
-              pane,
-            ).filter(
-              (el) =>
-                !el.value ||
-                (el.type === 'number' &&
-                  (parseFloat(el.value) <= 0 ||
-                    !Number.isInteger(parseFloat(el.value)))),
-            );
+            const missing = missingIn(pane);
             if (missing.length > 0) {
               e.preventDefault();
-              showMissingModal(missing);
+              showMissing(
+                missing,
+                `Bitte ergänzen Sie zuerst die Angaben im Schritt „${tabs[i].innerText.trim()}“.`,
+              );
               return;
             }
           }
@@ -1198,39 +1332,51 @@
           updateStoerungen,
         );
 
-        // ── Field change handler ──────────────────────────────────────────────────
+        // ── Field change handlers ─────────────────────────────────────────────────
         form.addEventListener('change', (e) => {
-          if (e.target.tagName === 'SELECT' || e.target.type === 'number') {
-            const v = e.target.value;
-            e.target.classList.remove('is-valid', 'is-invalid');
-            if (e.target.type === 'number') {
-              const n = parseFloat(v);
-              e.target.classList.add(
-                n > 0 && Number.isInteger(n) ? 'is-valid' : 'is-invalid',
-              );
-            } else {
-              e.target.classList.add(v ? 'is-valid' : 'is-invalid');
-            }
+          const el = e.target;
+          if (el.tagName === 'SELECT' || el.type === 'number') {
+            validateField(el);
+            updateFormState();
+            // Hide the summary once the current step is complete again
+            const pane = el.closest('.tab-pane');
+            if (pane && missingIn(pane).length === 0) clearAlert();
+          }
+        });
+
+        // Re-check live once a number field has been flagged, so the message
+        // disappears as soon as the value is fixed.
+        form.addEventListener('input', (e) => {
+          const el = e.target;
+          if (el.type === 'number' && el.classList.contains('is-invalid')) {
+            validateField(el);
             updateFormState();
           }
         });
 
-        // ── Reset ─────────────────────────────────────────────────────────────────
+        // ── Reset (confirmation via modal instead of window.confirm) ─────────────
+        const resetModal = new bootstrap.Modal(getById('resetModal'));
+        let resetConfirmed = false;
+
         form.addEventListener('reset', (e) => {
-          if (!confirm('Möchten Sie das Formular zurücksetzen?')) {
+          if (!resetConfirmed) {
             e.preventDefault();
+            resetModal.show();
             return;
           }
-          queryAll('select,input').forEach((el) =>
-            el.classList.remove('is-valid', 'is-invalid'),
-          );
+          resetConfirmed = false;
+
+          queryAll('select,input').forEach((el) => {
+            el.classList.remove('is-valid', 'is-invalid');
+            setError(el, '');
+          });
+          clearAlert();
           nextStepBtn.classList.remove('d-none');
           setTimeout(() => {
             updateStoerungen();
             updateFormState();
 
-            const tabs = queryAll('#mainTabs button[data-bs-toggle="tab"]');
-
+            const tabs = queryAll(TAB_SELECTOR);
             if (tabs.length > 0) {
               new bootstrap.Tab(tabs[0]).show();
             }
@@ -1239,9 +1385,23 @@
           }, 0);
         });
 
-        // ── Submit → forward to MS Forms + show chart ────────────────────────────
+        getById('confirmResetBtn').addEventListener('click', () => {
+          resetConfirmed = true;
+          resetModal.hide();
+          form.reset();
+        });
+
+        // ── Submit → store result locally and show the evaluation ────────────────
+        // Nothing leaves the browser here. Donating data is a separate, optional
+        // action on the result page (chart.html).
         form.addEventListener('submit', (e) => {
           e.preventDefault();
+
+          const missing = missingIn();
+          if (missing.length > 0) {
+            revealMissing(missing);
+            return;
+          }
 
           const data = {};
           data.personenzahl =
@@ -1251,7 +1411,7 @@
             data[sel.id] = parseFloat(sel.value) || '';
           });
 
-          // Compute result for submission
+          // Compute result
           const left =
             calcPersonFactor() *
             multiplyFactors(IDS_VENUE) *
@@ -1279,58 +1439,28 @@
           const result = cumulative + right;
           progression.push(parseFloat(result.toFixed(2)));
 
-          // Store current dataset for chart.html
-          localStorage.setItem(
-            'scenic_current',
-            JSON.stringify({ p: data.personenzahl, v: progression, data }),
-          );
+          const payload = { p: data.personenzahl, v: progression, data };
 
-          // Build MS Forms URL and navigate to it
-          const json = JSON.stringify(data);
-          const blob = encodeURIComponent(json.substring(1, json.length - 1));
-          const msFormsUrl =
-            'https://forms.office.com/Pages/ResponsePage.aspx?id=E5sbLDyJpUK7wdeh213bVMA9GzBK5AxOihOVY3tf3slUNVpFVUQ2RENBVjlZT0E1UTcyRTdMNEtQUS4u&r3d54742b902a4453b7a025fe7fc6c89f=' +
-            blob;
+          // Hand the result to chart.html. localStorage can be unavailable
+          // (private mode, blocked storage, quota), so fall back to the URL hash.
+          let target = 'chart.html';
           try {
-            navigator.clipboard.writeText(blob);
-          } catch (e) {
-            console.log(e);
+            localStorage.setItem('scenic_current', JSON.stringify(payload));
+          } catch (err) {
+            console.warn('localStorage unavailable, using URL hash', err);
+            target += `#d=${encodeURIComponent(JSON.stringify(payload))}`;
           }
-
-          // Navigate to MS Forms (same tab) — after submitting,
-          // the thank-you page links back to chart.html
-          window.location.href = msFormsUrl;
+          window.location.href = target;
         });
 
-        window.fillRandom = function (andSubmit) {
-          // --- number field ---
-          const num = document.getElementById('grunddaten_personenzahl');
-          if (num) {
-            num.value = Math.floor(Math.random() * 9900) + 100; // 100–10000
-            num.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-
-          // --- all selects: pick a random non-empty option ---
-          document.querySelectorAll('select[required]').forEach((sel) => {
-            const opts = Array.from(sel.options).filter((o) => o.value !== '');
-            if (opts.length) {
-              sel.value = opts[Math.floor(Math.random() * opts.length)].value;
-              sel.dispatchEvent(new Event('change', { bubbles: true }));
-            }
-          });
-
-          // Jump to last tab and submit
-          if (andSubmit) {
-            const tabs = queryAll('#mainTabs button[data-bs-toggle="tab"]');
-            new bootstrap.Tab(tabs[tabs.length - 1]).show();
-            setTimeout(() => form.requestSubmit(), 100);
-          }
-        };
-
         // ── Init ──────────────────────────────────────────────────────────────────
-        queryAll('[data-bs-toggle="tooltip"]').forEach(
-          (el) => new bootstrap.Tooltip(el),
+        // Tooltips on the help buttons: keyboard focus shows them, Esc hides them.
+        const tooltips = queryAll('[data-bs-toggle="tooltip"]').map(
+          (el) => new bootstrap.Tooltip(el, { trigger: 'hover focus' }),
         );
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') tooltips.forEach((t) => t.hide());
+        });
 
         updateFormState();
         updateMobileStepper();
