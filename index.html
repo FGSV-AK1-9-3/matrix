@@ -40,22 +40,29 @@
 
     <script src="navbar.js"></script>
 
-    <div class="container py-5">
-      <h1 class="app-title mb-2">
-        <i class="bi bi-grid-3x3-gap-fill me-2 text-primary"></i>SCENIC
-        <span class="badge text-bg-secondary">Beta</span>
-      </h1>
-      <h2>Simulation Check for Events and Infrastructure Complexity</h2>
-      <p class="text-muted mb-4">
-        SCENIC hilft einzuschätzen, ob eine Veranstaltung von einer
-        Besucherstromsimulation profitieren könnte. Eine Erläuterung der
-        verwendeten Begriffe und Kriterien finden Sie in der
-        <a href="sites/procedure-description.html"
-          >Beschreibung des Verfahrens</a
-        >. <br />
-        Um eine Einschätzung zu bekommen, füllen Sie bitte die folgenden Felder
-        aus – das Ergebnis wird am Ende angezeigt.
-      </p>
+    <header class="page-hero">
+      <div class="container">
+        <h1 class="app-title mb-2">
+          SCENIC
+          <span class="badge">Beta</span>
+        </h1>
+        <h2 class="app-subtitle">
+          Simulation Check for Events and Infrastructure Complexity
+        </h2>
+        <p class="mb-0">
+          SCENIC hilft einzuschätzen, ob eine Veranstaltung von einer
+          Besucherstromsimulation profitieren könnte. Eine Erläuterung der
+          verwendeten Begriffe und Kriterien finden Sie in der
+          <a href="sites/procedure-description.html"
+            >Beschreibung des Verfahrens</a
+          >. <br />
+          Um eine Einschätzung zu bekommen, füllen Sie bitte die folgenden
+          Felder aus – das Ergebnis wird am Ende angezeigt.
+        </p>
+      </div>
+    </header>
+
+    <div class="container pb-5 pt-4">
       <!-- Tabs mit Icons -->
       <ul class="nav nav-tabs mt-4" id="mainTabs" role="tablist">
         <li class="nav-item">
@@ -862,32 +869,25 @@
           <div class="tab-pane fade" id="tab-donate">
             <div class="result-hero">
               <div class="result-box">
-                <i
-                  class="bi bi-database-add text-primary"
-                  style="font-size: 3rem"
-                ></i>
-                <h3 class="mt-3 mb-2" style="font-weight: 800">
-                  Auswertung anzeigen
-                </h3>
-                <p class="result-sub mb-4">
+                <p class="result-sub">
                   Mit einem Klick auf „Auswertung anzeigen“ sehen Sie eine
                   <b>interaktive Auswertung</b>, die
                   <b
                     >Ihre Veranstaltung im Vergleich zu bereits vorhandenen
                     Daten einordnet</b
                   >.
-                  <br />
-                  <br />
+                </p>
+                <p class="result-sub mb-4">
                   Dabei werden keine Daten übermittelt. Auf der Ergebnisseite
                   können Sie Ihre anonymisierten Angaben anschließend
                   <b>freiwillig</b> zur wissenschaftlichen Auswertung spenden.
                 </p>
                 <button
-                  class="btn btn-primary btn-lg w-100"
+                  class="btn btn-primary btn-lg"
                   type="submit"
                   id="submitBtn"
                 >
-                  <i class="bi bi-check2-circle me-2"></i>Auswertung anzeigen
+                  Auswertung anzeigen<i class="bi bi-arrow-right ms-2"></i>
                 </button>
               </div>
             </div>
@@ -901,19 +901,22 @@
             type="button"
             id="prevStepBtn"
           >
-            <i class="bi bi-arrow-left-circle me-1"></i>Zurück
+            <i class="bi bi-arrow-left me-2"></i>Zurück
           </button>
 
-          <button class="btn btn-outline-secondary btn-sm" type="reset">
+          <button
+            class="btn btn-link btn-sm text-muted text-decoration-none"
+            type="reset"
+          >
             <i class="bi bi-arrow-counterclockwise me-1"></i>Zurücksetzen
           </button>
 
           <button
-            class="btn btn-secondary ms-auto"
+            class="btn btn-primary ms-auto"
             type="button"
             id="nextStepBtn"
           >
-            <i class="bi bi-arrow-right-circle me-1"></i>Nächster Schritt
+            Nächster Schritt<i class="bi bi-arrow-right ms-2"></i>
           </button>
         </div>
       </form>

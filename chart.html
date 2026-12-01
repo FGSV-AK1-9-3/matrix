@@ -32,7 +32,7 @@
         position: absolute;
         top: 0;
         transform: translateX(-50%);
-        background: var(--brand, #0d6efd);
+        background: var(--brand, #0b4fd0);
         color: #fff;
         font-weight: 700;
         font-size: 0.85rem;
@@ -40,7 +40,7 @@
         padding: 6px 10px;
         border-radius: 8px;
         white-space: nowrap;
-        box-shadow: 0 2px 6px rgba(13, 110, 253, 0.35);
+        box-shadow: none;
         pointer-events: none;
       }
 
@@ -52,7 +52,7 @@
         transform: translateX(-50%);
         border-width: 5px 5px 0 5px;
         border-style: solid;
-        border-color: var(--brand, #0d6efd) transparent transparent transparent;
+        border-color: var(--brand, #0b4fd0) transparent transparent transparent;
       }
 
       .kde-subtext {
@@ -85,8 +85,8 @@
       }
 
       .badge-reduce {
-        background: #d7ecff;
-        color: #0d6efd;
+        background: #e1ecf7;
+        color: #0b4fd0;
       }
 
       .badge-neutral {
@@ -105,8 +105,8 @@
       }
 
       .badge-add {
-        background: #e6d7ff;
-        color: #6f2dbd;
+        background: #d9eee9;
+        color: #1d6b5c;
       }
 
       /* ---------- Print / PDF ---------- */
@@ -252,23 +252,26 @@
       <tbody>
         <tr>
           <td>
-            <div class="container py-5">
-              <p class="print-only text-muted small mb-3" id="printDate"></p>
-              <div
-                class="d-flex justify-content-between align-items-start gap-3"
-              >
-                <h1 class="app-title mb-2">
-                  <i class="bi bi-graph-up me-2 text-primary"></i> Ergebnis
-                </h1>
-                <button
-                  type="button"
-                  class="btn btn-secondary no-print"
-                  id="printBtnTop"
-                  onclick="window.print()"
+            <header class="page-hero">
+              <div class="container">
+                <p class="print-only text-muted small mb-3" id="printDate"></p>
+                <div
+                  class="d-flex justify-content-between align-items-start gap-3"
                 >
-                  <i class="bi bi-printer me-1"></i>Drucken
-                </button>
+                  <h1 class="app-title mb-0">Ergebnis</h1>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary no-print"
+                    id="printBtnTop"
+                    onclick="window.print()"
+                  >
+                    <i class="bi bi-printer me-1"></i>Drucken
+                  </button>
+                </div>
               </div>
+            </header>
+
+            <div class="container pb-5 pt-4">
               <p class="text-muted mb-4">
                 Ihre beschriebene Veranstaltung wird
                 <strong style="color: var(--brand)">farbig hervorgehoben</strong
@@ -276,11 +279,8 @@
                 Vergleichsveranstaltungen.
               </p>
 
-              <div class="card step-card mb-4 text-center py-4">
-                <div
-                  class="text-muted text-uppercase small mb-1"
-                  style="letter-spacing: 0.05em"
-                >
+              <div class="card score-card mb-3">
+                <div class="score-label">
                   Endwert
                   <button
                     type="button"
@@ -293,18 +293,59 @@
                     ?
                   </button>
                 </div>
-                <div
-                  class="display-4 fw-bold"
-                  style="color: var(--brand, #0d6efd)"
-                  id="totalScoreValue"
-                >
-                  –
-                </div>
-                <div
-                  class="text-muted small mt-1 d-none"
-                  id="totalScoreContext"
-                ></div>
+                <div class="score-value" id="totalScoreValue">–</div>
+                <div class="score-context d-none" id="totalScoreContext"></div>
               </div>
+
+              <section
+                id="donateSection"
+                class="card donate-card no-print d-none mb-4"
+                aria-labelledby="donateTitle"
+              >
+                <div>
+                  <h3 id="donateTitle">
+                    Daten spenden<span class="donate-opt">freiwillig</span>
+                  </h3>
+                  <p>
+                    Sie können Ihre anonymisierten Angaben zur
+                    wissenschaftlichen Auswertung beisteuern und helfen damit,
+                    die Vergleichsdaten zu verbessern. Ihr Ergebnis bleibt davon
+                    unberührt.
+                  </p>
+                  <p class="text-muted small">
+                    Übermittelt würden die Personenzahl, Ihre ausgewählten
+                    Antworten und der berechnete Endwert, keine Angaben zu Ihrer
+                    Person. Das Formular öffnet sich in einem neuen Tab
+                    (Microsoft Forms); erst mit dem Absenden dort werden Daten
+                    übertragen.
+                  </p>
+                </div>
+                <div class="donate-actions">
+                  <a
+                    id="donateLink"
+                    class="btn btn-primary"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Angaben übermitteln<i
+                      class="bi bi-box-arrow-up-right ms-2"
+                    ></i>
+                  </a>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    id="copyDataBtn"
+                  >
+                    Angaben kopieren
+                  </button>
+                  <span
+                    class="small text-muted"
+                    id="copyStatus"
+                    role="status"
+                  ></span>
+                </div>
+              </section>
 
               <div class="accordion mb-4" id="readingHelpAccordion">
                 <div class="accordion-item">
@@ -538,58 +579,13 @@
                 </table>
               </section>
 
-              <section
-                id="donateSection"
-                class="card step-card mt-5 no-print d-none"
-                aria-labelledby="donateTitle"
-              >
-                <h3 class="h5 mt-0 mb-2" id="donateTitle">
-                  <i class="bi bi-database-add me-2 text-primary"></i>Daten
-                  spenden (freiwillig)
-                </h3>
-                <p class="mb-2">
-                  Sie können Ihre anonymisierten Angaben zur wissenschaftlichen
-                  Auswertung beisteuern und helfen damit, die Vergleichsdaten zu
-                  verbessern. Ihr Ergebnis hier bleibt davon unberührt.
-                </p>
-                <p class="text-muted small mb-3">
-                  Übermittelt würden die Personenzahl, Ihre ausgewählten
-                  Antworten und der berechnete Endwert, keine Angaben zu Ihrer
-                  Person. Das Formular öffnet sich in einem neuen Tab (Microsoft
-                  Forms); erst mit dem Absenden dort werden Daten übertragen.
-                </p>
-                <div class="d-flex flex-wrap gap-2 align-items-center">
-                  <a
-                    id="donateLink"
-                    class="btn btn-primary"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <i class="bi bi-send me-1"></i>Angaben übermitteln
-                  </a>
-                  <button
-                    type="button"
-                    class="btn btn-outline-secondary"
-                    id="copyDataBtn"
-                  >
-                    <i class="bi bi-clipboard me-1"></i>Angaben kopieren
-                  </button>
-                  <span
-                    class="small text-muted"
-                    id="copyStatus"
-                    role="status"
-                  ></span>
-                </div>
-              </section>
-
               <div class="d-flex gap-2 mt-4 no-print">
                 <a href="index.html" class="btn btn-outline-secondary">
                   <i class="bi bi-arrow-left me-1"></i>Zurück zum Formular
                 </a>
                 <button
                   type="button"
-                  class="btn btn-secondary no-print"
+                  class="btn btn-outline-secondary no-print"
                   onclick="window.print()"
                 >
                   <i class="bi bi-printer me-1"></i>Drucken
@@ -635,6 +631,18 @@
 
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+      Chart.defaults.font.family = "'Lato', system-ui, sans-serif";
+      Chart.register({
+        id: 'redraw-after-font-load',
+        afterInit(chart) {
+          Promise.all([
+            document.fonts.load('400 12px Lato'),
+            document.fonts.load('700 12px Lato'),
+          ]).then(() => chart.update('none'));
+        },
+      });
+    </script>
 
     <script>
       (() => {
@@ -1252,7 +1260,7 @@
               // above the chart serves as its label.
               const currentX = scales.x.getPixelForValue(currentProduct);
               ctx.save();
-              ctx.strokeStyle = 'rgba(13, 110, 253, 0.9)';
+              ctx.strokeStyle = 'rgba(11, 79, 208, 0.9)';
               ctx.lineWidth = 2;
               ctx.beginPath();
               ctx.moveTo(currentX, chartArea.top + 18);
@@ -1266,7 +1274,7 @@
               const medianX = scales.x.getPixelForValue(median);
               ctx.save();
               ctx.fillStyle = '#6c757d';
-              ctx.font = '11px sans-serif';
+              ctx.font = "11px 'Lato', sans-serif";
               ctx.textAlign = 'center';
               ctx.fillText('Median', medianX, chartArea.top + 10);
               ctx.strokeStyle = '#6c757d';
@@ -1288,8 +1296,8 @@
                 // deviation).
                 if (Math.abs(currentX - medianX) > 24) {
                   ctx.save();
-                  ctx.strokeStyle = 'rgba(13, 110, 253, 0.85)';
-                  ctx.fillStyle = 'rgba(13, 110, 253, 0.85)';
+                  ctx.strokeStyle = 'rgba(11, 79, 208, 0.85)';
+                  ctx.fillStyle = 'rgba(11, 79, 208, 0.85)';
                   ctx.lineWidth = 2;
                   ctx.beginPath();
                   ctx.moveTo(medianX, arrowY);
@@ -1438,11 +1446,11 @@
           datasets.push({
             label: `Ihre Veranstaltung`,
             data: current.v,
-            borderColor: 'rgba(13, 110, 253, 1)',
-            backgroundColor: 'rgba(13, 110, 253, 0.1)',
+            borderColor: 'rgba(11, 79, 208, 1)',
+            backgroundColor: 'rgba(11, 79, 208, 0.1)',
             borderWidth: 3.5,
             pointRadius: 5,
-            pointBackgroundColor: 'rgba(13, 110, 253, 1)',
+            pointBackgroundColor: 'rgba(11, 79, 208, 1)',
             pointBorderColor: '#fff',
             pointBorderWidth: 2,
             pointHoverRadius: 7,
@@ -1490,7 +1498,7 @@
                           pointStyle: 'line',
                           lineWidth: 2,
                           ...(item.datasetIndex === currentIdx && {
-                            strokeStyle: 'rgba(13, 110, 253, 1)',
+                            strokeStyle: 'rgba(11, 79, 208, 1)',
                           }),
                         }));
                       // Prepend a single synthetic entry for all grey historical datasets
