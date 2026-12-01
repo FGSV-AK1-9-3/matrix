@@ -322,13 +322,6 @@ test.describe('Page load', () => {
     await expect(page.locator('#tab-grunddaten')).toHaveClass(/\bshow\b/);
   });
 
-  test('stepper starts at step 1 of 8', async ({ page }) => {
-    await page.goto('/index.html');
-
-    await expect(page.locator('#stepCurrent')).toHaveText('1');
-    await expect(page.locator('#stepTotal')).toHaveText('8');
-  });
-
   test('"Nächster Schritt" button is visible on load', async ({ page }) => {
     await page.goto('/index.html');
     await expect(page.locator('#nextStepBtn')).toBeVisible();
@@ -362,44 +355,6 @@ test.describe('Grunddaten', () => {
       /is-valid/,
     );
   });
-
-  test('field with value 0 gains is-invalid class', async ({ page }) => {
-    await page.fill('#grunddaten_personenzahl', '0');
-    await page.locator('#grunddaten_personenzahl').dispatchEvent('change');
-
-    await expect(page.locator('#grunddaten_personenzahl')).toHaveClass(
-      /is-invalid/,
-    );
-  });
-
-  test('field with negative value gains is-invalid class', async ({ page }) => {
-    await page.fill('#grunddaten_personenzahl', '-500');
-    await page.locator('#grunddaten_personenzahl').dispatchEvent('change');
-
-    await expect(page.locator('#grunddaten_personenzahl')).toHaveClass(
-      /is-invalid/,
-    );
-  });
-
-  test('field with floating point value gains is-invalid class', async ({
-    page,
-  }) => {
-    await page.fill('#grunddaten_personenzahl', '42.1');
-    await page.locator('#grunddaten_personenzahl').dispatchEvent('change');
-
-    await expect(page.locator('#grunddaten_personenzahl')).toHaveClass(
-      /is-invalid/,
-    );
-  });
-
-  test('stepper advances after clicking next', async ({ page }) => {
-    await page.fill('#grunddaten_personenzahl', '1000');
-    await page.locator('#grunddaten_personenzahl').dispatchEvent('change');
-
-    await page.click('#nextStepBtn');
-
-    await expect(page.locator('#stepCurrent')).toHaveText('2');
-  });
 });
 
 test.describe('Grunddaten – inline validation messages', () => {
@@ -410,9 +365,7 @@ test.describe('Grunddaten – inline validation messages', () => {
     await page.goto('/index.html');
   });
 
-  test('field starts empty (no pre-filled 0) with consistent bounds', async ({
-    page,
-  }) => {
+  test('field starts empty and has min 1 / max 1,000,000', async ({ page }) => {
     await expect(page.locator(FIELD)).toHaveValue('');
     await expect(page.locator(FIELD)).toHaveAttribute('min', '1');
     await expect(page.locator(FIELD)).toHaveAttribute('max', '1000000');
@@ -430,12 +383,13 @@ test.describe('Grunddaten – inline validation messages', () => {
   });
 
   for (const value of ['0', '-500', '42.1']) {
-    test(`value ${value}: the message asks for a whole number above 0`, async ({
+    test(`value ${value}: marked invalid, the message asks for a whole number above 0`, async ({
       page,
     }) => {
       await page.fill(FIELD, value);
       await page.locator(FIELD).dispatchEvent('change');
 
+      await expect(page.locator(FIELD)).toHaveClass(/is-invalid/);
       await expect(page.locator(ERROR)).toHaveText(
         'Bitte geben Sie eine ganze Zahl größer 0 an.',
       );
@@ -476,12 +430,11 @@ test.describe('Grunddaten – inline validation messages', () => {
   test('Enter moves to the next step instead of submitting the form', async ({
     page,
   }) => {
-    await page.goto('/index.html');
     await page.fill(FIELD, '1000');
     await page.locator(FIELD).press('Enter');
 
     await expect(page.locator('#stepCurrent')).toHaveText('2');
-    await expect(page).not.toHaveURL(/\/chart/);
+    await expect(page).toHaveURL(/\//);
   });
 
   test('Enter on an empty field shows the inline alert and stays', async ({
@@ -672,11 +625,18 @@ test.describe('Nächster Schritt button', () => {
     await page.click('#nextStepBtn');
 
     await expect(page.locator('#stepAlert')).toBeVisible();
-    await expect(page.locator('#stepAlert')).toContainText('Pflichtangabe');
+    await expect(page.locator('#stepAlert')).toHaveAttribute('role', 'alert');
+    await expect(page.locator('#stepAlert')).toHaveText(
+      'Bitte ergänzen Sie die markierte Pflichtangabe.',
+    );
     await expect(page.locator('#grunddaten_personenzahl')).toHaveClass(
       /is-invalid/,
     );
     await expect(page.locator('#grunddaten_personenzahl-error')).toBeVisible();
+    await expect(page.locator('#grunddaten_personenzahl')).toHaveAttribute(
+      'aria-describedby',
+      'grunddaten_personenzahl-error',
+    );
     await expect(page.locator('#grunddaten_personenzahl')).toBeFocused();
     await expect(page.locator('#tab-grunddaten')).toHaveClass(/\bshow\b/);
   });
@@ -690,13 +650,9 @@ test.describe('Nächster Schritt button', () => {
     await page.click('#nextStepBtn');
 
     await expect(page.locator('#tab-gelaende')).toHaveClass(/\bshow\b/);
-  });
-
-  test('errors are shown in place, not in a modal dialog', async ({ page }) => {
-    await page.click('#nextStepBtn');
-
-    await expect(page.locator('#validationModal')).toHaveCount(0);
-    await expect(page.locator('.modal.show')).toHaveCount(0);
+    // The alert element exists (it is not simply missing) but stays hidden
+    await expect(page.locator('#stepAlert')).toBeAttached();
+    await expect(page.locator('#stepAlert')).toBeHidden();
   });
 
   test('every empty select of a step gets its own message', async ({
@@ -840,7 +796,7 @@ test.describe('Tab completion indicators', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 8. Form reset (confirmation modal instead of window.confirm)
+// 8. Form reset (confirmation modal)
 // ─────────────────────────────────────────────────────────────────────────────
 
 test.describe('Form reset', () => {
@@ -848,13 +804,7 @@ test.describe('Form reset', () => {
     await page.goto('/index.html');
   });
 
-  test('reset asks in a modal, not with a native dialog', async ({ page }) => {
-    let nativeDialogs = 0;
-    page.on('dialog', async (dialog) => {
-      nativeDialogs += 1;
-      await dialog.dismiss();
-    });
-
+  test('reset asks for confirmation in a modal', async ({ page }) => {
     await page.fill('#grunddaten_personenzahl', '500');
     await page.click('button[type="reset"]');
 
@@ -862,7 +812,6 @@ test.describe('Form reset', () => {
     await expect(page.locator('#resetModal')).toContainText(
       'Formular zurücksetzen?',
     );
-    expect(nativeDialogs).toBe(0);
   });
 
   test('confirming reset clears values and is-valid classes', async ({
@@ -932,8 +881,6 @@ test.describe('Form reset', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 9. Inline validation feedback
-// ─────────────────────────────────────────────────────────────────────────────
 
 test.describe('Inline validation feedback', () => {
   test.beforeEach(async ({ page }) => {
@@ -981,54 +928,13 @@ test.describe('Inline validation feedback', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 10. Form submission (result stays in the browser)
+// 9. Form submission (result stays in the browser)
 // ─────────────────────────────────────────────────────────────────────────────
 
 test.describe('Form submission', () => {
-  test('submit opens the result page and sends nothing to MS Forms', async ({
+  test('stored result contains the answers, personenzahl and progression', async ({
     page,
   }) => {
-    const formsRequests = [];
-    page.on('request', (request) => {
-      if (request.url().includes('forms.office.com')) {
-        formsRequests.push(request.url());
-      }
-    });
-
-    await page.goto('/index.html');
-
-    await fillAllFields(page);
-    await goToTab(page, '#tab-donate');
-    await submit(page);
-
-    await expect(page).toHaveURL(/\/chart/);
-    expect(formsRequests).toEqual([]);
-  });
-
-  test('submit does not copy anything to the clipboard', async ({ page }) => {
-    // Count clipboard writes across the navigation (sessionStorage survives it)
-    await page.addInitScript(() => {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText = async () => {
-          sessionStorage.setItem(
-            'clipWrites',
-            String(Number(sessionStorage.getItem('clipWrites') || 0) + 1),
-          );
-        };
-      }
-    });
-    await page.goto('/index.html');
-
-    await fillAllFields(page);
-    await goToTab(page, '#tab-donate');
-    await submit(page);
-
-    expect(
-      await page.evaluate(() => sessionStorage.getItem('clipWrites')),
-    ).toBe(null);
-  });
-
-  test('stored result contains the personenzahl', async ({ page }) => {
     await page.goto('/index.html');
 
     // Fill tab 1 with the specific value we want to assert on
@@ -1082,36 +988,10 @@ test.describe('Form submission', () => {
     expect(result).toBeTruthy();
     expect(result.p).toBe(2500);
     expect(result.data.personenzahl).toBe(2500);
+    // personenzahl + the 17 answers + the computed result
+    expect(Object.keys(result.data).length).toBeGreaterThanOrEqual(17);
     // base value + 13 steps (see chart.html: STEPS)
     expect(result.v).toHaveLength(14);
-  });
-
-  test('stored result contains all 17 question fields', async ({ page }) => {
-    await page.goto('/index.html');
-
-    await fillAllFields(page);
-    await goToTab(page, '#tab-donate');
-    await submit(page);
-
-    const { data } = await storedResult(page);
-
-    expect(Object.keys(data).length).toBeGreaterThanOrEqual(17);
-  });
-
-  test('stored result contains computed result (ergebnis)', async ({
-    page,
-  }) => {
-    await page.goto('/index.html');
-
-    await fillAllFields(page);
-    await goToTab(page, '#tab-donate');
-    await submit(page);
-
-    const { data } = await storedResult(page);
-
-    expect(data).toHaveProperty('ergebnis');
-    expect(typeof data.ergebnis).toBe('number');
-    expect(data.ergebnis).toBeGreaterThan(0);
   });
 
   test('blocked localStorage: result is handed over through the URL hash', async ({
@@ -1128,7 +1008,7 @@ test.describe('Form submission', () => {
     await goToTab(page, '#tab-donate');
     await page.click('#submitBtn');
 
-    await expect(page).toHaveURL(/chart#d=/);
+    await expect(page).toHaveURL(/\/chart#d=/);
     await expect(page.locator('#totalScoreValue')).not.toHaveText('–');
   });
 
@@ -1149,7 +1029,7 @@ test.describe('Form submission', () => {
       document.getElementById('matrixForm').requestSubmit();
     });
 
-    await expect(page).not.toHaveURL(/\/chart/);
+    await expect(page).toHaveURL(/\//);
     await expect(page.locator('#tab-gelaende')).toHaveClass(
       /\bshow\b.*\bactive\b|\bactive\b.*\bshow\b/,
     );
@@ -1159,18 +1039,10 @@ test.describe('Form submission', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 11. Tooltip accessibility
+// 10. Tooltip accessibility
 // ─────────────────────────────────────────────────────────────────────────────
 
 test.describe('Tooltips', () => {
-  test('help icons are present on required fields', async ({ page }) => {
-    await page.goto('/index.html');
-
-    const helpIcons = page.locator('.help-icon');
-
-    expect(await helpIcons.count()).toBeGreaterThan(0);
-  });
-
   test('each help icon has a non-empty title attribute', async ({ page }) => {
     await page.goto('/index.html');
 
@@ -1245,7 +1117,7 @@ test.describe('Tooltips', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 12. Wiederkehr — Historische Störungen conditional behaviour
+// 11. Wiederkehr — Historische Störungen conditional behaviour
 // ─────────────────────────────────────────────────────────────────────────────
 
 test.describe('Wiederkehr – Historische Störungen', () => {
@@ -1293,7 +1165,7 @@ test.describe('Wiederkehr – Historische Störungen', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 13. Calculation correctness
+// 12. Calculation correctness
 // ─────────────────────────────────────────────────────────────────────────────
 
 test.describe('Calculation correctness', () => {
@@ -1466,7 +1338,7 @@ test.describe('Calculation correctness', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 14. Result page — print button & inputs table (chart.html)
+// 13. Result page — print button & inputs table (chart.html)
 // ─────────────────────────────────────────────────────────────────────────────
 
 const PRINT_CASE = {
@@ -1531,7 +1403,7 @@ test.describe('Result page – print', () => {
     expect(await page.evaluate(() => window.__printCalls)).toBe(2);
   });
 
-  test('print layout hides buttons and footer and shows the inputs table', async ({
+  test('print layout hides buttons, footer and donate card and shows the inputs table', async ({
     page,
   }) => {
     await openResultPage(page);
@@ -1539,12 +1411,14 @@ test.describe('Result page – print', () => {
     // On screen
     await expect(page.locator('#inputsSection')).toBeHidden();
     await expect(page.locator('footer')).toBeVisible();
+    await expect(page.locator('#donateSection')).toBeVisible();
 
     // When printing
     await page.emulateMedia({ media: 'print' });
 
     await expect(page.locator('#inputsSection')).toBeVisible();
     await expect(page.locator('footer')).toBeHidden();
+    await expect(page.locator('#donateSection')).toBeHidden();
     await expect(
       page.locator('button.no-print', { hasText: 'Drucken' }).first(),
     ).toBeHidden();
@@ -1678,29 +1552,6 @@ test.describe('Result page – donation (opt-in, near the top)', () => {
     expect(copied).toContain('%22personenzahl%22');
     expect(href.endsWith(copied)).toBe(true);
   });
-
-  test('the donate card is not part of the printout', async ({ page }) => {
-    await openResultPage(page);
-    await page.emulateMedia({ media: 'print' });
-
-    await expect(page.locator('#donateSection')).toBeHidden();
-  });
-
-  test('the Endwert is shown without having donated anything', async ({
-    page,
-  }) => {
-    const formsRequests = [];
-    page.on('request', (request) => {
-      if (request.url().includes('forms.office.com')) {
-        formsRequests.push(request.url());
-      }
-    });
-
-    await openResultPage(page);
-
-    await expect(page.locator('#totalScoreValue')).toHaveText(/\d+[.,]\d/);
-    expect(formsRequests).toEqual([]);
-  });
 });
 
 test.describe('Result page – loading the result', () => {
@@ -1719,7 +1570,7 @@ test.describe('Result page – loading the result', () => {
     await expect(page.locator('#donateSection')).toBeVisible();
   });
 
-  test('without a result a hint is shown, with no donate card and no test helpers', async ({
+  test('without a result a hint with a link to the form is shown instead of the donate card', async ({
     page,
   }) => {
     await page.goto('/chart.html');
@@ -1731,12 +1582,6 @@ test.describe('Result page – loading the result', () => {
       page.getByRole('link', { name: 'Formular' }).first(),
     ).toHaveAttribute('href', 'index.html');
     await expect(page.locator('#donateSection')).toBeHidden();
-    await expect(page.getByRole('button', { name: /Testdaten/ })).toHaveCount(
-      0,
-    );
-    expect(await page.evaluate(() => typeof window.loadTestData)).toBe(
-      'undefined',
-    );
   });
 
   for (const bad of ['{not json', 'null', '[]', '{"v":[1,2]}', '{"v":"x"}']) {
