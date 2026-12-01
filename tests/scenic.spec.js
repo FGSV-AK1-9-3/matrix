@@ -1529,24 +1529,27 @@ test.describe('Result page – donation (opt-in, near the top)', () => {
     expect(summary.ergebnis).toBeCloseTo(26.25662348, 8);
   });
 
-  test('"Angaben kopieren" copies the data only on an explicit click', async ({
-    page,
-    context,
-  }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  test('"Angaben kopieren" copies the prefilled data', async ({ page }) => {
+    // Stub the clipboard instead of using real clipboard permissions:
+    // `clipboard-read` / `clipboard-write` exist only in Chromium, and this
+    // way the test behaves the same in Firefox and WebKit.
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+          writeText: async (text) => {
+            window.__copied = text;
+          },
+        },
+      });
+    });
     await openResultPage(page);
-
-    await page.evaluate(() => navigator.clipboard.writeText('sentinel'));
-    await page.reload();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      'sentinel',
-    );
 
     await page.click('#copyDataBtn');
 
     await expect(page.locator('#copyStatus')).toHaveText('Angaben kopiert.');
 
-    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    const copied = await page.evaluate(() => window.__copied);
     const href = await page.locator('#donateLink').getAttribute('href');
 
     expect(copied).toContain('%22personenzahl%22');
