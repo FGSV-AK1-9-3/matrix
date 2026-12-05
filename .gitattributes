@@ -1,0 +1,17 @@
+# Normalize all text files to LF (matches Prettier's endOfLine: "lf")
+* text=auto eol=lf
+
+# Explicitly binary — never touch line endings
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.pdf binary
+*.xlsx binary
+*.docx binary
+*.pptx binary

@@ -32,7 +32,7 @@
         position: absolute;
         top: 0;
         transform: translateX(-50%);
-        background: var(--brand, #0d6efd);
+        background: var(--brand, #0b4fd0);
         color: #fff;
         font-weight: 700;
         font-size: 0.85rem;
@@ -40,7 +40,7 @@
         padding: 6px 10px;
         border-radius: 8px;
         white-space: nowrap;
-        box-shadow: 0 2px 6px rgba(13, 110, 253, 0.35);
+        box-shadow: none;
         pointer-events: none;
       }
 
@@ -52,7 +52,7 @@
         transform: translateX(-50%);
         border-width: 5px 5px 0 5px;
         border-style: solid;
-        border-color: var(--brand, #0d6efd) transparent transparent transparent;
+        border-color: var(--brand, #0b4fd0) transparent transparent transparent;
       }
 
       .kde-subtext {
@@ -85,8 +85,8 @@
       }
 
       .badge-reduce {
-        background: #d7ecff;
-        color: #0d6efd;
+        background: #e1ecf7;
+        color: #0b4fd0;
       }
 
       .badge-neutral {
@@ -105,8 +105,8 @@
       }
 
       .badge-add {
-        background: #e6d7ff;
-        color: #6f2dbd;
+        background: #d9eee9;
+        color: #1d6b5c;
       }
 
       /* ---------- Print / PDF ---------- */
@@ -252,23 +252,26 @@
       <tbody>
         <tr>
           <td>
-            <div class="container py-5">
-              <p class="print-only text-muted small mb-3" id="printDate"></p>
-              <div
-                class="d-flex justify-content-between align-items-start gap-3"
-              >
-                <h1 class="app-title mb-2">
-                  <i class="bi bi-graph-up me-2 text-primary"></i> Ergebnis
-                </h1>
-                <button
-                  type="button"
-                  class="btn btn-secondary no-print"
-                  id="printBtnTop"
-                  onclick="window.print()"
+            <header class="page-hero">
+              <div class="container">
+                <p class="print-only text-muted small mb-3" id="printDate"></p>
+                <div
+                  class="d-flex justify-content-between align-items-start gap-3"
                 >
-                  <i class="bi bi-printer me-1"></i>Drucken
-                </button>
+                  <h1 class="app-title mb-0">Ergebnis</h1>
+                  <button
+                    type="button"
+                    class="btn btn-outline-light no-print"
+                    id="printBtnTop"
+                    onclick="window.print()"
+                  >
+                    <i class="bi bi-printer me-1"></i>Drucken
+                  </button>
+                </div>
               </div>
+            </header>
+
+            <div class="container pb-5 pt-4">
               <p class="text-muted mb-4">
                 Ihre beschriebene Veranstaltung wird
                 <strong style="color: var(--brand)">farbig hervorgehoben</strong
@@ -276,32 +279,68 @@
                 Vergleichsveranstaltungen.
               </p>
 
-              <div class="card step-card mb-4 text-center py-4">
-                <div
-                  class="text-muted text-uppercase small mb-1"
-                  style="letter-spacing: 0.05em"
-                >
+              <div class="card score-card mb-3">
+                <div class="score-label">
                   Endwert
-                  <span
+                  <button
+                    type="button"
                     class="help-icon"
+                    aria-label="Hilfe: Endwert"
                     data-bs-toggle="tooltip"
                     data-bs-placement="top"
                     data-bs-original-title="Der Endwert ist eine rechnerische Kennzahl, der für sich stehend wenig aussagekräftig ist. Durch den Vergleich mit ähnlichen Veranstaltungen und die Betrachtung der Einflussfaktoren lässt er sich sinnvoll einordnen."
-                    >?</span
                   >
+                    ?
+                  </button>
                 </div>
-                <div
-                  class="display-4 fw-bold"
-                  style="color: var(--brand, #0d6efd)"
-                  id="totalScoreValue"
-                >
-                  –
-                </div>
-                <div
-                  class="text-muted small mt-1 d-none"
-                  id="totalScoreContext"
-                ></div>
+                <div class="score-value" id="totalScoreValue">–</div>
+                <div class="score-context d-none" id="totalScoreContext"></div>
               </div>
+
+              <section
+                id="donateSection"
+                class="donate-card no-print d-none mb-4"
+                aria-labelledby="donateTitle"
+              >
+                <div class="donate-body">
+                  <h3 id="donateTitle">
+                    Daten spenden
+                    <span class="donate-opt">freiwillig</span>
+                  </h3>
+                  <p class="donate-desc">
+                    Sie können Ihre anonymisierten Angaben zur
+                    wissenschaftlichen Auswertung beisteuern. Übermittelt würden
+                    die Personenzahl, Ihre ausgewählten Antworten und der
+                    Endwert — keine personenbezogenen Daten. Ihr Ergebnis bleibt
+                    davon unberührt.
+                  </p>
+                </div>
+                <div class="donate-actions">
+                  <a
+                    id="donateLink"
+                    class="btn donate-btn-primary"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Angaben übermitteln<i
+                      class="bi bi-box-arrow-up-right ms-2"
+                    ></i>
+                  </a>
+                  <button
+                    type="button"
+                    class="btn donate-btn-secondary"
+                    id="copyDataBtn"
+                  >
+                    Angaben kopieren
+                  </button>
+                  <span
+                    class="small donate-status"
+                    id="copyStatus"
+                    role="status"
+                  ></span>
+                </div>
+              </section>
 
               <div class="accordion mb-4" id="readingHelpAccordion">
                 <div class="accordion-item">
@@ -543,10 +582,10 @@
                 </a>
                 <button
                   type="button"
-                  class="btn btn-secondary no-print"
+                  class="btn btn-primary no-print"
                   onclick="window.print()"
                 >
-                  <i class="bi bi-printer me-1"></i>Drucken
+                  <i class="bi bi-printer me-1"></i>Drucken / PDF
                 </button>
               </div>
             </div>
@@ -589,6 +628,18 @@
 
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+      Chart.defaults.font.family = "'Lato', system-ui, sans-serif";
+      Chart.register({
+        id: 'redraw-after-font-load',
+        afterInit(chart) {
+          Promise.all([
+            document.fonts.load('400 12px Lato'),
+            document.fonts.load('700 12px Lato'),
+          ]).then(() => chart.update('none'));
+        },
+      });
+    </script>
 
     <script>
       (() => {
@@ -634,38 +685,47 @@
           resizeCharts();
         });
 
-        // Generate random test data and reload chart
-        window.loadTestData = function () {
-          const p = Math.floor(Math.random() * 9900) + 100;
-          const base = Math.log2(p);
-          const factors = [0.9, 1.0, 1.1, 1.2, 1.3];
-          const pick = () =>
-            factors[Math.floor(Math.random() * factors.length)];
-          const v = [parseFloat(base.toFixed(2))];
-          let cum = base;
-          for (let i = 0; i < 12; i++) {
-            cum *= pick();
-            v.push(parseFloat(cum.toFixed(2)));
+        // Read the current result. index.html passes it via localStorage, or via
+        // the URL hash (#d=...) when storage is unavailable. Anything that does
+        // not look like a valid result is treated as "no result".
+        function loadCurrent() {
+          let raw = null;
+          try {
+            const m = /^#d=(.+)$/.exec(location.hash);
+            if (m) raw = decodeURIComponent(m[1]);
+          } catch (e) {
+            raw = null;
           }
-          const additive = [0, 1, 5, 10][Math.floor(Math.random() * 4)];
-          v.push(parseFloat((cum + additive * pick()).toFixed(2)));
-          localStorage.setItem('scenic_current', JSON.stringify({ p, v }));
-          location.reload();
-        };
-
-        // Read current dataset from localStorage
-        const currentRaw = localStorage.getItem('scenic_current');
-        const currentData = currentRaw ? JSON.parse(currentRaw) : null;
-        // TODO: Remove the button "Testdaten laden" once it is deployed. This button is only for testing purposes
+          if (raw === null) {
+            try {
+              raw = localStorage.getItem('scenic_current');
+            } catch (e) {
+              raw = null;
+            }
+          }
+          if (!raw) return null;
+          try {
+            const d = JSON.parse(raw);
+            const ok =
+              d &&
+              typeof d === 'object' &&
+              Array.isArray(d.v) &&
+              d.v.length === STEPS.length &&
+              d.v.every((x) => Number.isFinite(x));
+            return ok ? d : null;
+          } catch (e) {
+            return null;
+          }
+        }
+        const currentData = loadCurrent();
         if (!currentData) {
           document.querySelectorAll('canvas, #totalScoreValue').forEach((e) => {
             e.parentElement.innerHTML =
               '<p class="text-muted text-center py-5">' +
               '<i class="bi bi-exclamation-circle me-2"></i>' +
               'Kein Ergebnis aus SCENIC vorhanden. Bitte füllen Sie zuerst das ' +
-              '<a href="index.html">Formular</a> aus und klicken Sie dort auf „Absenden".' +
-              '<br><button class="btn btn-sm btn-outline-secondary mt-3" onclick="loadTestData()">' +
-              '<i class="bi bi-code-slash me-1"></i>Testdaten laden</button></p>';
+              '<a href="index.html">Formular</a> aus und klicken Sie dort auf „Auswertung anzeigen“.' +
+              '</p>';
           });
           return;
         }
@@ -949,6 +1009,32 @@
 
         renderInputsTable(currentData);
 
+        // Optional donation: only offered here, and only sent when the user
+        // clicks the link and submits the form that opens in a new tab.
+        (function setupDonation(current) {
+          const data = current.data;
+          if (!data || typeof data !== 'object') return;
+          const FORMS_URL =
+            'https://forms.office.com/Pages/ResponsePage.aspx?id=E5sbLDyJpUK7wdeh213bVMA9GzBK5AxOihOVY3tf3slUNVpFVUQ2RENBVjlZT0E1UTcyRTdMNEtQUS4u&r3d54742b902a4453b7a025fe7fc6c89f=';
+          const json = JSON.stringify(data);
+          const blob = encodeURIComponent(json.substring(1, json.length - 1));
+          document.getElementById('donateLink').href = FORMS_URL + blob;
+          document.getElementById('donateSection').classList.remove('d-none');
+
+          const status = document.getElementById('copyStatus');
+          document
+            .getElementById('copyDataBtn')
+            .addEventListener('click', async () => {
+              try {
+                await navigator.clipboard.writeText(blob);
+                status.textContent = 'Angaben kopiert.';
+              } catch (e) {
+                status.textContent =
+                  'Kopieren in diesem Browser nicht möglich.';
+              }
+            });
+        })(currentData);
+
         // Fetch historical data and render chart
         fetch('resources/werteverlauf.json')
           .then((res) => res.json())
@@ -1171,7 +1257,7 @@
               // above the chart serves as its label.
               const currentX = scales.x.getPixelForValue(currentProduct);
               ctx.save();
-              ctx.strokeStyle = 'rgba(13, 110, 253, 0.9)';
+              ctx.strokeStyle = 'rgba(11, 79, 208, 0.9)';
               ctx.lineWidth = 2;
               ctx.beginPath();
               ctx.moveTo(currentX, chartArea.top + 18);
@@ -1185,7 +1271,7 @@
               const medianX = scales.x.getPixelForValue(median);
               ctx.save();
               ctx.fillStyle = '#6c757d';
-              ctx.font = '11px sans-serif';
+              ctx.font = "11px 'Lato', sans-serif";
               ctx.textAlign = 'center';
               ctx.fillText('Median', medianX, chartArea.top + 10);
               ctx.strokeStyle = '#6c757d';
@@ -1207,8 +1293,8 @@
                 // deviation).
                 if (Math.abs(currentX - medianX) > 24) {
                   ctx.save();
-                  ctx.strokeStyle = 'rgba(13, 110, 253, 0.85)';
-                  ctx.fillStyle = 'rgba(13, 110, 253, 0.85)';
+                  ctx.strokeStyle = 'rgba(11, 79, 208, 0.85)';
+                  ctx.fillStyle = 'rgba(11, 79, 208, 0.85)';
                   ctx.lineWidth = 2;
                   ctx.beginPath();
                   ctx.moveTo(medianX, arrowY);
@@ -1357,11 +1443,11 @@
           datasets.push({
             label: `Ihre Veranstaltung`,
             data: current.v,
-            borderColor: 'rgba(13, 110, 253, 1)',
-            backgroundColor: 'rgba(13, 110, 253, 0.1)',
+            borderColor: 'rgba(11, 79, 208, 1)',
+            backgroundColor: 'rgba(11, 79, 208, 0.1)',
             borderWidth: 3.5,
             pointRadius: 5,
-            pointBackgroundColor: 'rgba(13, 110, 253, 1)',
+            pointBackgroundColor: 'rgba(11, 79, 208, 1)',
             pointBorderColor: '#fff',
             pointBorderWidth: 2,
             pointHoverRadius: 7,
@@ -1409,7 +1495,7 @@
                           pointStyle: 'line',
                           lineWidth: 2,
                           ...(item.datasetIndex === currentIdx && {
-                            strokeStyle: 'rgba(13, 110, 253, 1)',
+                            strokeStyle: 'rgba(11, 79, 208, 1)',
                           }),
                         }));
                       // Prepend a single synthetic entry for all grey historical datasets
@@ -1533,9 +1619,12 @@
         return Array.from(root.querySelectorAll(selector));
       }
 
-      queryAll('[data-bs-toggle="tooltip"]').forEach(
-        (el) => new bootstrap.Tooltip(el),
+      const tooltips = queryAll('[data-bs-toggle="tooltip"]').map(
+        (el) => new bootstrap.Tooltip(el, { trigger: 'hover focus' }),
       );
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') tooltips.forEach((t) => t.hide());
+      });
     </script>
   </body>
 </html>
