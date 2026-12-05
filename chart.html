@@ -261,7 +261,7 @@
                   <h1 class="app-title mb-0">Ergebnis</h1>
                   <button
                     type="button"
-                    class="btn btn-outline-secondary no-print"
+                    class="btn btn-outline-light no-print"
                     id="printBtnTop"
                     onclick="window.print()"
                   >
@@ -299,31 +299,26 @@
 
               <section
                 id="donateSection"
-                class="card donate-card no-print d-none mb-4"
+                class="donate-card no-print d-none mb-4"
                 aria-labelledby="donateTitle"
               >
-                <div>
+                <div class="donate-body">
                   <h3 id="donateTitle">
-                    Daten spenden<span class="donate-opt">freiwillig</span>
+                    Daten spenden
+                    <span class="donate-opt">freiwillig</span>
                   </h3>
-                  <p>
+                  <p class="donate-desc">
                     Sie können Ihre anonymisierten Angaben zur
-                    wissenschaftlichen Auswertung beisteuern und helfen damit,
-                    die Vergleichsdaten zu verbessern. Ihr Ergebnis bleibt davon
-                    unberührt.
-                  </p>
-                  <p class="text-muted small">
-                    Übermittelt würden die Personenzahl, Ihre ausgewählten
-                    Antworten und der berechnete Endwert, keine Angaben zu Ihrer
-                    Person. Das Formular öffnet sich in einem neuen Tab
-                    (Microsoft Forms); erst mit dem Absenden dort werden Daten
-                    übertragen.
+                    wissenschaftlichen Auswertung beisteuern. Übermittelt würden
+                    die Personenzahl, Ihre ausgewählten Antworten und der
+                    Endwert — keine personenbezogenen Daten. Ihr Ergebnis bleibt
+                    davon unberührt.
                   </p>
                 </div>
                 <div class="donate-actions">
                   <a
                     id="donateLink"
-                    class="btn btn-primary"
+                    class="btn donate-btn-primary"
                     href="#"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -334,13 +329,13 @@
                   </a>
                   <button
                     type="button"
-                    class="btn btn-outline-secondary"
+                    class="btn donate-btn-secondary"
                     id="copyDataBtn"
                   >
                     Angaben kopieren
                   </button>
                   <span
-                    class="small text-muted"
+                    class="small donate-status"
                     id="copyStatus"
                     role="status"
                   ></span>
@@ -587,10 +582,10 @@
                 </a>
                 <button
                   type="button"
-                  class="btn btn-outline-secondary no-print"
+                  class="btn btn-primary no-print"
                   onclick="window.print()"
                 >
-                  <i class="bi bi-printer me-1"></i>Drucken
+                  <i class="bi bi-printer me-1"></i>Drucken / PDF
                 </button>
               </div>
             </div>

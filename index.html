@@ -1214,6 +1214,12 @@
             })
             .join('');
 
+          const fillPct =
+            totalSteps > 1
+              ? ((activeIndex / (totalSteps - 1)) * 100).toFixed(1) + '%'
+              : '0%';
+          wizardSteps.style.setProperty('--wizard-fill', fillPct);
+
           getById('stepCurrent').textContent = activeIndex + 1;
           getById('stepTotal').textContent = totalSteps;
 

@@ -71,32 +71,35 @@
     U+2215, U+FEFF, U+FFFD;
 }
 
-/* ── Design tokens ───────────────────────────────────────────────────────── */
+/* ── Design tokens (calibrated to extracted FGSV palette) ───────────────── */
 :root {
-  --brand: #0b4fd0;
-  --brand-dark: #0839a0;
-  --brand-rgb: 11, 79, 208;
-  --brand-soft: #e6eefc;
-  --ink: #0b1f44;
-  --accent: #ffc20e;
-  --accent-rgb: 255, 194, 14;
-  --bg: #f2f5fb;
+  --brand: #15337a; /* FGSV Navy – buttons, headings, active step */
+  --brand-dark: #04204e; /* Hover / pressed state */
+  --brand-rgb: 21, 51, 122;
+  --brand-bright: #d2ebf8;
+  --brand-soft: #eef6fa; /* Accent-soft – badge/hover backgrounds */
+  --ink: #15337a; /* Alias for navy, used in legacy rules */
+  --accent: #00a0e1; /* FGSV-Hellblau – title, links, progress */
+  --accent-rgb: 0, 160, 225;
+  --accent-mid: #0069b4; /* Medium blue – secondary hover */
+  --bg: #f6f8fb; /* Page background */
   --card-bg: #fff;
-  --text: #17233f;
-  --muted: #51607a;
-  --border: #d3dcec;
+  --text: #30343f; /* Body text */
+  --text-bright: #f6f8fb; /* Body text on dark background */
+  --muted: #45535f; /* Muted / secondary text */
+  --border: #dce4ec;
   --radius: 10px;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
-
-  /* Bootstrap overrides so every component uses the same blue */
-  --bs-primary: #0b4fd0;
-  --bs-primary-rgb: 11, 79, 208;
-  --bs-link-color: #0b4fd0;
-  --bs-link-color-rgb: 11, 79, 208;
-  --bs-link-hover-color: #0839a0;
-  --bs-link-hover-color-rgb: 8, 57, 160;
-  --bs-body-color: #17233f;
-  --bs-border-color: #d3dcec;
+  --radius-card: 18px; /* Larger radius for step cards */
+  --shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+  /* Bootstrap overrides */
+  --bs-primary: #15337a;
+  --bs-primary-rgb: 21, 51, 122;
+  --bs-link-color: #00a0e1;
+  --bs-link-color-rgb: 0, 160, 225;
+  --bs-link-hover-color: #0069b4;
+  --bs-link-hover-color-rgb: 0, 105, 180;
+  --bs-body-color: #30343f;
+  --bs-border-color: #dce4ec;
   --bs-body-font-family:
     'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
     Arial, sans-serif;
@@ -121,9 +124,9 @@ body {
 
 /* ── Buttons ─────────────────────────────────────────────────────────────── */
 .btn {
-  --bs-btn-border-radius: 8px;
-  --bs-btn-font-weight: 700;
-  --bs-btn-padding-x: 1rem;
+  --bs-btn-border-radius: 999px; /* pill shape */
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-x: 1.25rem;
 }
 
 .btn-primary {
@@ -139,14 +142,14 @@ body {
 }
 
 .btn-outline-secondary {
-  --bs-btn-color: var(--text);
-  --bs-btn-border-color: #c5ccd5;
-  --bs-btn-hover-bg: #eceff3;
-  --bs-btn-hover-color: var(--text);
-  --bs-btn-hover-border-color: #c5ccd5;
-  --bs-btn-active-bg: #e2e6eb;
-  --bs-btn-active-color: var(--text);
-  --bs-btn-active-border-color: #c5ccd5;
+  --bs-btn-color: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: rgba(21, 51, 122, 0.07);
+  --bs-btn-hover-color: var(--brand);
+  --bs-btn-hover-border-color: var(--brand);
+  --bs-btn-active-bg: rgba(21, 51, 122, 0.13);
+  --bs-btn-active-color: var(--brand);
+  --bs-btn-active-border-color: var(--brand);
   --bs-btn-disabled-color: #9aa4b0;
   --bs-btn-disabled-border-color: #e1e5ea;
 }
@@ -198,9 +201,9 @@ body {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #fff;
-  color: var(--muted);
-  border: 1px solid #b9c1cb;
+  background: var(--brand-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent);
   padding: 0;
   font-family: inherit;
   font-size: 0.68rem;
@@ -237,7 +240,7 @@ body {
 /* ── Cards ───────────────────────────────────────────────────────────────── */
 .card {
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   background: var(--card-bg);
   box-shadow: var(--shadow);
 }
@@ -252,66 +255,70 @@ body {
 
 /* ── Page heading ────────────────────────────────────────────────────────── */
 .app-title {
-  font-weight: 900;
+  font-weight: 300; /* renders as Lato 400 – deliberately light */
   font-size: 2.4rem;
   letter-spacing: -0.01em;
+  color: var(--accent); /* FGSV-Hellblau */
 }
 
 .app-title .badge {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   vertical-align: middle;
   margin-left: 0.4rem;
-  padding: 0.35em 0.7em;
+  padding: 0.3em 0.75em;
   border-radius: 999px;
-  background: var(--accent) !important;
-  color: var(--ink) !important;
+  background: var(--brand-soft) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--accent);
 }
 
 /* ── Navigation & footer ─────────────────────────────────────────────────── */
 .navbar,
 .navbar.bg-light {
-  --bs-navbar-color: rgba(255, 255, 255, 0.78);
-  --bs-navbar-hover-color: #fff;
-  --bs-navbar-active-color: #fff;
-  --bs-navbar-brand-color: #fff;
-  --bs-navbar-brand-hover-color: #fff;
-  background: var(--ink) !important;
-  border-bottom: 0;
+  --bs-navbar-color: var(--muted);
+  --bs-navbar-hover-color: var(--brand);
+  --bs-navbar-active-color: var(--brand);
+  --bs-navbar-brand-color: var(--brand);
+  --bs-navbar-brand-hover-color: var(--brand);
+  background: #fff !important;
+  border-bottom: 1px solid var(--border);
   box-shadow: none;
   padding: 0.6rem 0;
 }
 
 .navbar-brand {
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.08em;
-  color: #fff;
+  color: var(--brand);
   font-size: 1.2rem;
 }
 
 .navbar .nav-link {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--muted);
   padding: 0.5rem 0.85rem;
 }
 
 .navbar .nav-link:hover {
-  color: #fff;
+  color: var(--brand);
 }
 
 .navbar .nav-link.active {
-  color: #fff;
+  color: var(--brand);
   box-shadow: inset 0 -3px 0 var(--accent);
 }
 
 .navbar-toggler {
-  border-color: rgba(255, 255, 255, 0.45);
+  border: 0;
+  padding: 0.4rem;
 }
 
 .navbar-toggler-icon {
-  filter: invert(1);
+  filter: none;
 }
 
 @media (max-width: 991.98px) {
@@ -353,45 +360,33 @@ footer.border-top a:hover {
 
 /* ── Page hero ───────────────────────────────────────────────────────────── */
 .page-hero {
-  background: var(--brand);
-  color: #fff;
+  background: linear-gradient(to right, var(--brand), var(--accent));
+  color: var(--text-bright);
   padding: 2.5rem 0 2.75rem;
-  border-bottom: 5px solid var(--accent);
 }
 
-.page-hero .container h1,
-.page-hero .container h2.app-subtitle {
-  color: #fff;
+.page-hero .container h1 {
+  color: var(--text-bright); /* FGSV-Hellblau for the SCENIC title */
 }
 
 .page-hero .container h2.app-subtitle {
-  opacity: 0.92;
+  color: var(--text-bright); /* Navy for the subtitle */
+  opacity: 1;
 }
 
 .page-hero .text-muted,
 .page-hero p {
-  color: rgba(255, 255, 255, 0.9) !important;
+  color: var(--text-bright) !important;
 }
 
 .page-hero a {
-  color: #fff;
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .page-hero a:hover {
-  color: var(--accent);
-}
-
-.page-hero .btn-outline-secondary {
-  --bs-btn-color: #fff;
-  --bs-btn-border-color: rgba(255, 255, 255, 0.65);
-  --bs-btn-hover-bg: rgba(255, 255, 255, 0.16);
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-border-color: #fff;
-  --bs-btn-active-bg: rgba(255, 255, 255, 0.24);
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-border-color: #fff;
+  color: var(--brand);
 }
 
 @media print {
@@ -430,6 +425,7 @@ footer.border-top a:hover {
   justify-content: space-between;
 }
 
+/* Background track */
 .wizard-steps::before {
   content: '';
   position: absolute;
@@ -439,10 +435,26 @@ footer.border-top a:hover {
   height: 2px;
   background-color: var(--border);
   transform: translateY(-50%);
+  z-index: 0;
+}
+
+/* Accent fill up to the active step (width set via --wizard-fill in JS) */
+.wizard-steps::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  height: 2px;
+  background-color: var(--accent);
+  transform: translateY(-50%);
+  width: var(--wizard-fill, 0%);
+  transition: width 0.3s ease;
+  z-index: 0;
 }
 
 .wizard-step {
   position: relative;
+  z-index: 1;
   width: 26px;
   height: 26px;
   border-radius: 50%;
@@ -457,16 +469,16 @@ footer.border-top a:hover {
 }
 
 .wizard-step.completed {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #fff;
+  background: var(--brand-soft);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .wizard-step.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--ink);
-  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.35);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  box-shadow: none;
 }
 
 /* ── Last form step ──────────────────────────────────────────────────────── */
@@ -545,7 +557,7 @@ footer.border-top a:hover {
   font-size: 3.75rem;
   font-weight: 900;
   line-height: 1.1;
-  color: var(--brand);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -559,84 +571,111 @@ footer.border-top a:hover {
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.4rem 1.6rem;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--ink);
+  gap: 2rem;
+  padding: 1.75rem 2rem;
+  background: var(--brand);
+  border-radius: var(--radius-card);
+  color: #fff;
+}
+
+.donate-body {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .container .donate-card h3 {
-  margin: 0 0 0.35rem;
-  font-size: 1.2rem;
-  font-weight: 900;
-  color: var(--ink);
-}
-
-.donate-card .btn-primary {
-  --bs-btn-bg: var(--ink);
-  --bs-btn-border-color: var(--ink);
-  --bs-btn-hover-bg: #000;
-  --bs-btn-hover-border-color: #000;
-  --bs-btn-active-bg: #000;
-  --bs-btn-active-border-color: #000;
-  --bs-btn-color: #fff;
-}
-
-.donate-card .btn-outline-secondary {
-  --bs-btn-color: var(--ink);
-  --bs-btn-border-color: var(--ink);
-  --bs-btn-hover-bg: rgba(11, 31, 68, 0.1);
-  --bs-btn-hover-color: var(--ink);
-  --bs-btn-hover-border-color: var(--ink);
-  --bs-btn-active-bg: rgba(11, 31, 68, 0.16);
-  --bs-btn-active-color: var(--ink);
-  --bs-btn-active-border-color: var(--ink);
-}
-
-.donate-card .text-muted {
-  color: rgba(11, 31, 68, 0.78) !important;
-}
-
-.donate-card .donate-opt {
-  font-size: 0.72rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: #fff;
-  background: var(--ink);
-  border: 0;
-  border-radius: 999px;
-  padding: 0.1rem 0.55rem;
-  margin-left: 0.4rem;
-  vertical-align: middle;
 }
 
-.donate-card p {
+.donate-desc {
   margin: 0;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.donate-card p + p {
-  margin-top: 0.4rem;
+.donate-opt {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  margin-left: 0.5rem;
+  vertical-align: middle;
 }
 
 .donate-actions {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0.5rem;
+  gap: 0.6rem;
   flex-shrink: 0;
-  min-width: 190px;
+  min-width: 200px;
 }
 
-.donate-actions .btn {
+.donate-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
   white-space: nowrap;
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--accent);
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 }
 
-.donate-actions .small {
-  color: var(--ink) !important;
+.donate-btn-primary:hover,
+.donate-btn-primary:focus-visible {
+  background: #0088c2;
+  border-color: #0088c2;
+  color: #fff;
+}
+
+.donate-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.donate-btn-secondary:hover,
+.donate-btn-secondary:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.75);
+  color: #fff;
+}
+
+.donate-status {
+  color: rgba(255, 255, 255, 0.65);
   text-align: center;
   min-height: 1.2em;
+  font-size: 0.85rem;
 }
 
 /* ── Content pages ───────────────────────────────────────────────────────── */
@@ -732,7 +771,7 @@ figure.content-figure .fig-row img {
 
 .definition-quote {
   background: var(--brand-soft);
-  border: 1px solid #c3d3f0;
+  border: 1px solid rgba(31, 160, 220, 0.3);
   padding: 0.9rem 1.15rem;
   margin: 1.25rem 0;
   border-radius: var(--radius);
@@ -962,7 +1001,7 @@ figure.content-figure .fig-row img {
 
 .container h2 {
   font-size: 1.65rem;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .container h3 {
@@ -972,8 +1011,8 @@ figure.content-figure .fig-row img {
 
 .container h2.app-subtitle {
   font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--muted);
+  font-weight: 400;
+  color: var(--brand);
   margin: 0 0 1.1rem;
 }
 
@@ -1008,7 +1047,7 @@ figure.content-figure video {
   }
 
   .app-title {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     line-height: 1.2;
     margin-bottom: 0.5rem;
   }
@@ -1024,7 +1063,8 @@ figure.content-figure video {
   .donate-card {
     flex-direction: column;
     align-items: stretch;
-    gap: 1rem;
+    gap: 1.25rem;
+    padding: 1.25rem 1.25rem;
   }
 
   .donate-actions {
