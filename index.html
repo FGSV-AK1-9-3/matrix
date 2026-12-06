@@ -62,865 +62,872 @@
       </div>
     </header>
 
-    <div class="container pb-5 pt-4">
-      <!-- Tabs mit Icons -->
-      <ul class="nav nav-tabs mt-4" id="mainTabs" role="tablist">
-        <li class="nav-item">
-          <button
-            class="nav-link active"
-            data-bs-toggle="tab"
-            data-bs-target="#tab-grunddaten"
-            type="button"
-          >
-            <i class="bi bi-clipboard2 me-1"></i>Grunddaten
-          </button>
-        </li>
-        <li class="nav-item">
-          <button
-            class="nav-link"
-            data-bs-toggle="tab"
-            data-bs-target="#tab-gelaende"
-            type="button"
-          >
-            <i class="bi bi-geo me-1"></i>Veranstaltungsgelände
-          </button>
-        </li>
-        <li class="nav-item">
-          <button
-            class="nav-link"
-            data-bs-toggle="tab"
-            data-bs-target="#tab-gestalt"
-            type="button"
-          >
-            <i class="bi bi-diagram-3 me-1"></i>Gestalt
-          </button>
-        </li>
-        <li class="nav-item">
-          <button
-            class="nav-link"
-            data-bs-toggle="tab"
-            data-bs-target="#tab-beschaffenheit"
-            type="button"
-          >
-            <i class="bi bi-building-gear me-1"></i>Beschaffenheit
-          </button>
-        </li>
-        <li class="nav-item">
-          <button
-            class="nav-link"
-            data-bs-toggle="tab"
-            data-bs-target="#tab-verlauf"
-            type="button"
-          >
-            <i class="bi bi-clock-history me-1"></i>Veranstaltungsverlauf
-          </button>
-        </li>
-        <li class="nav-item">
-          <button
-            class="nav-link"
-            data-bs-toggle="tab"
-            data-bs-target="#tab-wiederkehr"
-            type="button"
-          >
-            <i class="bi bi-arrow-repeat me-1"></i>Wiederkehr
-          </button>
-        </li>
-        <li class="nav-item">
-          <button
-            class="nav-link"
-            data-bs-toggle="tab"
-            data-bs-target="#tab-verhalten"
-            type="button"
-          >
-            <i class="bi bi-people me-1"></i>Besuchendenverhalten
-          </button>
-        </li>
-        <li class="nav-item ms-auto">
-          <button
-            class="nav-link"
-            data-bs-toggle="tab"
-            data-bs-target="#tab-donate"
-            type="button"
-          >
-            <i class="bi bi-graph-up me-1"></i>Auswertung
-          </button>
-        </li>
-      </ul>
+    <main id="main-content">
+      <div class="container pb-5 pt-4">
+        <!-- Tabs mit Icons -->
+        <ul class="nav nav-tabs mt-4" id="mainTabs" role="tablist">
+          <li class="nav-item">
+            <button
+              class="nav-link active"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-grunddaten"
+              type="button"
+            >
+              <i class="bi bi-clipboard2 me-1"></i>Grunddaten
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-gelaende"
+              type="button"
+            >
+              <i class="bi bi-geo me-1"></i>Veranstaltungsgelände
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-gestalt"
+              type="button"
+            >
+              <i class="bi bi-diagram-3 me-1"></i>Gestalt
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-beschaffenheit"
+              type="button"
+            >
+              <i class="bi bi-building-gear me-1"></i>Beschaffenheit
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-verlauf"
+              type="button"
+            >
+              <i class="bi bi-clock-history me-1"></i>Veranstaltungsverlauf
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-wiederkehr"
+              type="button"
+            >
+              <i class="bi bi-arrow-repeat me-1"></i>Wiederkehr
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-verhalten"
+              type="button"
+            >
+              <i class="bi bi-people me-1"></i>Besuchendenverhalten
+            </button>
+          </li>
+          <li class="nav-item ms-auto">
+            <button
+              class="nav-link"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-donate"
+              type="button"
+            >
+              <i class="bi bi-graph-up me-1"></i>Auswertung
+            </button>
+          </li>
+        </ul>
 
-      <div id="mobileStepper" class="mb-4">
-        <div class="small text-muted mb-2">
-          Schritt <span id="stepCurrent">1</span> von
-          <span id="stepTotal">8</span>
+        <div id="mobileStepper" class="mb-4">
+          <div class="small text-muted mb-2">
+            Schritt <span id="stepCurrent">1</span> von
+            <span id="stepTotal">8</span>
+          </div>
+
+          <div id="wizardSteps" class="wizard-steps mb-3"></div>
+
+          <h3 class="mt-3 mb-0" id="stepTitle">Grunddaten</h3>
         </div>
 
-        <div id="wizardSteps" class="wizard-steps mb-3"></div>
+        <form class="mt-4" id="matrixForm" novalidate>
+          <div
+            class="alert alert-danger d-none"
+            role="alert"
+            id="stepAlert"
+          ></div>
+          <div class="tab-content">
+            <!-- GRUNDDATEN -->
+            <div class="tab-pane fade show active" id="tab-grunddaten">
+              <div class="card step-card">
+                <div class="row form-grid">
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="grunddaten_personenzahl"
+                    >
+                      Personenzahl
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Personenzahl"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Erwartete Anzahl der gleichzeitig maximal anwesenden Personen auf dem Veranstaltungsgelände."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <input
+                      id="grunddaten_personenzahl"
+                      name="grunddaten_personenzahl"
+                      class="form-control"
+                      type="number"
+                      min="1"
+                      max="1000000"
+                      step="1"
+                      inputmode="numeric"
+                      placeholder="z. B. 2000"
+                      required
+                    />
+                  </div>
+                </div>
+                <p class="text-muted small mt-2 mb-0">
+                  <span class="text-danger fw-bold">*</span> Pflichtangabe
+                </p>
+              </div>
+            </div>
 
-        <h5 class="mt-3 mb-0" id="stepTitle">Grunddaten</h5>
+            <!-- VERANSTALTUNGSGELÄNDE -->
+            <div class="tab-pane fade" id="tab-gelaende">
+              <div class="card step-card">
+                <div class="row form-grid">
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="veranstaltungsgelaende_flaechenverhaeltnis"
+                      >Flächenverhältnis
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Flächenverhältnis"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Verhältnis der für Besuchende zugänglichen Fläche auf dem Veranstaltungsgelände zur erwarteten Besucherzahl. Veranstaltungsgelände: Die durch den Veranstaltenden für die Veranstaltung gewidmete Flächen. Dazu gehören auch Teilflächen."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="veranstaltungsgelaende_flaechenverhaeltnis"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.0">
+                        Die für Besuchende zugängliche Fläche entspricht der
+                        erwarteten Besucherzahl bei einer Belegungsdichte von 2
+                        Personen pro Quadratmeter; geordneter Personenfluss.
+                      </option>
+                      <option value="0.9">
+                        Die zugängliche Fläche ist um mehr als 20 % größer als
+                        die bei 2 Pers./m² erforderliche Fläche; mehr
+                        Bewegungsfreiheit, weniger Verdichtung.
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="veranstaltungsgelaende_verkehrsstaerke"
+                      >Personenverkehrsstärke (qs)
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Personenverkehrsstärke (qs)"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Personenverkehrsstärke: Anzahl der sich bewegenden Personen je Zeiteinheit an einer messbaren Wegbreite der Strecke, bewertet in Personen/(m&middot;s)."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="veranstaltungsgelaende_verkehrsstaerke"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="0.9">
+                        Die erwartete spezifische Personenverkehrsstärke (qs)
+                        beträgt ≤ 0,7 Pers./ms (z. B. auf An-/Abreisewegen oder
+                        Teilflächen). Überwiegend störungsfrei.
+                      </option>
+                      <option value="1.0">
+                        Die erwartete spezifische Personenverkehrsstärke (qs)
+                        beträgt ≤ 1,3 Pers./ms. Normale bis leicht erhöhte
+                        Auslastung.
+                      </option>
+                      <option value="1.1">
+                        Die erwartete spezifische Personenverkehrsstärke (qs)
+                        überschreitet 1,3 Pers./ms. Temporäre Verdichtungen
+                        möglich.
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="veranstaltungsgelaende_stoerungen"
+                      >Störungen auf Flucht‑ und Rettungswegen
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Störungen auf Flucht‑ und Rettungswegen"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Störungen durch z. B. gegenläufige Ströme, parallele Nutzungen oder Änderungen im Veranstaltungsverlauf, die Flucht- und Rettungswege beeinträchtigen können."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="veranstaltungsgelaende_stoerungen"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.2">
+                        Störungen (z. B. gegenläufige Ströme, parallele
+                        Nutzungen oder Änderungen im Veranstaltungsverlauf) sind
+                        wahrscheinlich.
+                      </option>
+                      <option value="1.0">
+                        Störungen auf den Flucht‑ und Rettungswegen sind
+                        unwahrscheinlich; die Wegeführung dürfte ohne
+                        wesentliche Einschränkungen funktionieren.
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="veranstaltungsgelaende_wegfuehrung"
+                      >Wegführung
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Wegführung"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Topographische Gegebenheiten: Verteilung, Beschaffenheit und Zugänglichkeit von Teilflächen und Örtlichkeiten auf dem Veranstaltungsgelände, die eine übersichtliche oder unübersichtliche Orientierung bedingen."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="veranstaltungsgelaende_wegfuehrung"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.2">
+                        Bauliche Anlagen und/oder topographische Gegebenheiten
+                        bedingen eine unübersichtliche Wegführung; Orientierung
+                        erschwert.
+                      </option>
+                      <option value="1.0">
+                        Bauliche Anlagen und/oder topographische Gegebenheiten
+                        erlauben eine übersichtliche Wegführung; gute
+                        Orientierung.
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="veranstaltungsgelaende_einlass_auslass"
+                      >Einlass / Auslass
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Einlass / Auslass"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Einlass: Vorgang zur Gewährung einer geordneten Anreise zu den Publikumsflächen. Auslass: Vorgang zur Gewährung einer geordneten Abreise von den Publikumsflächen. Gibt es beim Ein- und Auslass Bereiche, die getrennt sind und andere, bei denen Ein- und Auslass räumlich nicht getrennt sind, ist räumlich nicht getrennt anzukreuzen."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="veranstaltungsgelaende_einlass_auslass"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.0">
+                        Ein‑ und Auslass sind räumlich getrennt; klare
+                        Strömungsrichtungen unterstützen einen geordneten
+                        Ablauf.
+                      </option>
+                      <option value="1.1">
+                        Ein‑ und Auslass sind räumlich nicht getrennt;
+                        Begegnungsströme können den Ablauf verlangsamen.
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <p class="text-muted small mt-2 mb-0">
+                  <span class="text-danger fw-bold">*</span> Pflichtangabe
+                </p>
+              </div>
+            </div>
+
+            <!-- GESTALT -->
+            <div class="tab-pane fade" id="tab-gestalt">
+              <div class="card step-card">
+                <div class="row form-grid">
+                  <div class="col-md-6">
+                    <label class="form-label required" for="gestalt_grundform"
+                      >Grundform der Veranstaltungsfläche
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Grundform der Veranstaltungsfläche"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Gestalt: Räumliche Anordnung von Szenen- und Publikumsfläche auf dem Veranstaltungsgelände. Szenenfläche: Flächen für künstlerische und andere Darbietungen. Attraktionsfläche: Für Besuchende nicht zugängliche Flächen mit Angeboten und Leistungen."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select id="gestalt_grundform" class="form-select" required>
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.0">
+                        Muster: Szenen‑/Attraktionsfläche und Publikumsfläche
+                        sind getrennt; das unterstützt eine geordnete
+                        Besucherführung.
+                      </option>
+                      <option value="1.1">
+                        Vieleck: mehrere Szenen/Attraktionen mit wechselnden
+                        Besucherströmen; komplexere Bewegungsmuster möglich.
+                      </option>
+                      <option value="1.2">
+                        Umzug: veränderliche Szenenfläche/Attraktion bei
+                        überwiegend statischer Publikumsfläche; Treffpunkte
+                        können sich im Verlauf verlagern.
+                      </option>
+                      <option value="1.3">
+                        Marktplatz: keine Trennung von Szenen‑/Attraktionsfläche
+                        und Publikumsfläche; offene, frei gestaltete
+                        Bewegungsflächen.
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <p class="text-muted small mt-2 mb-0">
+                  <span class="text-danger fw-bold">*</span> Pflichtangabe
+                </p>
+              </div>
+            </div>
+
+            <!-- BESCHAFFENHEIT -->
+            <div class="tab-pane fade" id="tab-beschaffenheit">
+              <div class="card step-card">
+                <div class="row form-grid">
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="beschaffenheit_entlastungsflaechen"
+                    >
+                      Möglichkeit zur Einrichtung von Entlastungsflächen
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Möglichkeit zur Einrichtung von Entlastungsflächen"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Entlastungsflächen: Bereiche des Veranstaltungsgeländes und des angrenzenden Verkehrsraums, die zusätzlichen Platz für die Verteilung von Besuchenden bieten."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="beschaffenheit_entlastungsflaechen"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.0">
+                        Es bestehen Möglichkeiten zur Einrichtung von
+                        Entlastungsflächen; dadurch können Besuchendenströme im
+                        Bedarfsfall gezielt entzerrt werden.
+                      </option>
+                      <option value="1.1">
+                        Es bestehen keine realistischen Möglichkeiten für
+                        Entlastungsflächen; Ausweichräume sind begrenzt.
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="beschaffenheit_befestigung"
+                    >
+                      Befestigter Grund mit befahrbaren Wegen
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Befestigter Grund mit befahrbaren Wegen"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Beschaffenheit: Eigenschaften des Veranstaltungsgeländes, die für die Nutzbarkeit der Veranstaltung über den Veranstaltungsverlauf relevant sind (Untergrund, Zugänglichkeit, Befahrbarkeit)."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="beschaffenheit_befestigung"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.0">
+                        Der Untergrund ist befestigt und befahrbar; Logistik und
+                        Einsatzfahrzeuge können sich zuverlässig bewegen.
+                      </option>
+                      <option value="1.1">
+                        Der Untergrund ist nicht befestigt; Mobilität und
+                        Zugänglichkeit können eingeschränkt sein (insbesondere
+                        bei Nässe).
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="beschaffenheit_wetterlage"
+                    >
+                      Wetterlage
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Wetterlage"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Beschaffenheit: Einfluss von Regen, Wind, Bodenbeschaffenheit u. Ä. auf die Nutzbarkeit des Veranstaltungsgeländes."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="beschaffenheit_wetterlage"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.3">
+                        Die Wetterlage kann die Nutzbarkeit des Geländes stark
+                        beeinflussen (z. B. durch Regen, Wind oder aufgeweichten
+                        Boden).
+                      </option>
+                      <option value="1.0">
+                        Die Wetterlage beeinflusst die Nutzbarkeit des Geländes
+                        nicht in relevantem Maß.
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <p class="text-muted small mt-2 mb-0">
+                  <span class="text-danger fw-bold">*</span> Pflichtangabe
+                </p>
+              </div>
+            </div>
+
+            <!-- VERANSTALTUNGSVERLAUF -->
+            <div class="tab-pane fade" id="tab-verlauf">
+              <div class="card step-card">
+                <div class="row form-grid">
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="veranstaltungsverlauf_einlasskontrolle"
+                      >Einlasskontrolle
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Einlasskontrolle"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Einlasskontrollstelle: Örtlichkeit der Kontrolle anreisender Personen auf Einlassberechtigung oder mitgebrachte Gegenstände."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="veranstaltungsverlauf_einlasskontrolle"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.3">
+                        Es erfolgt keine Einlasskontrolle; der Zugang ist frei
+                        und unreguliert (schnelleres Einströmen, jedoch weniger
+                        Steuerung).
+                      </option>
+                      <option value="1.0">
+                        Es erfolgt eine Einlasskontrolle; der Eintritt ist
+                        geordnet, zeitweise können Wartezonen entstehen.
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="veranstaltungsverlauf_zuablauf"
+                      >Zu‑ und Ablauf bei Ein‑/Auslass
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Zu‑ und Ablauf bei Ein‑/Auslass"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Einlasszeit: Zeitraum, in dem die Besuchenden Zugang zum Veranstaltungsgelände erhalten. Der Zu- und Ablauf beschreibt den zeitlichen Verlauf von An- und Abreise."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="veranstaltungsverlauf_zuablauf"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.0">
+                        Der Zu‑ und Ablauf erfolgt kontinuierlich; gleichmäßige
+                        Personenströme sind zu erwarten.
+                      </option>
+                      <option value="1.3">
+                        Der Zu‑ und Ablauf erfolgt in einem oder mehreren
+                        Schüben; zeitweise Verdichtungen sind möglich.
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="veranstaltungsverlauf_attraktionen"
+                      >Attraktionen / Bühnen
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Attraktionen / Bühnen"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Attraktion: Angebot im Veranstaltungsverlauf oder Örtlichkeit auf dem Veranstaltungsgelände, das oder die einen größeren Anteil der Besuchenden anzieht."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="veranstaltungsverlauf_attraktionen"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.2">
+                        Es existieren mehrere Attraktionen bzw. Bühnen; die
+                        Ströme verteilen sich, bleiben aber dynamisch.
+                      </option>
+                      <option value="1.0">
+                        Es existiert nur eine Attraktion bzw. Bühne; der
+                        Personenfluss konzentriert sich stärker auf einen
+                        Bereich.
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <p class="text-muted small mt-2 mb-0">
+                  <span class="text-danger fw-bold">*</span> Pflichtangabe
+                </p>
+              </div>
+            </div>
+
+            <!-- WIEDERKEHR -->
+            <div class="tab-pane fade" id="tab-wiederkehr">
+              <div class="card step-card">
+                <div class="row form-grid">
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="wiederkehrende_veranstaltung_erfahrung"
+                      >Erfahrung der Veranstaltenden
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Erfahrung der Veranstaltenden"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Erfahrung (der Veranstaltenden): Aus Wahrnehmen und Lernen erworbene Befähigung der Veranstaltenden und der eingesetzten Beschäftigten zur Planung und Umsetzung der Veranstaltung."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="wiederkehrende_veranstaltung_erfahrung"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.0">
+                        Die Veranstaltung ist wiederkehrend; Veranstaltende,
+                        Veranstaltungsort und Veranstaltungsablauf sind
+                        gleichbleibend (Prozesse sind erprobt).
+                      </option>
+                      <option value="5.0">
+                        Die Veranstaltung findet mit dem aktuellen Ablauf
+                        erstmalig an diesem Ort statt; Veranstaltende verfügen
+                        über Erfahrung mit vergleichbaren Veranstaltungen.
+                      </option>
+                      <option value="10.0">
+                        Die Veranstaltung findet erstmalig an diesem Ort statt;
+                        Veranstaltende verfügen bislang nicht über vergleichbare
+                        Erfahrung.
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="wiederkehrende_veranstaltung_stoerungen"
+                      >Historische Störungen
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Historische Störungen"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Wiederkehrende Veranstaltung: Mit vergleichbarem Veranstaltungsverlauf bereits durchgeführte Veranstaltung. Historische Störungen beziehen sich auf dokumentierte Vorfälle früherer Veranstaltungen."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="wiederkehrende_veranstaltung_stoerungen"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="0.0">
+                        Bei früheren Veranstaltungen kam es zu keinen
+                        dokumentierten Störungen. Anzahl und Umfang der Einsätze
+                        entsprachen den gängigen Einsatzzahlen.
+                      </option>
+                      <option value="5.0">
+                        Bei früheren Veranstaltungen kam es zu dokumentierten
+                        Störungen. Anzahl und Umfang der Einsätze entsprachen
+                        nicht den gängigen Einsatzzahlen.
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <p class="text-muted small mt-2 mb-0">
+                  <span class="text-danger fw-bold">*</span> Pflichtangabe
+                </p>
+              </div>
+            </div>
+
+            <!-- BESUCHENDENVERHALTEN -->
+            <div class="tab-pane fade" id="tab-verhalten">
+              <div class="card step-card">
+                <div class="row form-grid">
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="besuchendenverhalten_ort_ablauf"
+                      >Ortskenntnis & Ablaufkenntnis
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Ortskenntnis & Ablaufkenntnis"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Ortskunde: Kenntnis der Besuchenden zum Veranstaltungsgelände sowie zur räumlichen Verteilung der Bewegungsflächen und Angebote. Sind die Besuchenden ortsunkundig und ist der Veranstaltungsablauf unbekannt, ist „Die Mehrheit der erwarteten Besuchenden ist ortsunkundig.“ anzukreuzen."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="besuchendenverhalten_ort_ablauf"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="0.8">
+                        Die Mehrheit der erwarteten Besuchenden ist ortskundig;
+                        der Veranstaltungsablauf ist den Besuchenden bekannt.
+                      </option>
+                      <option value="1.2">
+                        Die Mehrheit der erwarteten Besuchenden ist
+                        ortsunkundig.
+                      </option>
+                      <option value="1.3">
+                        Die Mehrheit der erwarteten Besuchenden ist ortskundig;
+                        der Veranstaltungsablauf ist den Besuchenden unbekannt.
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="besuchendenverhalten_involvement"
+                      >Involvement (Bindung/Engagement)
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Involvement (Bindung/Engagement)"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Involvement: Grad der Bereitschaft, Inhalte und Ideen einer Veranstaltung als die eigenen und das Miteinander auf einer Veranstaltung als erstrebenswerte Gemeinschaft zu betrachten."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="besuchendenverhalten_involvement"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.2">
+                        Ein größerer Anteil der erwarteten Besuchenden hat ein
+                        hohes Involvement (aktivere Teilnahme/Bewegung möglich).
+                      </option>
+                      <option value="1.0">
+                        Nur ein kleiner Anteil der erwarteten Besuchenden hat
+                        ein hohes Involvement; das Gesamtverhalten bleibt eher
+                        ruhig.
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      class="form-label required"
+                      for="besuchendenverhalten_soziale_gruppen"
+                      >Besondere soziale Gruppen
+                      <button
+                        type="button"
+                        class="help-icon"
+                        aria-label="Hilfe: Besondere soziale Gruppen"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="Besuchendenverhalten: Prognosen zu Merkmalen und Verhaltensweisen der Besuchenden, insbesondere bei besonderen sozialen Gruppen (z. B. Jugendgruppen, Senior:innen, Familien), die die durchschnittliche Bewegungsgeschwindigkeit verändern können."
+                      >
+                        ?
+                      </button>
+                    </label>
+                    <select
+                      id="besuchendenverhalten_soziale_gruppen"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">Bitte wählen…</option>
+                      <option value="1.2">
+                        Besondere soziale Gruppen sind zu erwarten, die die
+                        durchschnittliche Bewegungsgeschwindigkeit verändern
+                        (z. B. Jugendgruppen, Senior:innen, Familien).
+                      </option>
+                      <option value="1.0">
+                        Es sind keine besonderen sozialen Gruppen zu erwarten;
+                        die durchschnittliche Bewegungsgeschwindigkeit bleibt
+                        voraussichtlich normal.
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <p class="text-muted small mt-2 mb-0">
+                  <span class="text-danger fw-bold">*</span> Pflichtangabe
+                </p>
+              </div>
+            </div>
+
+            <!-- DATEN SPENDEN -->
+            <div class="tab-pane fade" id="tab-donate">
+              <div class="result-hero">
+                <div class="result-box">
+                  <p class="result-sub">
+                    Mit einem Klick auf „Auswertung anzeigen“ sehen Sie eine
+                    <b>interaktive Auswertung</b>, die
+                    <b
+                      >Ihre Veranstaltung im Vergleich zu bereits vorhandenen
+                      Daten einordnet</b
+                    >.
+                  </p>
+                  <p class="result-sub mb-4">
+                    Dabei werden keine Daten übermittelt. Auf der Ergebnisseite
+                    können Sie Ihre anonymisierten Angaben anschließend
+                    <b>freiwillig</b> zur wissenschaftlichen Auswertung spenden.
+                  </p>
+                  <button
+                    class="btn btn-primary btn-lg"
+                    type="submit"
+                    id="submitBtn"
+                  >
+                    Auswertung anzeigen<i class="bi bi-arrow-right ms-2"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buttons unter dem Formular -->
+          <div class="d-flex gap-2 mt-3">
+            <button
+              class="btn btn-outline-secondary"
+              type="button"
+              id="prevStepBtn"
+            >
+              <i class="bi bi-arrow-left me-2"></i>Zurück
+            </button>
+
+            <button
+              class="btn btn-link btn-sm text-muted text-decoration-none"
+              type="reset"
+            >
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Zurücksetzen
+            </button>
+
+            <button
+              class="btn btn-primary ms-auto"
+              type="button"
+              id="nextStepBtn"
+            >
+              Nächster Schritt<i class="bi bi-arrow-right ms-2"></i>
+            </button>
+          </div>
+        </form>
       </div>
-
-      <form class="mt-4" id="matrixForm" novalidate>
-        <div
-          class="alert alert-danger d-none"
-          role="alert"
-          id="stepAlert"
-        ></div>
-        <div class="tab-content">
-          <!-- GRUNDDATEN -->
-          <div class="tab-pane fade show active" id="tab-grunddaten">
-            <div class="card step-card">
-              <div class="row form-grid">
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="grunddaten_personenzahl"
-                  >
-                    Personenzahl
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Personenzahl"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Erwartete Anzahl der gleichzeitig maximal anwesenden Personen auf dem Veranstaltungsgelände."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <input
-                    id="grunddaten_personenzahl"
-                    name="grunddaten_personenzahl"
-                    class="form-control"
-                    type="number"
-                    min="1"
-                    max="1000000"
-                    step="1"
-                    inputmode="numeric"
-                    placeholder="z. B. 2000"
-                    required
-                  />
-                </div>
-              </div>
-              <p class="text-muted small mt-2 mb-0">
-                <span class="text-danger fw-bold">*</span> Pflichtangabe
-              </p>
-            </div>
-          </div>
-
-          <!-- VERANSTALTUNGSGELÄNDE -->
-          <div class="tab-pane fade" id="tab-gelaende">
-            <div class="card step-card">
-              <div class="row form-grid">
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="veranstaltungsgelaende_flaechenverhaeltnis"
-                    >Flächenverhältnis
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Flächenverhältnis"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Verhältnis der für Besuchende zugänglichen Fläche auf dem Veranstaltungsgelände zur erwarteten Besucherzahl. Veranstaltungsgelände: Die durch den Veranstaltenden für die Veranstaltung gewidmete Flächen. Dazu gehören auch Teilflächen."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="veranstaltungsgelaende_flaechenverhaeltnis"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.0">
-                      Die für Besuchende zugängliche Fläche entspricht der
-                      erwarteten Besucherzahl bei einer Belegungsdichte von 2
-                      Personen pro Quadratmeter; geordneter Personenfluss.
-                    </option>
-                    <option value="0.9">
-                      Die zugängliche Fläche ist um mehr als 20 % größer als die
-                      bei 2 Pers./m² erforderliche Fläche; mehr
-                      Bewegungsfreiheit, weniger Verdichtung.
-                    </option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="veranstaltungsgelaende_verkehrsstaerke"
-                    >Personenverkehrsstärke (qs)
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Personenverkehrsstärke (qs)"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Personenverkehrsstärke: Anzahl der sich bewegenden Personen je Zeiteinheit an einer messbaren Wegbreite der Strecke, bewertet in Personen/(m&middot;s)."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="veranstaltungsgelaende_verkehrsstaerke"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="0.9">
-                      Die erwartete spezifische Personenverkehrsstärke (qs)
-                      beträgt ≤ 0,7 Pers./ms (z. B. auf An-/Abreisewegen oder
-                      Teilflächen). Überwiegend störungsfrei.
-                    </option>
-                    <option value="1.0">
-                      Die erwartete spezifische Personenverkehrsstärke (qs)
-                      beträgt ≤ 1,3 Pers./ms. Normale bis leicht erhöhte
-                      Auslastung.
-                    </option>
-                    <option value="1.1">
-                      Die erwartete spezifische Personenverkehrsstärke (qs)
-                      überschreitet 1,3 Pers./ms. Temporäre Verdichtungen
-                      möglich.
-                    </option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="veranstaltungsgelaende_stoerungen"
-                    >Störungen auf Flucht‑ und Rettungswegen
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Störungen auf Flucht‑ und Rettungswegen"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Störungen durch z. B. gegenläufige Ströme, parallele Nutzungen oder Änderungen im Veranstaltungsverlauf, die Flucht- und Rettungswege beeinträchtigen können."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="veranstaltungsgelaende_stoerungen"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.2">
-                      Störungen (z. B. gegenläufige Ströme, parallele Nutzungen
-                      oder Änderungen im Veranstaltungsverlauf) sind
-                      wahrscheinlich.
-                    </option>
-                    <option value="1.0">
-                      Störungen auf den Flucht‑ und Rettungswegen sind
-                      unwahrscheinlich; die Wegeführung dürfte ohne wesentliche
-                      Einschränkungen funktionieren.
-                    </option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="veranstaltungsgelaende_wegfuehrung"
-                    >Wegführung
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Wegführung"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Topographische Gegebenheiten: Verteilung, Beschaffenheit und Zugänglichkeit von Teilflächen und Örtlichkeiten auf dem Veranstaltungsgelände, die eine übersichtliche oder unübersichtliche Orientierung bedingen."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="veranstaltungsgelaende_wegfuehrung"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.2">
-                      Bauliche Anlagen und/oder topographische Gegebenheiten
-                      bedingen eine unübersichtliche Wegführung; Orientierung
-                      erschwert.
-                    </option>
-                    <option value="1.0">
-                      Bauliche Anlagen und/oder topographische Gegebenheiten
-                      erlauben eine übersichtliche Wegführung; gute
-                      Orientierung.
-                    </option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="veranstaltungsgelaende_einlass_auslass"
-                    >Einlass / Auslass
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Einlass / Auslass"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Einlass: Vorgang zur Gewährung einer geordneten Anreise zu den Publikumsflächen. Auslass: Vorgang zur Gewährung einer geordneten Abreise von den Publikumsflächen. Gibt es beim Ein- und Auslass Bereiche, die getrennt sind und andere, bei denen Ein- und Auslass räumlich nicht getrennt sind, ist räumlich nicht getrennt anzukreuzen."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="veranstaltungsgelaende_einlass_auslass"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.0">
-                      Ein‑ und Auslass sind räumlich getrennt; klare
-                      Strömungsrichtungen unterstützen einen geordneten Ablauf.
-                    </option>
-                    <option value="1.1">
-                      Ein‑ und Auslass sind räumlich nicht getrennt;
-                      Begegnungsströme können den Ablauf verlangsamen.
-                    </option>
-                  </select>
-                </div>
-              </div>
-              <p class="text-muted small mt-2 mb-0">
-                <span class="text-danger fw-bold">*</span> Pflichtangabe
-              </p>
-            </div>
-          </div>
-
-          <!-- GESTALT -->
-          <div class="tab-pane fade" id="tab-gestalt">
-            <div class="card step-card">
-              <div class="row form-grid">
-                <div class="col-md-6">
-                  <label class="form-label required" for="gestalt_grundform"
-                    >Grundform der Veranstaltungsfläche
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Grundform der Veranstaltungsfläche"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Gestalt: Räumliche Anordnung von Szenen- und Publikumsfläche auf dem Veranstaltungsgelände. Szenenfläche: Flächen für künstlerische und andere Darbietungen. Attraktionsfläche: Für Besuchende nicht zugängliche Flächen mit Angeboten und Leistungen."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select id="gestalt_grundform" class="form-select" required>
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.0">
-                      Muster: Szenen‑/Attraktionsfläche und Publikumsfläche sind
-                      getrennt; das unterstützt eine geordnete Besucherführung.
-                    </option>
-                    <option value="1.1">
-                      Vieleck: mehrere Szenen/Attraktionen mit wechselnden
-                      Besucherströmen; komplexere Bewegungsmuster möglich.
-                    </option>
-                    <option value="1.2">
-                      Umzug: veränderliche Szenenfläche/Attraktion bei
-                      überwiegend statischer Publikumsfläche; Treffpunkte können
-                      sich im Verlauf verlagern.
-                    </option>
-                    <option value="1.3">
-                      Marktplatz: keine Trennung von Szenen‑/Attraktionsfläche
-                      und Publikumsfläche; offene, frei gestaltete
-                      Bewegungsflächen.
-                    </option>
-                  </select>
-                </div>
-              </div>
-              <p class="text-muted small mt-2 mb-0">
-                <span class="text-danger fw-bold">*</span> Pflichtangabe
-              </p>
-            </div>
-          </div>
-
-          <!-- BESCHAFFENHEIT -->
-          <div class="tab-pane fade" id="tab-beschaffenheit">
-            <div class="card step-card">
-              <div class="row form-grid">
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="beschaffenheit_entlastungsflaechen"
-                  >
-                    Möglichkeit zur Einrichtung von Entlastungsflächen
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Möglichkeit zur Einrichtung von Entlastungsflächen"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Entlastungsflächen: Bereiche des Veranstaltungsgeländes und des angrenzenden Verkehrsraums, die zusätzlichen Platz für die Verteilung von Besuchenden bieten."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="beschaffenheit_entlastungsflaechen"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.0">
-                      Es bestehen Möglichkeiten zur Einrichtung von
-                      Entlastungsflächen; dadurch können Besuchendenströme im
-                      Bedarfsfall gezielt entzerrt werden.
-                    </option>
-                    <option value="1.1">
-                      Es bestehen keine realistischen Möglichkeiten für
-                      Entlastungsflächen; Ausweichräume sind begrenzt.
-                    </option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="beschaffenheit_befestigung"
-                  >
-                    Befestigter Grund mit befahrbaren Wegen
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Befestigter Grund mit befahrbaren Wegen"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Beschaffenheit: Eigenschaften des Veranstaltungsgeländes, die für die Nutzbarkeit der Veranstaltung über den Veranstaltungsverlauf relevant sind (Untergrund, Zugänglichkeit, Befahrbarkeit)."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="beschaffenheit_befestigung"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.0">
-                      Der Untergrund ist befestigt und befahrbar; Logistik und
-                      Einsatzfahrzeuge können sich zuverlässig bewegen.
-                    </option>
-                    <option value="1.1">
-                      Der Untergrund ist nicht befestigt; Mobilität und
-                      Zugänglichkeit können eingeschränkt sein (insbesondere bei
-                      Nässe).
-                    </option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="beschaffenheit_wetterlage"
-                  >
-                    Wetterlage
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Wetterlage"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Beschaffenheit: Einfluss von Regen, Wind, Bodenbeschaffenheit u. Ä. auf die Nutzbarkeit des Veranstaltungsgeländes."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="beschaffenheit_wetterlage"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.3">
-                      Die Wetterlage kann die Nutzbarkeit des Geländes stark
-                      beeinflussen (z. B. durch Regen, Wind oder aufgeweichten
-                      Boden).
-                    </option>
-                    <option value="1.0">
-                      Die Wetterlage beeinflusst die Nutzbarkeit des Geländes
-                      nicht in relevantem Maß.
-                    </option>
-                  </select>
-                </div>
-              </div>
-              <p class="text-muted small mt-2 mb-0">
-                <span class="text-danger fw-bold">*</span> Pflichtangabe
-              </p>
-            </div>
-          </div>
-
-          <!-- VERANSTALTUNGSVERLAUF -->
-          <div class="tab-pane fade" id="tab-verlauf">
-            <div class="card step-card">
-              <div class="row form-grid">
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="veranstaltungsverlauf_einlasskontrolle"
-                    >Einlasskontrolle
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Einlasskontrolle"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Einlasskontrollstelle: Örtlichkeit der Kontrolle anreisender Personen auf Einlassberechtigung oder mitgebrachte Gegenstände."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="veranstaltungsverlauf_einlasskontrolle"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.3">
-                      Es erfolgt keine Einlasskontrolle; der Zugang ist frei und
-                      unreguliert (schnelleres Einströmen, jedoch weniger
-                      Steuerung).
-                    </option>
-                    <option value="1.0">
-                      Es erfolgt eine Einlasskontrolle; der Eintritt ist
-                      geordnet, zeitweise können Wartezonen entstehen.
-                    </option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="veranstaltungsverlauf_zuablauf"
-                    >Zu‑ und Ablauf bei Ein‑/Auslass
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Zu‑ und Ablauf bei Ein‑/Auslass"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Einlasszeit: Zeitraum, in dem die Besuchenden Zugang zum Veranstaltungsgelände erhalten. Der Zu- und Ablauf beschreibt den zeitlichen Verlauf von An- und Abreise."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="veranstaltungsverlauf_zuablauf"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.0">
-                      Der Zu‑ und Ablauf erfolgt kontinuierlich; gleichmäßige
-                      Personenströme sind zu erwarten.
-                    </option>
-                    <option value="1.3">
-                      Der Zu‑ und Ablauf erfolgt in einem oder mehreren Schüben;
-                      zeitweise Verdichtungen sind möglich.
-                    </option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="veranstaltungsverlauf_attraktionen"
-                    >Attraktionen / Bühnen
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Attraktionen / Bühnen"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Attraktion: Angebot im Veranstaltungsverlauf oder Örtlichkeit auf dem Veranstaltungsgelände, das oder die einen größeren Anteil der Besuchenden anzieht."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="veranstaltungsverlauf_attraktionen"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.2">
-                      Es existieren mehrere Attraktionen bzw. Bühnen; die Ströme
-                      verteilen sich, bleiben aber dynamisch.
-                    </option>
-                    <option value="1.0">
-                      Es existiert nur eine Attraktion bzw. Bühne; der
-                      Personenfluss konzentriert sich stärker auf einen Bereich.
-                    </option>
-                  </select>
-                </div>
-              </div>
-              <p class="text-muted small mt-2 mb-0">
-                <span class="text-danger fw-bold">*</span> Pflichtangabe
-              </p>
-            </div>
-          </div>
-
-          <!-- WIEDERKEHR -->
-          <div class="tab-pane fade" id="tab-wiederkehr">
-            <div class="card step-card">
-              <div class="row form-grid">
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="wiederkehrende_veranstaltung_erfahrung"
-                    >Erfahrung der Veranstaltenden
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Erfahrung der Veranstaltenden"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Erfahrung (der Veranstaltenden): Aus Wahrnehmen und Lernen erworbene Befähigung der Veranstaltenden und der eingesetzten Beschäftigten zur Planung und Umsetzung der Veranstaltung."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="wiederkehrende_veranstaltung_erfahrung"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.0">
-                      Die Veranstaltung ist wiederkehrend; Veranstaltende,
-                      Veranstaltungsort und Veranstaltungsablauf sind
-                      gleichbleibend (Prozesse sind erprobt).
-                    </option>
-                    <option value="5.0">
-                      Die Veranstaltung findet mit dem aktuellen Ablauf
-                      erstmalig an diesem Ort statt; Veranstaltende verfügen
-                      über Erfahrung mit vergleichbaren Veranstaltungen.
-                    </option>
-                    <option value="10.0">
-                      Die Veranstaltung findet erstmalig an diesem Ort statt;
-                      Veranstaltende verfügen bislang nicht über vergleichbare
-                      Erfahrung.
-                    </option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="wiederkehrende_veranstaltung_stoerungen"
-                    >Historische Störungen
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Historische Störungen"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Wiederkehrende Veranstaltung: Mit vergleichbarem Veranstaltungsverlauf bereits durchgeführte Veranstaltung. Historische Störungen beziehen sich auf dokumentierte Vorfälle früherer Veranstaltungen."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="wiederkehrende_veranstaltung_stoerungen"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="0.0">
-                      Bei früheren Veranstaltungen kam es zu keinen
-                      dokumentierten Störungen. Anzahl und Umfang der Einsätze
-                      entsprachen den gängigen Einsatzzahlen.
-                    </option>
-                    <option value="5.0">
-                      Bei früheren Veranstaltungen kam es zu dokumentierten
-                      Störungen. Anzahl und Umfang der Einsätze entsprachen
-                      nicht den gängigen Einsatzzahlen.
-                    </option>
-                  </select>
-                </div>
-              </div>
-              <p class="text-muted small mt-2 mb-0">
-                <span class="text-danger fw-bold">*</span> Pflichtangabe
-              </p>
-            </div>
-          </div>
-
-          <!-- BESUCHENDENVERHALTEN -->
-          <div class="tab-pane fade" id="tab-verhalten">
-            <div class="card step-card">
-              <div class="row form-grid">
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="besuchendenverhalten_ort_ablauf"
-                    >Ortskenntnis & Ablaufkenntnis
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Ortskenntnis & Ablaufkenntnis"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Ortskunde: Kenntnis der Besuchenden zum Veranstaltungsgelände sowie zur räumlichen Verteilung der Bewegungsflächen und Angebote. Sind die Besuchenden ortsunkundig und ist der Veranstaltungsablauf unbekannt, ist „Die Mehrheit der erwarteten Besuchenden ist ortsunkundig.“ anzukreuzen."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="besuchendenverhalten_ort_ablauf"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="0.8">
-                      Die Mehrheit der erwarteten Besuchenden ist ortskundig;
-                      der Veranstaltungsablauf ist den Besuchenden bekannt.
-                    </option>
-                    <option value="1.2">
-                      Die Mehrheit der erwarteten Besuchenden ist ortsunkundig.
-                    </option>
-                    <option value="1.3">
-                      Die Mehrheit der erwarteten Besuchenden ist ortskundig;
-                      der Veranstaltungsablauf ist den Besuchenden unbekannt.
-                    </option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="besuchendenverhalten_involvement"
-                    >Involvement (Bindung/Engagement)
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Involvement (Bindung/Engagement)"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Involvement: Grad der Bereitschaft, Inhalte und Ideen einer Veranstaltung als die eigenen und das Miteinander auf einer Veranstaltung als erstrebenswerte Gemeinschaft zu betrachten."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="besuchendenverhalten_involvement"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.2">
-                      Ein größerer Anteil der erwarteten Besuchenden hat ein
-                      hohes Involvement (aktivere Teilnahme/Bewegung möglich).
-                    </option>
-                    <option value="1.0">
-                      Nur ein kleiner Anteil der erwarteten Besuchenden hat ein
-                      hohes Involvement; das Gesamtverhalten bleibt eher ruhig.
-                    </option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label
-                    class="form-label required"
-                    for="besuchendenverhalten_soziale_gruppen"
-                    >Besondere soziale Gruppen
-                    <button
-                      type="button"
-                      class="help-icon"
-                      aria-label="Hilfe: Besondere soziale Gruppen"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="top"
-                      title="Besuchendenverhalten: Prognosen zu Merkmalen und Verhaltensweisen der Besuchenden, insbesondere bei besonderen sozialen Gruppen (z. B. Jugendgruppen, Senior:innen, Familien), die die durchschnittliche Bewegungsgeschwindigkeit verändern können."
-                    >
-                      ?
-                    </button>
-                  </label>
-                  <select
-                    id="besuchendenverhalten_soziale_gruppen"
-                    class="form-select"
-                    required
-                  >
-                    <option value="">Bitte wählen…</option>
-                    <option value="1.2">
-                      Besondere soziale Gruppen sind zu erwarten, die die
-                      durchschnittliche Bewegungsgeschwindigkeit verändern
-                      (z. B. Jugendgruppen, Senior:innen, Familien).
-                    </option>
-                    <option value="1.0">
-                      Es sind keine besonderen sozialen Gruppen zu erwarten; die
-                      durchschnittliche Bewegungsgeschwindigkeit bleibt
-                      voraussichtlich normal.
-                    </option>
-                  </select>
-                </div>
-              </div>
-              <p class="text-muted small mt-2 mb-0">
-                <span class="text-danger fw-bold">*</span> Pflichtangabe
-              </p>
-            </div>
-          </div>
-
-          <!-- DATEN SPENDEN -->
-          <div class="tab-pane fade" id="tab-donate">
-            <div class="result-hero">
-              <div class="result-box">
-                <p class="result-sub">
-                  Mit einem Klick auf „Auswertung anzeigen“ sehen Sie eine
-                  <b>interaktive Auswertung</b>, die
-                  <b
-                    >Ihre Veranstaltung im Vergleich zu bereits vorhandenen
-                    Daten einordnet</b
-                  >.
-                </p>
-                <p class="result-sub mb-4">
-                  Dabei werden keine Daten übermittelt. Auf der Ergebnisseite
-                  können Sie Ihre anonymisierten Angaben anschließend
-                  <b>freiwillig</b> zur wissenschaftlichen Auswertung spenden.
-                </p>
-                <button
-                  class="btn btn-primary btn-lg"
-                  type="submit"
-                  id="submitBtn"
-                >
-                  Auswertung anzeigen<i class="bi bi-arrow-right ms-2"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Buttons unter dem Formular -->
-        <div class="d-flex gap-2 mt-3">
-          <button
-            class="btn btn-outline-secondary"
-            type="button"
-            id="prevStepBtn"
-          >
-            <i class="bi bi-arrow-left me-2"></i>Zurück
-          </button>
-
-          <button
-            class="btn btn-link btn-sm text-muted text-decoration-none"
-            type="reset"
-          >
-            <i class="bi bi-arrow-counterclockwise me-1"></i>Zurücksetzen
-          </button>
-
-          <button
-            class="btn btn-primary ms-auto"
-            type="button"
-            id="nextStepBtn"
-          >
-            Nächster Schritt<i class="bi bi-arrow-right ms-2"></i>
-          </button>
-        </div>
-      </form>
-    </div>
+    </main>
 
     <!-- Modal Zurücksetzen -->
     <div

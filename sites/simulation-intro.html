@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>Dokumentation - SCENIC</title>
+    <title>Was ist eine Simulation? - SCENIC</title>
     <!-- Bootstrap 5 CSS -->
     <link
       crossorigin="anonymous"
@@ -21,634 +21,647 @@
 
   <body>
     <script src="../navbar.js"></script>
-    <div class="container py-5">
-      <h1>Einführung Simulationen</h1>
-      <p class="lead">
-        Ziel der nachfolgenden Ausführungen ist es, ein Grundverständnis für
-        Simulationen zu vermitteln, damit das SCENIC-Verfahren zielgerichtet
-        eingesetzt werden kann. Im Folgenden wird erläutert, was eine Simulation
-        ist und welche Eingabewerte zur Konfiguration einer Simulation bekannt
-        sein müssen. Es werden Möglichkeiten und Grenzen von Simulationen
-        diskutiert und beispielhaft aufgezeigt, bei welchen Fragestellungen
-        Simulationen hilfreich sein können und bei welchen nicht.
-      </p>
-      <h2>Zusammenfassung</h2>
-      <p>
-        Personenstromsimulationen sind eine Methode, um die Bewegung von
-        Menschen (z. B. zur Bewertung von Vorgaben des Brandschutzes und zur
-        Planung von Veranstaltungen) in einer räumlichen Umgebung zu
-        analysieren. Sie können dazu eingesetzt werden, Schutzziele zu
-        überprüfen z. B. über Leistungskriterien, wie in der DIN 18009-2
-        <a href="#ref1" class="footnote">[1]</a> im Rahmen des
-        Brandschutzingenieurwesens beschrieben, oder Abläufe zu testen wie bspw.
-        bei Ein- und Auslasssituationen. Sie bieten die Möglichkeit, planerisch
-        verschiedene Szenarien zu testen und besser zu verstehen, wie sich die
-        Dynamik von Menschenmengen, also von Personenströmen, unter bestimmten
-        Bedingungen entwickeln kann. Dabei wird die Veranstaltung in einem
-        Modell nachgebildet, um daraus Erkenntnisse zu gewinnen, die als
-        Entscheidungsgrundlage herangezogen und in der Planung entsprechend
-        berücksichtigt werden können. Simulationen können dabei helfen,
-        Engstellen, Stauungen oder Zusammenhänge verschiedener Faktoren
-        frühzeitig zu erkennen. Sie sind besonders hilfreich, wenn herkömmliche
-        Berechnungsmethoden an ihre Grenzen stoßen, etwa bei sich kreuzenden
-        Personenströmen, dynamischen Bedingungen wie wechselnden Wegen oder
-        variierendem Zustrom, sowie bei heterogener Population mit
-        unterschiedlichen freien Gehgeschwindigkeiten.
-      </p>
-      <p>
-        Wie bei jeder Methode gibt es auch bei Simulationsverfahren
-        Einschränkungen bei der Verwendung: Sie können keine Vorhersagen zur
-        Anzahl von Besuchenden oder zu deren individuellem Verhalten machen.
-        Diese Faktoren müssen von der Veranstaltungsorganisation vorab
-        festgelegt werden. Auch sozialpsychologische Aspekte, wie aggressives
-        oder unkooperatives Verhalten, können von Simulationen nicht
-        berücksichtigt werden.
-      </p>
-      <p>
-        Diese durch Simulation nur unzureichend abbildbare Faktoren müssen bei
-        den Auswertungen von Ergebnissen berücksichtigt und bewertet werden.
-        Zudem hängen die Ergebnisse stark von den angenommenen Eingabedaten ab,
-        wie etwa der Anzahl der Personen, der freien Gehgeschwindigkeit oder der
-        Verteilung auf dem Gelände. Von der zu erwartenden Situation abweichende
-        Eingabedaten können zu ungenauen Ergebnissen führen. Insgesamt
-        ermöglichen Simulationen aber valide Prognosen zu erwartender Stauungen,
-        erfordern jedoch sorgfältige Planung und sehr genaue Eingabedaten, um
-        nützliche und plausible Ergebnisse zu liefern.
-      </p>
-      <h2>Allgemeine Definition von Simulationen</h2>
-      <p>Unter Simulation versteht man laut VDI:</p>
-      <blockquote class="definition-quote">
-        „Nachbildung eines dynamischen Prozesses in einem System mithilfe eines
-        experimentierfähigen Modells, um zu Erkenntnissen zu gelangen, die auf
-        die Wirklichkeit übertragbar sind“.
-        <a href="#ref2" class="footnote">[2]</a>
-      </blockquote>
-      <p>
-        Das bedeutet, dass eine Simulation die für die Fragestellung relevanten
-        Prozesse möglichst realitätsnah abbilden soll. Simulationen ersetzen
-        nicht die Realität, sondern ermöglichen Rückschlüsse auf die Realität.
-      </p>
-      <p>
-        Der Einsatz von Simulationen zur Untersuchung von Personenströmen, oder
-        kurz Personenstromsimulation, ist seit den tragischen Ereignissen bei
-        der Loveparade in Duisburg in der Veranstaltungsplanung häufiger zu
-        finden. Um dieses Werkzeug zweckgemäß einsetzen zu können, ist ein
-        grundlegendes Verständnis der Funktionsweise einer Simulation von
-        Personenströmen sowohl für die Beauftragung als auch für die Bewertung
-        der Ergebnisse erforderlich.
-      </p>
-      <p>
-        Ziel des Einsatzes von Simulationen im Kontext der Veranstaltungsplanung
-        ist die Bearbeitung spezifischer Fragestellungen rund um die Bewegung
-        von Menschenmengen in einem definierten räumlichen Umfeld und innerhalb
-        eines bestimmten Betrachtungszeitraums. Mit den Ergebnissen von
-        Simulationen können die im Rahmen einer Veranstaltung oder einer
-        Versammlung genutzten Wege und Flächen auf ihre sichere Benutzbarkeit
-        sowohl im Normal- als auch im Räumungsfall überprüft werden. Konkret
-        können z. B. Engstellen und zeitliche Abläufe unter bestimmten
-        Bedingungen analysiert werden. Abbildung 1 zeigt ein Beispiel für die
-        Visualisierung einer Simulation.
-      </p>
-      <figure class="content-figure">
-        <img
-          src="../resources/intro/image_3.png"
-          alt="Visualisierung einer Personenstromsimulation mit blauen Punkten für simulierte Personen"
-        />
-        <figcaption>
-          <b>Abbildung 1:</b> Beispiel für eine Simulation: Jeder blaue Punkt
-          entspricht einer simulierten Person.
-          <a href="#ref3" class="footnote">[3]</a>
-        </figcaption>
-      </figure>
-      <h2>Grundlagenwissen</h2>
-      <h3>Makroskopische und mikroskopische Modelle</h3>
-      <p>
-        Mit Personenstromsimulationen wird die Dynamik von Menschenmengen
-        abgebildet. Es wird zwischen makroskopischen und mikroskopischen
-        Modellen unterschieden. Handrechenverfahren, wie im EVC
-        <a href="#ref4" class="footnote">[4]</a> beschrieben, zählen zu den
-        makroskopischen Modellen und rechnen mit Durchschnittswerten. Mit ihnen
-        können Zielgrößen wie Räumungszeiten oder erreichbare
-        Personenverkehrsstärken ohne Softwareunterstützung überschlagsweise
-        berechnet werden. Mikroskopische Modelle können nur mit Hilfe von
-        Software angewendet werden und berechnen auf Grundlage von
-        mathematischen Modellen die Bewegung jeder einzelnen Person unter
-        Einbeziehung der Wechselwirkung mit ihrer Umgebung. Hierzu zählen
-        Interaktionen mit umgebenden Personen und mit der „baulichen“ Umgebung
-        (Wände, Hindernisse, etc.).
-      </p>
-      <div class="compare-cards">
-        <div class="compare-card">
-          <h4><i class="bi bi-calculator"></i> Makroskopische Modelle</h4>
-          <p>
-            Handrechenverfahren, die mit Durchschnittswerten rechnen. Ohne
-            Softwareunterstützung nutzbar, z. B. für überschlägige
-            Räumungszeiten oder Personenverkehrsstärken.
-          </p>
+    <main id="main-content">
+      <div class="container py-5">
+        <h1>Einführung Simulationen</h1>
+        <p class="lead">
+          Ziel der nachfolgenden Ausführungen ist es, ein Grundverständnis für
+          Simulationen zu vermitteln, damit das SCENIC-Verfahren zielgerichtet
+          eingesetzt werden kann. Im Folgenden wird erläutert, was eine
+          Simulation ist und welche Eingabewerte zur Konfiguration einer
+          Simulation bekannt sein müssen. Es werden Möglichkeiten und Grenzen
+          von Simulationen diskutiert und beispielhaft aufgezeigt, bei welchen
+          Fragestellungen Simulationen hilfreich sein können und bei welchen
+          nicht.
+        </p>
+        <h2>Zusammenfassung</h2>
+        <p>
+          Personenstromsimulationen sind eine Methode, um die Bewegung von
+          Menschen (z. B. zur Bewertung von Vorgaben des Brandschutzes und zur
+          Planung von Veranstaltungen) in einer räumlichen Umgebung zu
+          analysieren. Sie können dazu eingesetzt werden, Schutzziele zu
+          überprüfen z. B. über Leistungskriterien, wie in der DIN 18009-2
+          <a href="#ref1" class="footnote">[1]</a> im Rahmen des
+          Brandschutzingenieurwesens beschrieben, oder Abläufe zu testen wie
+          bspw. bei Ein- und Auslasssituationen. Sie bieten die Möglichkeit,
+          planerisch verschiedene Szenarien zu testen und besser zu verstehen,
+          wie sich die Dynamik von Menschenmengen, also von Personenströmen,
+          unter bestimmten Bedingungen entwickeln kann. Dabei wird die
+          Veranstaltung in einem Modell nachgebildet, um daraus Erkenntnisse zu
+          gewinnen, die als Entscheidungsgrundlage herangezogen und in der
+          Planung entsprechend berücksichtigt werden können. Simulationen können
+          dabei helfen, Engstellen, Stauungen oder Zusammenhänge verschiedener
+          Faktoren frühzeitig zu erkennen. Sie sind besonders hilfreich, wenn
+          herkömmliche Berechnungsmethoden an ihre Grenzen stoßen, etwa bei sich
+          kreuzenden Personenströmen, dynamischen Bedingungen wie wechselnden
+          Wegen oder variierendem Zustrom, sowie bei heterogener Population mit
+          unterschiedlichen freien Gehgeschwindigkeiten.
+        </p>
+        <p>
+          Wie bei jeder Methode gibt es auch bei Simulationsverfahren
+          Einschränkungen bei der Verwendung: Sie können keine Vorhersagen zur
+          Anzahl von Besuchenden oder zu deren individuellem Verhalten machen.
+          Diese Faktoren müssen von der Veranstaltungsorganisation vorab
+          festgelegt werden. Auch sozialpsychologische Aspekte, wie aggressives
+          oder unkooperatives Verhalten, können von Simulationen nicht
+          berücksichtigt werden.
+        </p>
+        <p>
+          Diese durch Simulation nur unzureichend abbildbare Faktoren müssen bei
+          den Auswertungen von Ergebnissen berücksichtigt und bewertet werden.
+          Zudem hängen die Ergebnisse stark von den angenommenen Eingabedaten
+          ab, wie etwa der Anzahl der Personen, der freien Gehgeschwindigkeit
+          oder der Verteilung auf dem Gelände. Von der zu erwartenden Situation
+          abweichende Eingabedaten können zu ungenauen Ergebnissen führen.
+          Insgesamt ermöglichen Simulationen aber valide Prognosen zu
+          erwartender Stauungen, erfordern jedoch sorgfältige Planung und sehr
+          genaue Eingabedaten, um nützliche und plausible Ergebnisse zu liefern.
+        </p>
+        <h2>Allgemeine Definition von Simulationen</h2>
+        <p>Unter Simulation versteht man laut VDI:</p>
+        <blockquote class="definition-quote">
+          „Nachbildung eines dynamischen Prozesses in einem System mithilfe
+          eines experimentierfähigen Modells, um zu Erkenntnissen zu gelangen,
+          die auf die Wirklichkeit übertragbar sind“.
+          <a href="#ref2" class="footnote">[2]</a>
+        </blockquote>
+        <p>
+          Das bedeutet, dass eine Simulation die für die Fragestellung
+          relevanten Prozesse möglichst realitätsnah abbilden soll. Simulationen
+          ersetzen nicht die Realität, sondern ermöglichen Rückschlüsse auf die
+          Realität.
+        </p>
+        <p>
+          Der Einsatz von Simulationen zur Untersuchung von Personenströmen,
+          oder kurz Personenstromsimulation, ist seit den tragischen Ereignissen
+          bei der Loveparade in Duisburg in der Veranstaltungsplanung häufiger
+          zu finden. Um dieses Werkzeug zweckgemäß einsetzen zu können, ist ein
+          grundlegendes Verständnis der Funktionsweise einer Simulation von
+          Personenströmen sowohl für die Beauftragung als auch für die Bewertung
+          der Ergebnisse erforderlich.
+        </p>
+        <p>
+          Ziel des Einsatzes von Simulationen im Kontext der
+          Veranstaltungsplanung ist die Bearbeitung spezifischer Fragestellungen
+          rund um die Bewegung von Menschenmengen in einem definierten
+          räumlichen Umfeld und innerhalb eines bestimmten
+          Betrachtungszeitraums. Mit den Ergebnissen von Simulationen können die
+          im Rahmen einer Veranstaltung oder einer Versammlung genutzten Wege
+          und Flächen auf ihre sichere Benutzbarkeit sowohl im Normal- als auch
+          im Räumungsfall überprüft werden. Konkret können z. B. Engstellen und
+          zeitliche Abläufe unter bestimmten Bedingungen analysiert werden.
+          Abbildung 1 zeigt ein Beispiel für die Visualisierung einer
+          Simulation.
+        </p>
+        <figure class="content-figure">
+          <img
+            src="../resources/intro/image_3.png"
+            alt="Visualisierung einer Personenstromsimulation mit blauen Punkten für simulierte Personen"
+          />
+          <figcaption>
+            <b>Abbildung 1:</b> Beispiel für eine Simulation: Jeder blaue Punkt
+            entspricht einer simulierten Person.
+            <a href="#ref3" class="footnote">[3]</a>
+          </figcaption>
+        </figure>
+        <h2>Grundlagenwissen</h2>
+        <h3>Makroskopische und mikroskopische Modelle</h3>
+        <p>
+          Mit Personenstromsimulationen wird die Dynamik von Menschenmengen
+          abgebildet. Es wird zwischen makroskopischen und mikroskopischen
+          Modellen unterschieden. Handrechenverfahren, wie im EVC
+          <a href="#ref4" class="footnote">[4]</a> beschrieben, zählen zu den
+          makroskopischen Modellen und rechnen mit Durchschnittswerten. Mit
+          ihnen können Zielgrößen wie Räumungszeiten oder erreichbare
+          Personenverkehrsstärken ohne Softwareunterstützung überschlagsweise
+          berechnet werden. Mikroskopische Modelle können nur mit Hilfe von
+          Software angewendet werden und berechnen auf Grundlage von
+          mathematischen Modellen die Bewegung jeder einzelnen Person unter
+          Einbeziehung der Wechselwirkung mit ihrer Umgebung. Hierzu zählen
+          Interaktionen mit umgebenden Personen und mit der „baulichen“ Umgebung
+          (Wände, Hindernisse, etc.).
+        </p>
+        <div class="compare-cards">
+          <div class="compare-card">
+            <h4><i class="bi bi-calculator"></i> Makroskopische Modelle</h4>
+            <p>
+              Handrechenverfahren, die mit Durchschnittswerten rechnen. Ohne
+              Softwareunterstützung nutzbar, z. B. für überschlägige
+              Räumungszeiten oder Personenverkehrsstärken.
+            </p>
+          </div>
+          <div class="compare-card">
+            <h4><i class="bi bi-cpu"></i> Mikroskopische Modelle</h4>
+            <p>
+              Softwaregestützte Berechnung der Bewegung jeder einzelnen Person,
+              einschließlich ihrer Wechselwirkung mit anderen Personen und der
+              baulichen Umgebung.
+            </p>
+          </div>
         </div>
-        <div class="compare-card">
-          <h4><i class="bi bi-cpu"></i> Mikroskopische Modelle</h4>
-          <p>
-            Softwaregestützte Berechnung der Bewegung jeder einzelnen Person,
-            einschließlich ihrer Wechselwirkung mit anderen Personen und der
-            baulichen Umgebung.
-          </p>
-        </div>
+        <h3>Normen und ihre Übertragbarkeit auf Veranstaltungen</h3>
+        <p>
+          Der Einsatz von mikroskopischen Personenstromsimulationen im
+          Räumungskontext ist im Brandschutz ein weit verbreiteter Ansatz zur
+          Bewertung von Flucht- und Rettungswegen. Hier existieren bereits
+          Normen und Richtlinien wie die DIN 18009-2 oder RiMEA
+          <a href="#ref5" class="footnote">[5]</a>, die Hinweise zum Einsatz von
+          Simulationen in diesem Bereich geben. Diese Hinweise können nicht 1:1
+          auf zu simulierende Veranstaltungsabläufe, z. B. eine Einlass- oder
+          Auslasssituation, übertragen werden, sondern müssen für den
+          Veranstaltungskontext erweitert und angepasst werden. Beispielsweise
+          muss im Gegensatz zur Räumungssituation bei einer Auslasssituation
+          eine andere Wegwahl zu verschiedenen Zielbereichen unter
+          Berücksichtigung des Anreisemittels betrachtet werden.
+        </p>
+        <h3>Fragestellungen konkret formulieren</h3>
+        <p>
+          Bei der Untersuchung von Veranstaltungsszenarien ist zu beachten, dass
+          mit einer Simulation nicht die Veranstaltung oder Versammlung
+          betrachtet werden kann, sondern immer nur eine definierte
+          Fragestellung. Die Fragestellung bedeutet immer auch eine zeitliche
+          und/oder räumliche Eingrenzung. Beispiele für eine solche konkrete
+          Festlegung sind:
+        </p>
+        <ul>
+          <li>Wie lange dauert es, bis eine Fläche zu 60 % geleert ist?</li>
+          <li>
+            Wie lange dauert es, bis Personen von verschiedenen Bereichen des
+            Geländes einen Ausgang erreichen?
+          </li>
+          <li>
+            Wie verändert sich die Dauer der Räumung einer Fläche bei
+            unterschiedlichen Personendichten?
+          </li>
+          <li>
+            Wie lange dauert ein Einlass unter verschiedenen Rahmenbedingungen
+            (z. B. verschiedene Anzahl von Durchgängen in Vereinzelungsanlagen)?
+          </li>
+          <li>
+            Wo entstehen auf dem Veranstaltungsgelände während der Bewegung zum
+            Main Act größere Stauungen?
+          </li>
+          <li>
+            Wie verändert sich die Bewegungsgeschwindigkeit an Engstellen?
+          </li>
+        </ul>
+        <p>
+          Um diese beispielhaften Fragestellungen mit einer Simulation
+          beantworten zu können, müssen grundlegende Annahmen getroffen werden
+          z. B.: Wo befinden sich die Personen zu Beginn der Simulation? Wie
+          verteilen sich die Personen auf die Durchgänge der
+          Vereinzelungsanlagen? Mit welcher Kontrollzeit pro Person ist hier zu
+          rechnen? Wie und in welcher Taktung reisen die Personen an? Wie viele
+          Personen suchen den vorderen Bühnenbereich wie lange vor dem Main Act
+          auf?
+        </p>
+        <h3>Vom Veranstaltungsszenario zum Simulationsszenario</h3>
+        <p>
+          Es reicht also nicht, die Fragestellung zu formulieren, sondern es
+          muss - wie auch bei der Erstellung von Veranstaltungsszenarien
+          innerhalb des Sicherheitskonzeptes - ein sog. Simulationsszenario
+          abgeleitet werden, in dem die notwendigen Eingangsgrößen festgelegt
+          werden (siehe Abbildung 2). Diese Veranstaltungsszenarien beschreiben
+          einen konkreten Ablauf bei einer Veranstaltung (z. B. Einlass oder
+          Auslass) mit den zugehörigen Rahmenbedingungen (z. B. Anzahl der
+          Personen, Zeitfenster, Anzahl Durchgänge in Vereinzelungsanlagen
+          etc.). Um nun ein Veranstaltungsszenario in ein Simulationsszenario zu
+          überführen, müssen diese Rahmenbedingungen in vereinfachte Faktoren
+          übersetzt werden, die im Modell eindeutig abgebildet werden können (z.
+          B. kann ein matschiger Boden im Veranstaltungsszenario durch eine
+          reduzierte Geschwindigkeit in das Simulationsszenario „übersetzt“
+          werden). Dieser Vorgang erfordert sowohl Veranstaltungs- als auch
+          Modellierungswissen.
+        </p>
+        <figure class="content-figure">
+          <img
+            src="../resources/intro/image_2.png"
+            alt="Schematische Illustration der Abstraktion von der Veranstaltungsrealität in ein simulierbares Modell"
+          />
+          <figcaption>
+            <b>Abbildung 2:</b> Schematische Illustration der Abstraktion, die
+            durch das Übersetzen der Realität in ein simulierbares System
+            erfolgt (angelehnt an Benjamin Schröder (Vortrag RiMEA).
+            <a href="#ref6" class="footnote">[6]</a>
+          </figcaption>
+        </figure>
+        <h3>Grenzen vereinfachter Modelle</h3>
+        <p>
+          Simulationsmodelle sind vereinfachte Darstellungen der Realität, was
+          bedeutet, dass man mit ihnen nur prüfen kann, ob die in der
+          Veranstaltungsplanung definierten Schutzziele grundsätzlich
+          eingehalten werden können. Unkooperatives oder aggressives Verhalten
+          von Besuchenden oder auch seltene, unvorhergesehene äußere Einflüsse
+          können in Simulationen nicht berücksichtigt werden. Diese
+          unvorhersehbaren Ereignisse können eine Planung gefährden, selbst wenn
+          die Simulation ein positives Ergebnis zeigt. Simulationen sind daher
+          besonders hilfreich, um Planungsfehler zu vermeiden, die später als
+          „Das hätte man wissen können!“ oder „Das konnte nicht funktionieren!“
+          wahrgenommen werden. Simulationen ermöglichen eine detaillierte
+          Analyse, wie die geplanten Maßnahmen unter variierenden
+          Rahmenbedingungen wirken, indem sie Engpässe, Verzögerungen oder
+          kritische Situationen sichtbar machen.
+        </p>
+        <h2>Personenströme und Verkehrsstärke</h2>
+        <p>
+          Für das Verständnis von Personenströmen sind die Begriffe der
+          Verkehrsstärke und Kapazität grundlegend. Im EVC ist folgende
+          Definition zu finden (Anhang D, Seite 156):
+        </p>
+        <blockquote class="definition-quote">
+          „Die Kapazität einer Verkehrsanlage ist als größte Verkehrsstärke
+          definiert, die ein Verkehrsstrom bei gegebenen Bedingungen erreichen
+          kann.“
+        </blockquote>
+        <p>
+          Zur Bemessung der Verkehrsqualität auf Fußwegetappen und zur
+          Abschätzung von (zeitlichen und räumlichen) Überlastungen kommen
+          Handrechenverfahren (=makroskopischen Modelle) zum Einsatz (siehe auch
+          EVC, Anhang C und E), wie z. B.:
+        </p>
+        <ul>
+          <li>
+            Berechnung der erreichbaren Personenverkehrsstärke eines Durchgangs
+            einer Einlasskontrollstelle: Diese entspricht der Anzahl von
+            Personen, die den Durchgang unter den gegebenen Bedingungen in einer
+            bestimmten Zeit passieren können.
+          </li>
+          <li>
+            Berechnung der möglichen Kapazität einer Fläche bei einer
+            vorgegebenen Dichte: Wie viele Personen passen maximal gleichzeitig
+            auf eine Fläche, um eine bestimmte Personendichte nicht zu
+            überschreiten?
+          </li>
+          <li>
+            Berechnung der erreichbaren Personenverkehrsstärke in einer
+            Engstelle bzw. auf unidirektionalen Wegen (Einrichtungsverkehr) in
+            Abhängigkeit der Breite: Wie viele Personen können eine Engstelle
+            bzw. einen Weg innerhalb eines Zeitraums passieren?
+          </li>
+        </ul>
+        <p>
+          Zu beachten ist, dass mit Handrechenverfahren jeweils eine der o. g.
+          Berechnungen durchgeführt werden kann, sich im Zusammenspiel jedoch
+          Dynamiken entwickeln können, die nicht mehr per Hand berechnet werden
+          können. Noch schwieriger wird es im Kontext von dynamischen
+          Bedingungen. Hierzu gehören z. B.:
+        </p>
+        <ul>
+          <li>
+            Zusammentreffen von Personenströmen aus mehreren Richtungen (bi-
+            oder multi-direktional)
+          </li>
+          <li>
+            Ansteuern verschiedener Ziele über unterschiedliche Wege (Einlass
+            und Auslass)
+          </li>
+          <li>
+            Verschiedene Gehgeschwindigkeiten der Personen (Mix aus langsamen
+            und schnellen Personen)
+          </li>
+        </ul>
+        <p>Grundlegender Zusammenhang zwischen Personendichte und Kapazität</p>
+        <p>
+          Das Fundamentaldiagramm beschreibt den Zusammenhang von Dichte,
+          Geschwindigkeit und Fluss von Personenströmen und ist grundlegend für
+          das Verständnis der Dynamik von Personenströmen (siehe Abbildung 3).
+        </p>
+        <p>
+          Bei geringen Dichten kann sich jede Person ohne Einschränkung mit
+          ihrer Wunschgeschwindigkeit (freie Gehgeschwindigkeit) innerhalb eines
+          betrachteten Bereichs bewegen. Je dichter es wird, desto mehr gleichen
+          sich die Geschwindigkeiten der Personen an und die Personen bewegen
+          sich als sog. „gebundener Verkehr“. Dieser Zustand hält sich so lange,
+          bis ein größtmöglicher Fluss erreicht wird. Dieser größtmögliche Fluss
+          entspricht der Kapazität des betrachteten Bereichs. Wenn die
+          Personendichte noch weiterwächst, kippt das System. Der Bewegungsfluss
+          sinkt und es entsteht ein Stau. Für weiterführende Informationen wird
+          auf die EVC, insbesondere Anhang D, verwiesen.
+        </p>
+        <figure class="content-figure">
+          <img
+            src="../resources/intro/image_1.png"
+            alt="Fundamentaldiagramm mit Verkehrszuständen: Zusammenhang zwischen Personendichte und Bewegungsfluss"
+          />
+          <figcaption>
+            <b>Abbildung 3:</b> Schematische Darstellung des
+            Fundamentaldiagramms mit verschiedenen Verkehrszuständen.
+            <a href="#ref7" class="footnote">[7]</a>
+          </figcaption>
+        </figure>
+        <p>
+          Die konkrete Ausprägung des Fundamentaldiagramms für Fußgänger ist das
+          Ergebnis jahrzehntelanger Forschung im Bereich der Fußgängerdynamik.
+          Hierfür wurden u. a. Experimente mit unterschiedlichen
+          Rahmenbedingungen (wie Anzahl an Personen, bauliche Umgebung, etc.)
+          durchgeführt und analysiert. Diese empirischen Erkenntnisse sind in
+          die Entwicklung der Simulationsmodelle eingeflossen. Die Modelle
+          bilden also den empirischen Zusammenhang zwischen Geschwindigkeit,
+          Dichte und Fluss, der sich aus der Wechselwirkung der Personen
+          innerhalb der Menschenmenge in ihrer Umgebung ergibt, ab.
+        </p>
+        <h2>Der Mensch im Modell</h2>
+        <p>
+          Jede Person wird im Modell als sogenannter Agent dargestellt, der ein
+          räumliches Ziel hat, zu dem er gehen möchte. Diese Ziele werden dem
+          Modell von außen vorgegeben, sprich von den Simulationsnutzenden
+          definiert (z. B. sichere Bereiche bei einer Räumung oder Einlässe zum
+          Veranstaltungsgelände). Eine simulierte Person (Agent) hat, wie jede
+          reale Person, weitere spezifische Eigenschaften wie Geschwindigkeit,
+          Platzbedarf, etc. Zur Modellierung der Eigenschaften der Agenten
+          werden standardisierte Verfahren genutzt (z. B. Gehgeschwindigkeit
+          nach RiMEA) und Vereinfachungen (2D-Form der Agenten, Wahl des
+          kürzesten Weges zum Ziel). Bei der Interaktion vieler Agenten auf
+          ihrem Weg zu ihrem zugewiesenen Ziel werden bereits gut erforschte
+          Phänomene in Menschenmengen durch das Modell abgebildet, wie z. B. die
+          Entstehung von Staus vor Engstellen oder die Bahnenbildung im
+          Zweirichtungsverkehr (siehe Abbildung 4).
+        </p>
+        <figure class="content-figure">
+          <div class="fig-row">
+            <img
+              src="../resources/intro/image_5.png"
+              alt="Fußgängerexperiment: Stauungsbildung vor einer Engstelle"
+            />
+            <img
+              src="../resources/intro/image_4.png"
+              alt="Fußgängerexperiment: Bahnenbildung im bidirektionalen Personenstrom"
+            />
+          </div>
+          <figcaption>
+            <b>Abbildung 4:</b> Aufnahmen von Fußgängerexperimenten, die die
+            Bildung von Stauungen vor Engstellen (links) und Bahnen in einem
+            bidirektionalen Strom (rechts) zeigen.
+            <a href="#ref8" class="footnote">[8]</a>
+          </figcaption>
+        </figure>
+        <p>
+          Die Verwendung von Standards entbindet Anwendende aber nicht von der
+          Pflicht, sich Gedanken über die grundlegenden Annahmen der Bewegung
+          der Personenströme zu machen, wie z. B. Anzahl und individuelle
+          Eigenschaften, Start- und Zielort der Agenten oder Wegwahl zum Ziel.
+          Simulationen sind also im hohen Maße von der Qualität der Annahmen
+          bzw. Eingabedaten abhängig. Dies bezieht sich nicht nur auf die
+          Eigenschaften der Agenten, sondern auch auf die räumlichen
+          Gegebenheiten und angenommenen Verteilungen, sowie den Phasen einer
+          Veranstaltung – Anreise, Anwesenheit und Abreise - der Personen
+          innerhalb des Betrachtungsgebiets.
+        </p>
+        <h2>Mehrwert – Was kann mit Simulationen untersucht werden?</h2>
+        <p>Simulationen sind hilfreich bei der Untersuchung von</p>
+        <ul>
+          <li>
+            Zwei- und Mehrrichtungsverkehren, bei denen Engstellen die
+            Verkehrsstärke einschränken und sich Personenströme gegenseitig
+            behindern
+          </li>
+          <li>
+            Kreuzenden oder sich vereinigenden Personenströmen, die zu
+            Verzögerungen oder unkontrollierten Blockaden führen können
+          </li>
+          <li>
+            Durch die Umgebung bedingte Geschwindigkeitsreduzierungen wie bei
+            Bewegung durch Engpässe, um Ecken, Steigungen, Treppen und in
+            Matsch, die die effektive Nutzung der Wege beeinflussen
+          </li>
+          <li>
+            Zeitlich-räumlich versetzten Strömen, z. B. bei dynamischen
+            Veränderungen der Besucherzahlen über die Zeit (beispielsweise durch
+            Nachströmung bei Events mit offenem Zugang oder das schlagartige
+            Eintreffen großer Besuchergruppen)
+          </li>
+          <li>
+            Schnittstellen zu anderen Verkehrssystemen z. B. Shuttlebusverkehre
+            mit zeitlichen Schwankungen, die den Wechsel zwischen verschiedenen
+            Bewegungsräumen beeinflussen können
+          </li>
+          <li>
+            Betrachtung individueller Veranstaltungsabläufe in unterschiedlichen
+            Veranstaltungsbereichen, wie bei der Ticketkontrolle, den sanitären
+            Anlagen oder beim Catering, die sich auf die Flächenverfügbarkeit
+            auswirken können
+          </li>
+          <li>
+            Untersuchung unterschiedlicher Crowd-Management-Maßnahmen unter der
+            Annahme verschiedener Wirkgrade (z. B. nach 30 Minuten werden
+            Personen an einer Kreuzung mit einer Erfolgsquote von 75 %
+            umgelenkt. Welche Implikationen hat dies?)
+          </li>
+        </ul>
+        <p>
+          Die Simulation verschiedener Szenarien erlaubt es, Vorgänge zu
+          vergleichen und ein besseres Verständnis über die Wirkung von
+          Einflussfaktoren zu erlangen. Wo Unsicherheiten bezüglich getroffener
+          Annahmen bestehen, erlauben es Simulationen durch mehrfache Ausführung
+          die als realistisch erachtete Bandbreite der Annahmen durchzuspielen.
+          Veranstaltungsplanende können so mit Hilfe verschiedener
+          Simulationsszenarien der „Was-wäre-wenn“-Logik folgend, den Einfluss
+          verschiedener Ausprägungen der Eingangsparameter nachvollziehen.
+        </p>
+        <p>
+          Neben der Visualisierung der Personenströme bilden
+          Simulationsergebnisse eine Grundlage für die Analyse von:
+        </p>
+        <ul>
+          <li>
+            Zeitlicher und örtlicher Identifikation von Stauungen oder
+            Stauungspotentialen
+          </li>
+          <li>Der Anzahl von Personen in bestimmten Flächen</li>
+          <li>
+            Individuellen Wegzeiten und Verweilzeiten in bestimmten Bereichen
+          </li>
+          <li>
+            Räumungsverläufen: Wie viele Personen befinden sich zu welchem
+            Zeitpunkt noch auf dem Gelände oder sind sie bereits im sicheren
+            Bereich?
+          </li>
+        </ul>
+        <p>
+          Mit diesen Ergebnissen können Simulationen Aufschluss über Dynamik von
+          Personenströmen geben und bei der Beantwortung unterschiedlicher
+          Fragestellungen unterstützen (z. B. sind Aufstellflächen,
+          Korridorbreiten oder die Anzahl von Durchgängen von
+          Einlasskontrollstellen ausreichend dimensioniert?).
+        </p>
+        <h2>Grenzen – Was kann mit Simulationen nicht untersucht werden?</h2>
+        <p>
+          Simulationen sind keine Prognosen der Zukunft. Sie sind modellbasierte
+          Werkzeuge mit spezifischen Grenzen. Simulationen zeigen die Dynamik
+          von Personenströmen unter bestimmten Annahmen und Rahmenbedingungen.
+          Sie zeigen z. B. nicht:
+        </p>
+        <ul>
+          <li>Wie viele Personen werden teilnehmen?</li>
+          <li>Wann werden die Personen erscheinen?</li>
+          <li>Zu welchen Zeiten werden sie zu welchen Zielen streben?</li>
+        </ul>
+        <p>
+          Bestehen größere Unsicherheiten in der Planung, wie z. B. zur
+          Ankunftszeit der Besuchenden am Gelände, kann die Simulation keine
+          Prognose liefern. Es lassen sich aber verschiedene Szenarien, wie z.
+          B. unterschiedliche Peak-Zeiten, vergleichen. Generelle Fragen wie
+          „Wie verhalten sich die Personen in dieser Situation?“ können nicht
+          mit Simulationen beantwortet werden. Das Verhalten muss grundlegend
+          von den Veranstaltungsplanenden vorgegeben werden und wird von
+          Simulationsexpert:innen in Eingabeparameter überführt.
+        </p>
+        <p>
+          Viele sozial-psychologische Aspekte sind Bestandteil aktueller
+          Forschung und noch nicht in die Modelle integriert, dazu zählen:
+        </p>
+        <ul>
+          <li>Drängelverhalten insbesondere an Einlässen</li>
+          <li>
+            Warteverhalten wie die Bildung selbstorganisierter Warteschlangen,
+            Einhalten von Abständen und Flächennutzung
+          </li>
+          <li>Soziale Interaktionen zwischen den Personen</li>
+          <li>
+            Bewegung in zusammengehörigen und -bleibenden Gruppen wie Familien,
+            Fangruppierungen etc.
+          </li>
+        </ul>
+        <p>
+          Auch können folgende individuelle Eigenschaften bzw. Verhaltensweisen
+          nicht berücksichtigt werden:
+        </p>
+        <ul>
+          <li>Einfluss von Alkoholkonsum bzw. Drogen etc.</li>
+          <li>
+            Allgemeine Reaktion auf Maßnahmen oder Ereignisse, z. B.
+            Beschilderung oder Durchsagen
+          </li>
+          <li>
+            Individuelle Eigenschaften wie Ermüdungserscheinungen (bei
+            Langzeitbetrachtung)
+          </li>
+          <li>Individuelle Entscheidungen und spontane Richtungswechsel</li>
+          <li>
+            Allgemeine Reaktion auf plötzliche, unbekannte Situationen
+            (Rückweisung bei Einlass, Notfälle, Gefahrensituationen)
+          </li>
+          <li>
+            Allgemeine Reaktion auf kurzfristige Umwelteinflüsse (Wetter,
+            technische Ausfälle, spontane Hindernisse und Barrieren)
+          </li>
+        </ul>
+        <p>
+          Simulationen können keine Ergebnisse liefern, die eine sichere Planung
+          garantieren. Die Ergebnisse müssen interpretiert und eingeordnet
+          werden. Diese Einordnung ist immer von individuellen Faktoren und
+          Argumenten abhängig. Die Interpretation der Visualisierung und Zahlen
+          (Zeiten, Personenanzahl etc.) muss unter Berücksichtigung der
+          getätigten Annahmen und Vereinfachungen durch das Modell erfolgen. Die
+          simulierte maximale Personendichte ist z. B. modellabhängig und muss
+          bei der Bewertung der Simulationsergebnisse berücksichtigt werden.
+        </p>
+        <h2>Benötigte Daten und Eingabewerte</h2>
+        <p>
+          Folgende Aspekte des Veranstaltungsszenarios müssen zwingend in ein
+          Simulationsszenario überführt werden:
+        </p>
+        <ul>
+          <li>
+            Begehbare Flächen (Welche Wege und Flächen sind verfügbar? Welche
+            sind gesperrt? Welche werden genutzt?) als maßstabsgetreue Pläne
+          </li>
+          <li>
+            Zeitliche und räumliche Verteilung der Agenten (Wann erscheinen wo
+            wie viele Agenten?)
+          </li>
+          <li>Wegwahl der Agenten vom Start zum Ziel</li>
+        </ul>
+        <p>
+          In Abhängigkeit vom betrachtetem Veranstaltungsszenario ergeben sich
+          weitere Werte bzw. Vorgänge, die in Simulationsparameter überführt
+          werden müssen:
+        </p>
+        <ul>
+          <li>
+            Dauer von Prozessen auf dem Weg zum Ziel, wie z. B. bei
+            Sicherheitskontrollen, Ticketverkäufen und anderen Vorgängen
+          </li>
+          <li>
+            Kontrollzeiten und Organisation von Eingangsbereichen (z. B. Bildung
+            von Warteschlangen)
+          </li>
+          <li>
+            Eigenschaften der Agenten in Form von Gehgeschwindigkeit
+            (Mittelwert, Varianz, verschiedene Gruppen wie alt oder jung)
+          </li>
+          <li>
+            Örtliche bedingte Geschwindigkeitsreduzierung z. B. durch Treppen
+          </li>
+          <li>
+            Reaktionszeit: Wann beginnen die Personen mit ihrer Bewegung? (eher
+            für Räumung relevant)
+          </li>
+        </ul>
+        <p>
+          Zusammengefasst sind Personenstromsimulationen ein sinnvolles
+          Hilfsmittel im Kontext der Planung der Bewegung von Menschen in
+          Menschenmengen. Neben dem Wissen um die grundlegende Funktionsweise
+          von Simulationen benötigt der sinnvolle Einsatz insbesondere
+          detaillierte Eingabeinformationen für das Veranstaltungs- bzw.
+          Simulationsszenario. Personenstromsimulationen ersetzen keine realen
+          Planungsentscheidungen. Ihre Aussagekraft hängt maßgeblich von der
+          Qualität der Eingabedaten ab. Simulationsergebnisse sind daher nur
+          dann sinnvoll, wenn die Annahmen realistisch gewählt werden. Dazu
+          gehört sowohl ein Verständnis der grundlegenden Simulationsmethodik
+          als auch eine kritische Prüfung der Eingangsparameter, um Verzerrungen
+          zu vermeiden.
+        </p>
+        <h2>Referenzen</h2>
+        <ol>
+          <li id="ref1">
+            DIN 18009-2:2022-08,
+            <i
+              >Brandschutzingenieurwesen - Teil 2: Räumungssimulation und
+              Personensicherheit</i
+            >. Berlin: DIN Deutsches Institut für Normung e. V.
+          </li>
+          <li id="ref2">
+            VDI 3633 Blatt 1:2014-12
+            <i
+              >Simulation von Logistik-, Materialfluss- und Produktionssystemen
+              – Grundlagen</i
+            >. Berlin: Beuth Verlag.
+          </li>
+          <li id="ref3">
+            Quelle: Simulationsscreenshot der Software crowd:it, accu:rate GmbH.
+          </li>
+          <li id="ref4">
+            FGSV (2022):
+            <i
+              >Empfehlungen zum Verkehrs- und Crowdmanagement für
+              Veranstaltungen (EVC)</i
+            >. Ausgabe 2022. Köln: FGSV Verlag.
+          </li>
+          <li id="ref5">
+            RiMEA e.V. (2025):
+            <i>Richtlinien für Mikroskopische Entfluchtungsanalysen</i>. Version
+            4.1.0. <a href="https://rimea.de/">https://rimea.de/</a>
+          </li>
+          <li id="ref6">
+            Eigene Darstellung in Anlehnung an die Darstellung von Benjamin
+            Schröder im Vortrag zur DIN 18009-2 am 27.05.2021 im RiMEA Webinar.
+          </li>
+          <li id="ref7">
+            Die Grafik basiert auf Bild 106 des EVC und wurde angepasst.
+          </li>
+          <li id="ref8">
+            Boltes, M., et al. (2018).
+            <i>Empirical Results of Pedestrian and Evacuation Dynamics</i>. In:
+            Meyers, R. (eds) Encyclopedia of Complexity and Systems Science.
+            Springer, Berlin, Heidelberg.
+            <a href="https://doi.org/10.1007/978-3-642-27737-5_706-1"
+              >https://doi.org/10.1007/978-3-642-27737-5_706-1</a
+            >
+          </li>
+        </ol>
       </div>
-      <h3>Normen und ihre Übertragbarkeit auf Veranstaltungen</h3>
-      <p>
-        Der Einsatz von mikroskopischen Personenstromsimulationen im
-        Räumungskontext ist im Brandschutz ein weit verbreiteter Ansatz zur
-        Bewertung von Flucht- und Rettungswegen. Hier existieren bereits Normen
-        und Richtlinien wie die DIN 18009-2 oder RiMEA
-        <a href="#ref5" class="footnote">[5]</a>, die Hinweise zum Einsatz von
-        Simulationen in diesem Bereich geben. Diese Hinweise können nicht 1:1
-        auf zu simulierende Veranstaltungsabläufe, z. B. eine Einlass- oder
-        Auslasssituation, übertragen werden, sondern müssen für den
-        Veranstaltungskontext erweitert und angepasst werden. Beispielsweise
-        muss im Gegensatz zur Räumungssituation bei einer Auslasssituation eine
-        andere Wegwahl zu verschiedenen Zielbereichen unter Berücksichtigung des
-        Anreisemittels betrachtet werden.
-      </p>
-      <h3>Fragestellungen konkret formulieren</h3>
-      <p>
-        Bei der Untersuchung von Veranstaltungsszenarien ist zu beachten, dass
-        mit einer Simulation nicht die Veranstaltung oder Versammlung betrachtet
-        werden kann, sondern immer nur eine definierte Fragestellung. Die
-        Fragestellung bedeutet immer auch eine zeitliche und/oder räumliche
-        Eingrenzung. Beispiele für eine solche konkrete Festlegung sind:
-      </p>
-      <ul>
-        <li>Wie lange dauert es, bis eine Fläche zu 60 % geleert ist?</li>
-        <li>
-          Wie lange dauert es, bis Personen von verschiedenen Bereichen des
-          Geländes einen Ausgang erreichen?
-        </li>
-        <li>
-          Wie verändert sich die Dauer der Räumung einer Fläche bei
-          unterschiedlichen Personendichten?
-        </li>
-        <li>
-          Wie lange dauert ein Einlass unter verschiedenen Rahmenbedingungen (z.
-          B. verschiedene Anzahl von Durchgängen in Vereinzelungsanlagen)?
-        </li>
-        <li>
-          Wo entstehen auf dem Veranstaltungsgelände während der Bewegung zum
-          Main Act größere Stauungen?
-        </li>
-        <li>Wie verändert sich die Bewegungsgeschwindigkeit an Engstellen?</li>
-      </ul>
-      <p>
-        Um diese beispielhaften Fragestellungen mit einer Simulation beantworten
-        zu können, müssen grundlegende Annahmen getroffen werden z. B.: Wo
-        befinden sich die Personen zu Beginn der Simulation? Wie verteilen sich
-        die Personen auf die Durchgänge der Vereinzelungsanlagen? Mit welcher
-        Kontrollzeit pro Person ist hier zu rechnen? Wie und in welcher Taktung
-        reisen die Personen an? Wie viele Personen suchen den vorderen
-        Bühnenbereich wie lange vor dem Main Act auf?
-      </p>
-      <h3>Vom Veranstaltungsszenario zum Simulationsszenario</h3>
-      <p>
-        Es reicht also nicht, die Fragestellung zu formulieren, sondern es muss
-        - wie auch bei der Erstellung von Veranstaltungsszenarien innerhalb des
-        Sicherheitskonzeptes - ein sog. Simulationsszenario abgeleitet werden,
-        in dem die notwendigen Eingangsgrößen festgelegt werden (siehe Abbildung
-        2). Diese Veranstaltungsszenarien beschreiben einen konkreten Ablauf bei
-        einer Veranstaltung (z. B. Einlass oder Auslass) mit den zugehörigen
-        Rahmenbedingungen (z. B. Anzahl der Personen, Zeitfenster, Anzahl
-        Durchgänge in Vereinzelungsanlagen etc.). Um nun ein
-        Veranstaltungsszenario in ein Simulationsszenario zu überführen, müssen
-        diese Rahmenbedingungen in vereinfachte Faktoren übersetzt werden, die
-        im Modell eindeutig abgebildet werden können (z. B. kann ein matschiger
-        Boden im Veranstaltungsszenario durch eine reduzierte Geschwindigkeit in
-        das Simulationsszenario „übersetzt“ werden). Dieser Vorgang erfordert
-        sowohl Veranstaltungs- als auch Modellierungswissen.
-      </p>
-      <figure class="content-figure">
-        <img
-          src="../resources/intro/image_2.png"
-          alt="Schematische Illustration der Abstraktion von der Veranstaltungsrealität in ein simulierbares Modell"
-        />
-        <figcaption>
-          <b>Abbildung 2:</b> Schematische Illustration der Abstraktion, die
-          durch das Übersetzen der Realität in ein simulierbares System erfolgt
-          (angelehnt an Benjamin Schröder (Vortrag RiMEA).
-          <a href="#ref6" class="footnote">[6]</a>
-        </figcaption>
-      </figure>
-      <h3>Grenzen vereinfachter Modelle</h3>
-      <p>
-        Simulationsmodelle sind vereinfachte Darstellungen der Realität, was
-        bedeutet, dass man mit ihnen nur prüfen kann, ob die in der
-        Veranstaltungsplanung definierten Schutzziele grundsätzlich eingehalten
-        werden können. Unkooperatives oder aggressives Verhalten von Besuchenden
-        oder auch seltene, unvorhergesehene äußere Einflüsse können in
-        Simulationen nicht berücksichtigt werden. Diese unvorhersehbaren
-        Ereignisse können eine Planung gefährden, selbst wenn die Simulation ein
-        positives Ergebnis zeigt. Simulationen sind daher besonders hilfreich,
-        um Planungsfehler zu vermeiden, die später als „Das hätte man wissen
-        können!“ oder „Das konnte nicht funktionieren!“ wahrgenommen werden.
-        Simulationen ermöglichen eine detaillierte Analyse, wie die geplanten
-        Maßnahmen unter variierenden Rahmenbedingungen wirken, indem sie
-        Engpässe, Verzögerungen oder kritische Situationen sichtbar machen.
-      </p>
-      <h2>Personenströme und Verkehrsstärke</h2>
-      <p>
-        Für das Verständnis von Personenströmen sind die Begriffe der
-        Verkehrsstärke und Kapazität grundlegend. Im EVC ist folgende Definition
-        zu finden (Anhang D, Seite 156):
-      </p>
-      <blockquote class="definition-quote">
-        „Die Kapazität einer Verkehrsanlage ist als größte Verkehrsstärke
-        definiert, die ein Verkehrsstrom bei gegebenen Bedingungen erreichen
-        kann.“
-      </blockquote>
-      <p>
-        Zur Bemessung der Verkehrsqualität auf Fußwegetappen und zur Abschätzung
-        von (zeitlichen und räumlichen) Überlastungen kommen Handrechenverfahren
-        (=makroskopischen Modelle) zum Einsatz (siehe auch EVC, Anhang C und E),
-        wie z. B.:
-      </p>
-      <ul>
-        <li>
-          Berechnung der erreichbaren Personenverkehrsstärke eines Durchgangs
-          einer Einlasskontrollstelle: Diese entspricht der Anzahl von Personen,
-          die den Durchgang unter den gegebenen Bedingungen in einer bestimmten
-          Zeit passieren können.
-        </li>
-        <li>
-          Berechnung der möglichen Kapazität einer Fläche bei einer vorgegebenen
-          Dichte: Wie viele Personen passen maximal gleichzeitig auf eine
-          Fläche, um eine bestimmte Personendichte nicht zu überschreiten?
-        </li>
-        <li>
-          Berechnung der erreichbaren Personenverkehrsstärke in einer Engstelle
-          bzw. auf unidirektionalen Wegen (Einrichtungsverkehr) in Abhängigkeit
-          der Breite: Wie viele Personen können eine Engstelle bzw. einen Weg
-          innerhalb eines Zeitraums passieren?
-        </li>
-      </ul>
-      <p>
-        Zu beachten ist, dass mit Handrechenverfahren jeweils eine der o. g.
-        Berechnungen durchgeführt werden kann, sich im Zusammenspiel jedoch
-        Dynamiken entwickeln können, die nicht mehr per Hand berechnet werden
-        können. Noch schwieriger wird es im Kontext von dynamischen Bedingungen.
-        Hierzu gehören z. B.:
-      </p>
-      <ul>
-        <li>
-          Zusammentreffen von Personenströmen aus mehreren Richtungen (bi- oder
-          multi-direktional)
-        </li>
-        <li>
-          Ansteuern verschiedener Ziele über unterschiedliche Wege (Einlass und
-          Auslass)
-        </li>
-        <li>
-          Verschiedene Gehgeschwindigkeiten der Personen (Mix aus langsamen und
-          schnellen Personen)
-        </li>
-      </ul>
-      <p>Grundlegender Zusammenhang zwischen Personendichte und Kapazität</p>
-      <p>
-        Das Fundamentaldiagramm beschreibt den Zusammenhang von Dichte,
-        Geschwindigkeit und Fluss von Personenströmen und ist grundlegend für
-        das Verständnis der Dynamik von Personenströmen (siehe Abbildung 3).
-      </p>
-      <p>
-        Bei geringen Dichten kann sich jede Person ohne Einschränkung mit ihrer
-        Wunschgeschwindigkeit (freie Gehgeschwindigkeit) innerhalb eines
-        betrachteten Bereichs bewegen. Je dichter es wird, desto mehr gleichen
-        sich die Geschwindigkeiten der Personen an und die Personen bewegen sich
-        als sog. „gebundener Verkehr“. Dieser Zustand hält sich so lange, bis
-        ein größtmöglicher Fluss erreicht wird. Dieser größtmögliche Fluss
-        entspricht der Kapazität des betrachteten Bereichs. Wenn die
-        Personendichte noch weiterwächst, kippt das System. Der Bewegungsfluss
-        sinkt und es entsteht ein Stau. Für weiterführende Informationen wird
-        auf die EVC, insbesondere Anhang D, verwiesen.
-      </p>
-      <figure class="content-figure">
-        <img
-          src="../resources/intro/image_1.png"
-          alt="Fundamentaldiagramm mit Verkehrszuständen: Zusammenhang zwischen Personendichte und Bewegungsfluss"
-        />
-        <figcaption>
-          <b>Abbildung 3:</b> Schematische Darstellung des Fundamentaldiagramms
-          mit verschiedenen Verkehrszuständen.
-          <a href="#ref7" class="footnote">[7]</a>
-        </figcaption>
-      </figure>
-      <p>
-        Die konkrete Ausprägung des Fundamentaldiagramms für Fußgänger ist das
-        Ergebnis jahrzehntelanger Forschung im Bereich der Fußgängerdynamik.
-        Hierfür wurden u. a. Experimente mit unterschiedlichen Rahmenbedingungen
-        (wie Anzahl an Personen, bauliche Umgebung, etc.) durchgeführt und
-        analysiert. Diese empirischen Erkenntnisse sind in die Entwicklung der
-        Simulationsmodelle eingeflossen. Die Modelle bilden also den empirischen
-        Zusammenhang zwischen Geschwindigkeit, Dichte und Fluss, der sich aus
-        der Wechselwirkung der Personen innerhalb der Menschenmenge in ihrer
-        Umgebung ergibt, ab.
-      </p>
-      <h2>Der Mensch im Modell</h2>
-      <p>
-        Jede Person wird im Modell als sogenannter Agent dargestellt, der ein
-        räumliches Ziel hat, zu dem er gehen möchte. Diese Ziele werden dem
-        Modell von außen vorgegeben, sprich von den Simulationsnutzenden
-        definiert (z. B. sichere Bereiche bei einer Räumung oder Einlässe zum
-        Veranstaltungsgelände). Eine simulierte Person (Agent) hat, wie jede
-        reale Person, weitere spezifische Eigenschaften wie Geschwindigkeit,
-        Platzbedarf, etc. Zur Modellierung der Eigenschaften der Agenten werden
-        standardisierte Verfahren genutzt (z. B. Gehgeschwindigkeit nach RiMEA)
-        und Vereinfachungen (2D-Form der Agenten, Wahl des kürzesten Weges zum
-        Ziel). Bei der Interaktion vieler Agenten auf ihrem Weg zu ihrem
-        zugewiesenen Ziel werden bereits gut erforschte Phänomene in
-        Menschenmengen durch das Modell abgebildet, wie z. B. die Entstehung von
-        Staus vor Engstellen oder die Bahnenbildung im Zweirichtungsverkehr
-        (siehe Abbildung 4).
-      </p>
-      <figure class="content-figure">
-        <div class="fig-row">
-          <img
-            src="../resources/intro/image_5.png"
-            alt="Fußgängerexperiment: Stauungsbildung vor einer Engstelle"
-          />
-          <img
-            src="../resources/intro/image_4.png"
-            alt="Fußgängerexperiment: Bahnenbildung im bidirektionalen Personenstrom"
-          />
-        </div>
-        <figcaption>
-          <b>Abbildung 4:</b> Aufnahmen von Fußgängerexperimenten, die die
-          Bildung von Stauungen vor Engstellen (links) und Bahnen in einem
-          bidirektionalen Strom (rechts) zeigen.
-          <a href="#ref8" class="footnote">[8]</a>
-        </figcaption>
-      </figure>
-      <p>
-        Die Verwendung von Standards entbindet Anwendende aber nicht von der
-        Pflicht, sich Gedanken über die grundlegenden Annahmen der Bewegung der
-        Personenströme zu machen, wie z. B. Anzahl und individuelle
-        Eigenschaften, Start- und Zielort der Agenten oder Wegwahl zum Ziel.
-        Simulationen sind also im hohen Maße von der Qualität der Annahmen bzw.
-        Eingabedaten abhängig. Dies bezieht sich nicht nur auf die Eigenschaften
-        der Agenten, sondern auch auf die räumlichen Gegebenheiten und
-        angenommenen Verteilungen, sowie den Phasen einer Veranstaltung –
-        Anreise, Anwesenheit und Abreise - der Personen innerhalb des
-        Betrachtungsgebiets.
-      </p>
-      <h2>Mehrwert – Was kann mit Simulationen untersucht werden?</h2>
-      <p>Simulationen sind hilfreich bei der Untersuchung von</p>
-      <ul>
-        <li>
-          Zwei- und Mehrrichtungsverkehren, bei denen Engstellen die
-          Verkehrsstärke einschränken und sich Personenströme gegenseitig
-          behindern
-        </li>
-        <li>
-          Kreuzenden oder sich vereinigenden Personenströmen, die zu
-          Verzögerungen oder unkontrollierten Blockaden führen können
-        </li>
-        <li>
-          Durch die Umgebung bedingte Geschwindigkeitsreduzierungen wie bei
-          Bewegung durch Engpässe, um Ecken, Steigungen, Treppen und in Matsch,
-          die die effektive Nutzung der Wege beeinflussen
-        </li>
-        <li>
-          Zeitlich-räumlich versetzten Strömen, z. B. bei dynamischen
-          Veränderungen der Besucherzahlen über die Zeit (beispielsweise durch
-          Nachströmung bei Events mit offenem Zugang oder das schlagartige
-          Eintreffen großer Besuchergruppen)
-        </li>
-        <li>
-          Schnittstellen zu anderen Verkehrssystemen z. B. Shuttlebusverkehre
-          mit zeitlichen Schwankungen, die den Wechsel zwischen verschiedenen
-          Bewegungsräumen beeinflussen können
-        </li>
-        <li>
-          Betrachtung individueller Veranstaltungsabläufe in unterschiedlichen
-          Veranstaltungsbereichen, wie bei der Ticketkontrolle, den sanitären
-          Anlagen oder beim Catering, die sich auf die Flächenverfügbarkeit
-          auswirken können
-        </li>
-        <li>
-          Untersuchung unterschiedlicher Crowd-Management-Maßnahmen unter der
-          Annahme verschiedener Wirkgrade (z. B. nach 30 Minuten werden Personen
-          an einer Kreuzung mit einer Erfolgsquote von 75 % umgelenkt. Welche
-          Implikationen hat dies?)
-        </li>
-      </ul>
-      <p>
-        Die Simulation verschiedener Szenarien erlaubt es, Vorgänge zu
-        vergleichen und ein besseres Verständnis über die Wirkung von
-        Einflussfaktoren zu erlangen. Wo Unsicherheiten bezüglich getroffener
-        Annahmen bestehen, erlauben es Simulationen durch mehrfache Ausführung
-        die als realistisch erachtete Bandbreite der Annahmen durchzuspielen.
-        Veranstaltungsplanende können so mit Hilfe verschiedener
-        Simulationsszenarien der „Was-wäre-wenn“-Logik folgend, den Einfluss
-        verschiedener Ausprägungen der Eingangsparameter nachvollziehen.
-      </p>
-      <p>
-        Neben der Visualisierung der Personenströme bilden Simulationsergebnisse
-        eine Grundlage für die Analyse von:
-      </p>
-      <ul>
-        <li>
-          Zeitlicher und örtlicher Identifikation von Stauungen oder
-          Stauungspotentialen
-        </li>
-        <li>Der Anzahl von Personen in bestimmten Flächen</li>
-        <li>
-          Individuellen Wegzeiten und Verweilzeiten in bestimmten Bereichen
-        </li>
-        <li>
-          Räumungsverläufen: Wie viele Personen befinden sich zu welchem
-          Zeitpunkt noch auf dem Gelände oder sind sie bereits im sicheren
-          Bereich?
-        </li>
-      </ul>
-      <p>
-        Mit diesen Ergebnissen können Simulationen Aufschluss über Dynamik von
-        Personenströmen geben und bei der Beantwortung unterschiedlicher
-        Fragestellungen unterstützen (z. B. sind Aufstellflächen,
-        Korridorbreiten oder die Anzahl von Durchgängen von
-        Einlasskontrollstellen ausreichend dimensioniert?).
-      </p>
-      <h2>Grenzen – Was kann mit Simulationen nicht untersucht werden?</h2>
-      <p>
-        Simulationen sind keine Prognosen der Zukunft. Sie sind modellbasierte
-        Werkzeuge mit spezifischen Grenzen. Simulationen zeigen die Dynamik von
-        Personenströmen unter bestimmten Annahmen und Rahmenbedingungen. Sie
-        zeigen z. B. nicht:
-      </p>
-      <ul>
-        <li>Wie viele Personen werden teilnehmen?</li>
-        <li>Wann werden die Personen erscheinen?</li>
-        <li>Zu welchen Zeiten werden sie zu welchen Zielen streben?</li>
-      </ul>
-      <p>
-        Bestehen größere Unsicherheiten in der Planung, wie z. B. zur
-        Ankunftszeit der Besuchenden am Gelände, kann die Simulation keine
-        Prognose liefern. Es lassen sich aber verschiedene Szenarien, wie z. B.
-        unterschiedliche Peak-Zeiten, vergleichen. Generelle Fragen wie „Wie
-        verhalten sich die Personen in dieser Situation?“ können nicht mit
-        Simulationen beantwortet werden. Das Verhalten muss grundlegend von den
-        Veranstaltungsplanenden vorgegeben werden und wird von
-        Simulationsexpert:innen in Eingabeparameter überführt.
-      </p>
-      <p>
-        Viele sozial-psychologische Aspekte sind Bestandteil aktueller Forschung
-        und noch nicht in die Modelle integriert, dazu zählen:
-      </p>
-      <ul>
-        <li>Drängelverhalten insbesondere an Einlässen</li>
-        <li>
-          Warteverhalten wie die Bildung selbstorganisierter Warteschlangen,
-          Einhalten von Abständen und Flächennutzung
-        </li>
-        <li>Soziale Interaktionen zwischen den Personen</li>
-        <li>
-          Bewegung in zusammengehörigen und -bleibenden Gruppen wie Familien,
-          Fangruppierungen etc.
-        </li>
-      </ul>
-      <p>
-        Auch können folgende individuelle Eigenschaften bzw. Verhaltensweisen
-        nicht berücksichtigt werden:
-      </p>
-      <ul>
-        <li>Einfluss von Alkoholkonsum bzw. Drogen etc.</li>
-        <li>
-          Allgemeine Reaktion auf Maßnahmen oder Ereignisse, z. B. Beschilderung
-          oder Durchsagen
-        </li>
-        <li>
-          Individuelle Eigenschaften wie Ermüdungserscheinungen (bei
-          Langzeitbetrachtung)
-        </li>
-        <li>Individuelle Entscheidungen und spontane Richtungswechsel</li>
-        <li>
-          Allgemeine Reaktion auf plötzliche, unbekannte Situationen
-          (Rückweisung bei Einlass, Notfälle, Gefahrensituationen)
-        </li>
-        <li>
-          Allgemeine Reaktion auf kurzfristige Umwelteinflüsse (Wetter,
-          technische Ausfälle, spontane Hindernisse und Barrieren)
-        </li>
-      </ul>
-      <p>
-        Simulationen können keine Ergebnisse liefern, die eine sichere Planung
-        garantieren. Die Ergebnisse müssen interpretiert und eingeordnet werden.
-        Diese Einordnung ist immer von individuellen Faktoren und Argumenten
-        abhängig. Die Interpretation der Visualisierung und Zahlen (Zeiten,
-        Personenanzahl etc.) muss unter Berücksichtigung der getätigten Annahmen
-        und Vereinfachungen durch das Modell erfolgen. Die simulierte maximale
-        Personendichte ist z. B. modellabhängig und muss bei der Bewertung der
-        Simulationsergebnisse berücksichtigt werden.
-      </p>
-      <h2>Benötigte Daten und Eingabewerte</h2>
-      <p>
-        Folgende Aspekte des Veranstaltungsszenarios müssen zwingend in ein
-        Simulationsszenario überführt werden:
-      </p>
-      <ul>
-        <li>
-          Begehbare Flächen (Welche Wege und Flächen sind verfügbar? Welche sind
-          gesperrt? Welche werden genutzt?) als maßstabsgetreue Pläne
-        </li>
-        <li>
-          Zeitliche und räumliche Verteilung der Agenten (Wann erscheinen wo wie
-          viele Agenten?)
-        </li>
-        <li>Wegwahl der Agenten vom Start zum Ziel</li>
-      </ul>
-      <p>
-        In Abhängigkeit vom betrachtetem Veranstaltungsszenario ergeben sich
-        weitere Werte bzw. Vorgänge, die in Simulationsparameter überführt
-        werden müssen:
-      </p>
-      <ul>
-        <li>
-          Dauer von Prozessen auf dem Weg zum Ziel, wie z. B. bei
-          Sicherheitskontrollen, Ticketverkäufen und anderen Vorgängen
-        </li>
-        <li>
-          Kontrollzeiten und Organisation von Eingangsbereichen (z. B. Bildung
-          von Warteschlangen)
-        </li>
-        <li>
-          Eigenschaften der Agenten in Form von Gehgeschwindigkeit (Mittelwert,
-          Varianz, verschiedene Gruppen wie alt oder jung)
-        </li>
-        <li>
-          Örtliche bedingte Geschwindigkeitsreduzierung z. B. durch Treppen
-        </li>
-        <li>
-          Reaktionszeit: Wann beginnen die Personen mit ihrer Bewegung? (eher
-          für Räumung relevant)
-        </li>
-      </ul>
-      <p>
-        Zusammengefasst sind Personenstromsimulationen ein sinnvolles
-        Hilfsmittel im Kontext der Planung der Bewegung von Menschen in
-        Menschenmengen. Neben dem Wissen um die grundlegende Funktionsweise von
-        Simulationen benötigt der sinnvolle Einsatz insbesondere detaillierte
-        Eingabeinformationen für das Veranstaltungs- bzw. Simulationsszenario.
-        Personenstromsimulationen ersetzen keine realen Planungsentscheidungen.
-        Ihre Aussagekraft hängt maßgeblich von der Qualität der Eingabedaten ab.
-        Simulationsergebnisse sind daher nur dann sinnvoll, wenn die Annahmen
-        realistisch gewählt werden. Dazu gehört sowohl ein Verständnis der
-        grundlegenden Simulationsmethodik als auch eine kritische Prüfung der
-        Eingangsparameter, um Verzerrungen zu vermeiden.
-      </p>
-      <h2>Referenzen</h2>
-      <ol>
-        <li id="ref1">
-          DIN 18009-2:2022-08,
-          <i
-            >Brandschutzingenieurwesen - Teil 2: Räumungssimulation und
-            Personensicherheit</i
-          >. Berlin: DIN Deutsches Institut für Normung e. V.
-        </li>
-        <li id="ref2">
-          VDI 3633 Blatt 1:2014-12
-          <i
-            >Simulation von Logistik-, Materialfluss- und Produktionssystemen –
-            Grundlagen</i
-          >. Berlin: Beuth Verlag.
-        </li>
-        <li id="ref3">
-          Quelle: Simulationsscreenshot der Software crowd:it, accu:rate GmbH.
-        </li>
-        <li id="ref4">
-          FGSV (2022):
-          <i
-            >Empfehlungen zum Verkehrs- und Crowdmanagement für Veranstaltungen
-            (EVC)</i
-          >. Ausgabe 2022. Köln: FGSV Verlag.
-        </li>
-        <li id="ref5">
-          RiMEA e.V. (2025):
-          <i>Richtlinien für Mikroskopische Entfluchtungsanalysen</i>. Version
-          4.1.0. <a href="https://rimea.de/">https://rimea.de/</a>
-        </li>
-        <li id="ref6">
-          Eigene Darstellung in Anlehnung an die Darstellung von Benjamin
-          Schröder im Vortrag zur DIN 18009-2 am 27.05.2021 im RiMEA Webinar.
-        </li>
-        <li id="ref7">
-          Die Grafik basiert auf Bild 106 des EVC und wurde angepasst.
-        </li>
-        <li id="ref8">
-          Boltes, M., et al. (2018).
-          <i>Empirical Results of Pedestrian and Evacuation Dynamics</i>. In:
-          Meyers, R. (eds) Encyclopedia of Complexity and Systems Science.
-          Springer, Berlin, Heidelberg.
-          <a href="https://doi.org/10.1007/978-3-642-27737-5_706-1"
-            >https://doi.org/10.1007/978-3-642-27737-5_706-1</a
-          >
-        </li>
-      </ol>
-    </div>
+    </main>
 
     <!-- Bootstrap 5 JS Bundle with Popper -->
     <script

@@ -71,35 +71,79 @@
     U+2215, U+FEFF, U+FFFD;
 }
 
-/* ── Design tokens (calibrated to extracted FGSV palette) ───────────────── */
+/* ── Design tokens ─────────────────────────────────────────────────────────
+   SINGLE SOURCE OF TRUTH for every colour. HTML and JS must reference these
+   (var(--x) in CSS; theme.get('--x') / theme.rgba('--x-rgb', a) in canvas
+   code) and never declare their own hex/rgb values.                          */
 :root {
+  /* Brand */
   --brand: #15337a; /* FGSV Navy – buttons, headings, active step */
   --brand-dark: #04204e; /* Hover / pressed state */
   --brand-rgb: 21, 51, 122;
-  --brand-bright: #d2ebf8;
-  --brand-soft: #eef6fa; /* Accent-soft – badge/hover backgrounds */
-  --ink: #15337a; /* Alias for navy, used in legacy rules */
-  --accent: #00a0e1; /* FGSV-Hellblau – title, links, progress */
+  --brand-bright: #d2ebf8; /* Light tint; text/borders on navy surfaces */
+  --brand-soft: #eef6fa; /* Badge / hover backgrounds */
+  --ink: var(--brand); /* Alias used in legacy rules */
+
+  /* Accent. --accent (FGSV-Hellblau) is only 2.95:1 on white: use it for
+     fills, rules and borders. For TEXT and LINKS use --accent-mid (5.7:1). */
+  --accent: #00a0e1;
   --accent-rgb: 0, 160, 225;
-  --accent-mid: #0069b4; /* Medium blue – secondary hover */
+  --accent-mid: #0069b4;
+  --accent-mid-rgb: 0, 105, 180;
+
+  /* Surfaces & text */
   --bg: #f6f8fb; /* Page background */
+  --bg-subtle: #eff1f4; /* Hint boxes, neutral badges, table group rows */
   --card-bg: #fff;
+  --surface-dark: #17233f; /* Tooltips */
   --text: #30343f; /* Body text */
-  --text-bright: #f6f8fb; /* Body text on dark background */
-  --muted: #45535f; /* Muted / secondary text */
-  --border: #dce4ec;
+  --text-bright: #f6f8fb; /* Text on dark backgrounds */
+  --on-dark: #fff; /* Text/icons on brand or accent fills */
+  --on-dark-rgb: 255, 255, 255;
+  --muted: #45535f; /* Secondary text */
+  --border: #dce4ec; /* Decorative dividers */
+  --border-strong: #8391a0; /* Form controls / UI boundaries (3:1 on white) */
+
+  /* Status */
+  --danger: #b02a37;
+  --danger-rgb: 176, 42, 55;
+  --danger-bg: #ffd6d6;
+  --success: #146c43;
+  --success-rgb: 20, 108, 67;
+  --success-bg: #d9eee9;
+  --warning-text: #8f4a00;
+  --warning-bg: #ffe6cc;
+
+  /* Risk matrix scale (low → high) */
+  --risk-1: #e7f4e4;
+  --risk-2: #dcefc9;
+  --risk-3: #fbe9b0;
+  --risk-4: #f7c98d;
+  --risk-5: #f0a598;
+  --risk-6: #e8836f;
+
+  /* Charts */
+  --chart-history-rgb: 100, 116, 139; /* Previously recorded events */
+
   --radius: 10px;
   --radius-card: 18px; /* Larger radius for step cards */
   --shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
-  /* Bootstrap overrides */
-  --bs-primary: #15337a;
-  --bs-primary-rgb: 21, 51, 122;
-  --bs-link-color: #00a0e1;
-  --bs-link-color-rgb: 0, 160, 225;
-  --bs-link-hover-color: #0069b4;
-  --bs-link-hover-color-rgb: 0, 105, 180;
-  --bs-body-color: #30343f;
-  --bs-border-color: #dce4ec;
+
+  /* Bootstrap overrides (all derived from the tokens above) */
+  --bs-primary: var(--brand);
+  --bs-primary-rgb: var(--brand-rgb);
+  --bs-link-color: var(--accent-mid);
+  --bs-link-color-rgb: var(--accent-mid-rgb);
+  --bs-link-hover-color: var(--brand);
+  --bs-link-hover-color-rgb: var(--brand-rgb);
+  --bs-body-color: var(--text);
+  --bs-secondary-color: var(--muted); /* .text-muted */
+  --bs-tertiary-bg: var(--bg-subtle);
+  --bs-border-color: var(--border);
+  --bs-danger: var(--danger); /* .text-danger */
+  --bs-danger-rgb: var(--danger-rgb);
+  --bs-success: var(--success);
+  --bs-success-rgb: var(--success-rgb);
   --bs-body-font-family:
     'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
     Arial, sans-serif;
@@ -144,14 +188,30 @@ body {
 .btn-outline-secondary {
   --bs-btn-color: var(--brand);
   --bs-btn-border-color: var(--brand);
-  --bs-btn-hover-bg: rgba(21, 51, 122, 0.07);
+  --bs-btn-hover-bg: rgba(var(--brand-rgb), 0.07);
   --bs-btn-hover-color: var(--brand);
   --bs-btn-hover-border-color: var(--brand);
-  --bs-btn-active-bg: rgba(21, 51, 122, 0.13);
+  --bs-btn-active-bg: rgba(var(--brand-rgb), 0.13);
   --bs-btn-active-color: var(--brand);
   --bs-btn-active-border-color: var(--brand);
-  --bs-btn-disabled-color: #9aa4b0;
-  --bs-btn-disabled-border-color: #e1e5ea;
+  /* Disabled: no opacity fade (it dropped the label to 3.2:1). Text stays
+     --muted (7.9:1); the grey fill and border mark it as inactive. */
+  --bs-btn-disabled-color: var(--muted);
+  --bs-btn-disabled-bg: var(--bg-subtle);
+  --bs-btn-disabled-border-color: var(--border);
+  --bs-btn-disabled-opacity: 1;
+}
+
+.btn:disabled,
+.btn.disabled {
+  cursor: not-allowed;
+}
+
+/* Charts are keyboard-focusable (see chart.html) */
+canvas:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* ── Forms ───────────────────────────────────────────────────────────────── */
@@ -163,7 +223,7 @@ body {
 
 .form-control,
 .form-select {
-  border-color: #c9d0d8;
+  border-color: var(--border-strong);
   border-radius: 8px;
 }
 
@@ -175,7 +235,7 @@ body {
 
 .required::after {
   content: ' *';
-  color: #b4232a;
+  color: var(--danger);
   font-weight: 700;
 }
 
@@ -184,7 +244,7 @@ body {
 }
 
 .field-error {
-  color: #b02a37;
+  color: var(--danger);
   font-size: 0.875rem;
   margin-top: 0.3rem;
 }
@@ -202,8 +262,8 @@ body {
   height: 18px;
   border-radius: 50%;
   background: var(--brand-soft);
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  border: 1px solid var(--accent-mid);
+  color: var(--accent-mid);
   padding: 0;
   font-family: inherit;
   font-size: 0.68rem;
@@ -221,7 +281,7 @@ body {
 .help-icon:focus-visible {
   background: var(--brand);
   border-color: var(--brand);
-  color: #fff;
+  color: var(--on-dark);
 }
 
 .help-icon:focus-visible {
@@ -230,7 +290,7 @@ body {
 }
 
 .tooltip {
-  --bs-tooltip-bg: #17233f;
+  --bs-tooltip-bg: var(--surface-dark);
   --bs-tooltip-max-width: 320px;
   --bs-tooltip-font-size: 0.85rem;
   --bs-tooltip-border-radius: 8px;
@@ -258,7 +318,7 @@ body {
   font-weight: 300; /* renders as Lato 400 – deliberately light */
   font-size: 2.4rem;
   letter-spacing: -0.01em;
-  color: var(--accent); /* FGSV-Hellblau */
+  color: var(--accent-mid);
 }
 
 .app-title .badge {
@@ -271,8 +331,8 @@ body {
   padding: 0.3em 0.75em;
   border-radius: 999px;
   background: var(--brand-soft) !important;
-  color: var(--accent) !important;
-  border: 1px solid var(--accent);
+  color: var(--accent-mid) !important;
+  border: 1px solid var(--accent-mid);
 }
 
 /* ── Navigation & footer ─────────────────────────────────────────────────── */
@@ -283,7 +343,7 @@ body {
   --bs-navbar-active-color: var(--brand);
   --bs-navbar-brand-color: var(--brand);
   --bs-navbar-brand-hover-color: var(--brand);
-  background: #fff !important;
+  background: var(--card-bg) !important;
   border-bottom: 1px solid var(--border);
   box-shadow: none;
   padding: 0.6rem 0;
@@ -335,7 +395,7 @@ body {
 
 footer.border-top {
   background: var(--ink);
-  color: rgba(255, 255, 255, 0.78) !important;
+  color: rgba(var(--on-dark-rgb), 0.78) !important;
   border-top: 0 !important;
 }
 
@@ -345,7 +405,7 @@ footer.border-top a {
 }
 
 footer.border-top a:hover {
-  color: #fff !important;
+  color: var(--on-dark) !important;
   text-decoration: underline !important;
 }
 
@@ -360,17 +420,17 @@ footer.border-top a:hover {
 
 /* ── Page hero ───────────────────────────────────────────────────────────── */
 .page-hero {
-  background: linear-gradient(to right, var(--brand), var(--accent));
+  background: linear-gradient(to right, var(--brand), var(--accent-mid));
   color: var(--text-bright);
   padding: 2.5rem 0 2.75rem;
 }
 
 .page-hero .container h1 {
-  color: var(--text-bright); /* FGSV-Hellblau for the SCENIC title */
+  color: var(--text-bright);
 }
 
 .page-hero .container h2.app-subtitle {
-  color: var(--text-bright); /* Navy for the subtitle */
+  color: var(--text-bright);
   opacity: 1;
 }
 
@@ -380,13 +440,13 @@ footer.border-top a:hover {
 }
 
 .page-hero a {
-  color: var(--accent);
+  color: var(--text-bright);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .page-hero a:hover {
-  color: var(--brand);
+  color: var(--brand-bright);
 }
 
 @media print {
@@ -400,7 +460,7 @@ footer.border-top a:hover {
   }
   .page-hero .text-muted,
   .page-hero p {
-    color: #6c757d !important;
+    color: var(--muted) !important;
   }
 }
 
@@ -463,21 +523,21 @@ footer.border-top a:hover {
   justify-content: center;
   font-size: 0.8rem;
   font-weight: 700;
-  background: #fff;
-  border: 2px solid #c5ccd5;
+  background: var(--card-bg);
+  border: 2px solid var(--border-strong);
   color: var(--muted);
 }
 
 .wizard-step.completed {
   background: var(--brand-soft);
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-mid);
+  color: var(--accent-mid);
 }
 
 .wizard-step.active {
   background: var(--brand);
   border-color: var(--brand);
-  color: #fff;
+  color: var(--on-dark);
   box-shadow: none;
 }
 
@@ -516,7 +576,7 @@ footer.border-top a:hover {
   display: inline-block;
   width: 8px;
   height: 8px;
-  background: #dc3545;
+  background: var(--danger);
   border-radius: 50%;
   margin-left: 6px;
   vertical-align: middle;
@@ -526,7 +586,7 @@ footer.border-top a:hover {
 
 .tab-complete::after {
   content: '\2713';
-  color: #198754;
+  color: var(--success);
   font-weight: 700;
   margin-left: 5px;
   font-size: 0.85em;
@@ -557,7 +617,7 @@ footer.border-top a:hover {
   font-size: 3.75rem;
   font-weight: 900;
   line-height: 1.1;
-  color: var(--accent);
+  color: var(--accent-mid);
   font-variant-numeric: tabular-nums;
 }
 
@@ -575,7 +635,7 @@ footer.border-top a:hover {
   padding: 1.75rem 2rem;
   background: var(--brand);
   border-radius: var(--radius-card);
-  color: #fff;
+  color: var(--on-dark);
 }
 
 .donate-body {
@@ -583,18 +643,18 @@ footer.border-top a:hover {
   min-width: 0;
 }
 
-.container .donate-card h3 {
+.container .donate-card #donateTitle {
   margin: 0 0 0.6rem;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--on-dark);
 }
 
 .donate-desc {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(var(--on-dark-rgb), 0.78);
 }
 
 .donate-opt {
@@ -603,8 +663,8 @@ footer.border-top a:hover {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent);
-  border: 1px solid var(--accent);
+  color: var(--brand-bright);
+  border: 1px solid var(--brand-bright);
   border-radius: 999px;
   padding: 0.15rem 0.55rem;
   margin-left: 0.5rem;
@@ -630,9 +690,9 @@ footer.border-top a:hover {
   font-weight: 700;
   font-size: 0.95rem;
   white-space: nowrap;
-  background: var(--accent);
-  color: #fff;
-  border: 2px solid var(--accent);
+  background: var(--brand-bright);
+  color: var(--brand);
+  border: 2px solid var(--brand-bright);
   text-decoration: none;
   transition:
     background 0.15s,
@@ -641,9 +701,9 @@ footer.border-top a:hover {
 
 .donate-btn-primary:hover,
 .donate-btn-primary:focus-visible {
-  background: #0088c2;
-  border-color: #0088c2;
-  color: #fff;
+  background: var(--card-bg);
+  border-color: var(--card-bg);
+  color: var(--brand);
 }
 
 .donate-btn-secondary {
@@ -657,8 +717,8 @@ footer.border-top a:hover {
   font-size: 0.95rem;
   white-space: nowrap;
   background: transparent;
-  color: rgba(255, 255, 255, 0.9);
-  border: 2px solid rgba(255, 255, 255, 0.45);
+  color: rgba(var(--on-dark-rgb), 0.9);
+  border: 2px solid rgba(var(--on-dark-rgb), 0.45);
   transition:
     background 0.15s,
     border-color 0.15s;
@@ -666,13 +726,13 @@ footer.border-top a:hover {
 
 .donate-btn-secondary:hover,
 .donate-btn-secondary:focus-visible {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.75);
-  color: #fff;
+  background: rgba(var(--on-dark-rgb), 0.1);
+  border-color: rgba(var(--on-dark-rgb), 0.75);
+  color: var(--on-dark);
 }
 
 .donate-status {
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(var(--on-dark-rgb), 0.65);
   text-align: center;
   min-height: 1.2em;
   font-size: 0.85rem;
@@ -771,7 +831,7 @@ figure.content-figure .fig-row img {
 
 .definition-quote {
   background: var(--brand-soft);
-  border: 1px solid rgba(31, 160, 220, 0.3);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
   padding: 0.9rem 1.15rem;
   margin: 1.25rem 0;
   border-radius: var(--radius);
@@ -779,7 +839,7 @@ figure.content-figure .fig-row img {
 }
 
 .hint-box {
-  background: #eff1f4;
+  background: var(--bg-subtle);
   border: 1px solid var(--border);
   padding: 0.9rem 1.15rem;
   margin: 1.25rem 0;
@@ -868,23 +928,23 @@ figure.content-figure .fig-row img {
 }
 
 .risk-1 {
-  background: #e7f4e4;
+  background: var(--risk-1);
 }
 .risk-2 {
-  background: #dcefc9;
+  background: var(--risk-2);
 }
 .risk-3 {
-  background: #fbe9b0;
+  background: var(--risk-3);
 }
 .risk-4 {
-  background: #f7c98d;
+  background: var(--risk-4);
 }
 .risk-5 {
-  background: #f0a598;
+  background: var(--risk-5);
 }
 .risk-6 {
-  background: #e8836f;
-  color: #fff;
+  background: var(--risk-6);
+  color: var(--text);
 }
 
 .risk-matrix-legend {
@@ -1143,7 +1203,7 @@ figure.content-figure video {
   max-height: 360px;
   overflow-y: auto;
   background: var(--card-bg);
-  border: 1px solid #c9d0d8;
+  border: 1px solid var(--border-strong);
   border-radius: 0.5rem;
   box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14);
 }
@@ -1185,4 +1245,37 @@ figure.content-figure video {
 
 .cs-option.cs-selected.cs-active {
   background: rgba(var(--brand-rgb), 0.2);
+}
+
+/* ── Factor badges (Werteverlauf) ────────────────────────────────────────── */
+.badge-reduce {
+  background: var(--brand-bright);
+  color: var(--brand);
+}
+
+.badge-neutral {
+  background: var(--bg-subtle);
+  color: var(--muted);
+}
+
+.badge-increase {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.badge-increase-strong {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.badge-add {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+/* ── Tables ──────────────────────────────────────────────────────────────── */
+.table-light {
+  --bs-table-color: var(--text);
+  --bs-table-bg: var(--bg-subtle);
+  --bs-table-border-color: var(--border);
 }

@@ -32,8 +32,8 @@
         position: absolute;
         top: 0;
         transform: translateX(-50%);
-        background: var(--brand, #0b4fd0);
-        color: #fff;
+        background: var(--brand);
+        color: var(--on-dark);
         font-weight: 700;
         font-size: 0.85rem;
         line-height: 1;
@@ -52,7 +52,7 @@
         transform: translateX(-50%);
         border-width: 5px 5px 0 5px;
         border-style: solid;
-        border-color: var(--brand, #0b4fd0) transparent transparent transparent;
+        border-color: var(--brand) transparent transparent transparent;
       }
 
       .kde-subtext {
@@ -82,31 +82,6 @@
         border-radius: 6px;
         padding: 0.15rem 0.4rem;
         font-size: 0.8rem;
-      }
-
-      .badge-reduce {
-        background: #e1ecf7;
-        color: #0b4fd0;
-      }
-
-      .badge-neutral {
-        background: #eceff3;
-        color: #495057;
-      }
-
-      .badge-increase {
-        background: #ffe6cc;
-        color: #b35c00;
-      }
-
-      .badge-increase-strong {
-        background: #ffd6d6;
-        color: #c0392b;
-      }
-
-      .badge-add {
-        background: #d9eee9;
-        color: #1d6b5c;
       }
 
       /* ---------- Print / PDF ---------- */
@@ -221,7 +196,7 @@
           page-break-inside: avoid;
         }
         #inputsTable .group-row th {
-          background: #eceff3 !important;
+          background: var(--bg-subtle) !important;
         }
       }
 
@@ -271,324 +246,338 @@
               </div>
             </header>
 
-            <div class="container pb-5 pt-4">
-              <p class="text-muted mb-4">
-                Ihre beschriebene Veranstaltung wird
-                <strong style="color: var(--brand)">farbig hervorgehoben</strong
-                >. Die übrigen Linien zeigen bisher im Tool erfasste
-                Vergleichsveranstaltungen.
-              </p>
+            <main id="main-content">
+              <div class="container pb-5 pt-4">
+                <p class="text-muted mb-4">
+                  Ihre beschriebene Veranstaltung wird
+                  <strong class="text-primary">farbig hervorgehoben</strong>.
+                  Die übrigen Linien zeigen bisher im Tool erfasste
+                  Vergleichsveranstaltungen.
+                </p>
 
-              <div class="card score-card mb-3">
-                <div class="score-label">
-                  Endwert
-                  <button
-                    type="button"
-                    class="help-icon"
-                    aria-label="Hilfe: Endwert"
-                    data-bs-toggle="tooltip"
-                    data-bs-placement="top"
-                    data-bs-original-title="Der Endwert ist eine rechnerische Kennzahl, der für sich stehend wenig aussagekräftig ist. Durch den Vergleich mit ähnlichen Veranstaltungen und die Betrachtung der Einflussfaktoren lässt er sich sinnvoll einordnen."
-                  >
-                    ?
-                  </button>
-                </div>
-                <div class="score-value" id="totalScoreValue">–</div>
-                <div class="score-context d-none" id="totalScoreContext"></div>
-              </div>
-
-              <section
-                id="donateSection"
-                class="donate-card no-print d-none mb-4"
-                aria-labelledby="donateTitle"
-              >
-                <div class="donate-body">
-                  <h3 id="donateTitle">
-                    Daten spenden
-                    <span class="donate-opt">freiwillig</span>
-                  </h3>
-                  <p class="donate-desc">
-                    Sie können Ihre anonymisierten Angaben zur
-                    wissenschaftlichen Auswertung beisteuern. Übermittelt würden
-                    die Personenzahl, Ihre ausgewählten Antworten und der
-                    Endwert — keine personenbezogenen Daten. Ihr Ergebnis bleibt
-                    davon unberührt.
-                  </p>
-                </div>
-                <div class="donate-actions">
-                  <a
-                    id="donateLink"
-                    class="btn donate-btn-primary"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Angaben übermitteln<i
-                      class="bi bi-box-arrow-up-right ms-2"
-                    ></i>
-                  </a>
-                  <button
-                    type="button"
-                    class="btn donate-btn-secondary"
-                    id="copyDataBtn"
-                  >
-                    Angaben kopieren
-                  </button>
-                  <span
-                    class="small donate-status"
-                    id="copyStatus"
-                    role="status"
-                  ></span>
-                </div>
-              </section>
-
-              <div class="accordion mb-4" id="readingHelpAccordion">
-                <div class="accordion-item">
-                  <h3 class="accordion-header mt-0 mb-0">
+                <div class="card score-card mb-3">
+                  <div class="score-label">
+                    Endwert
                     <button
-                      class="accordion-button collapsed"
                       type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseFactors"
-                      aria-expanded="false"
-                      aria-controls="collapseFactors"
+                      class="help-icon"
+                      aria-label="Hilfe: Endwert"
+                      data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      data-bs-original-title="Der Endwert ist eine rechnerische Kennzahl, der für sich stehend wenig aussagekräftig ist. Durch den Vergleich mit ähnlichen Veranstaltungen und die Betrachtung der Einflussfaktoren lässt er sich sinnvoll einordnen."
                     >
-                      <i class="bi bi-info-circle me-2 text-primary"></i>So wird
-                      der Endwert berechnet
+                      ?
                     </button>
-                  </h3>
+                  </div>
+                  <div class="score-value" id="totalScoreValue">–</div>
                   <div
-                    id="collapseFactors"
-                    class="accordion-collapse collapse hidden"
-                    data-bs-parent="#readingHelpAccordion"
-                  >
-                    <div class="accordion-body">
-                      <p class="mb-2">
-                        SCENIC startet mit einem <strong>Basiswert</strong>, der
-                        sich aus der erwarteten Besuchendenzahl ergibt. Dieser
-                        Wert wird anschließend Schritt für Schritt mit den
-                        Einzelfaktoren zu Veranstaltungsgelände (VG-F, VG-V,
-                        VG-S, VG-W, VG-E), Grundform der Veranstaltungsfläche
-                        (G), Beschaffenheit (B-E, B-B, B-W) und
-                        Veranstaltungsverlauf (V-EK, V-Z, V-A) multipliziert.
-                        Jeder Faktor beschreibt, ob eine bestimmte Eigenschaft
-                        der Veranstaltung das Risiko eher senkt, unverändert
-                        lässt oder erhöht:
-                      </p>
-                      <ul class="factor-legend">
-                        <li>
-                          <span class="badge-value badge-reduce"
-                            >0,8 – 0,9</span
+                    class="score-context d-none"
+                    id="totalScoreContext"
+                  ></div>
+                </div>
+
+                <section
+                  id="donateSection"
+                  class="donate-card no-print d-none mb-4"
+                  aria-labelledby="donateTitle"
+                >
+                  <div class="donate-body">
+                    <h2 id="donateTitle">
+                      Daten spenden
+                      <span class="donate-opt">freiwillig</span>
+                    </h2>
+                    <p class="donate-desc">
+                      Sie können Ihre anonymisierten Angaben zur
+                      wissenschaftlichen Auswertung beisteuern. Übermittelt
+                      würden die Personenzahl, Ihre ausgewählten Antworten und
+                      der Endwert — keine personenbezogenen Daten. Ihr Ergebnis
+                      bleibt davon unberührt.
+                    </p>
+                  </div>
+                  <div class="donate-actions">
+                    <a
+                      id="donateLink"
+                      class="btn donate-btn-primary"
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Angaben übermitteln<i
+                        class="bi bi-box-arrow-up-right ms-2"
+                      ></i>
+                    </a>
+                    <button
+                      type="button"
+                      class="btn donate-btn-secondary"
+                      id="copyDataBtn"
+                    >
+                      Angaben kopieren
+                    </button>
+                    <span
+                      class="small donate-status"
+                      id="copyStatus"
+                      role="status"
+                    ></span>
+                  </div>
+                </section>
+
+                <div class="accordion mb-4" id="readingHelpAccordion">
+                  <div class="accordion-item">
+                    <h3 class="accordion-header mt-0 mb-0">
+                      <button
+                        class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapseFactors"
+                        aria-expanded="false"
+                        aria-controls="collapseFactors"
+                      >
+                        <i class="bi bi-info-circle me-2 text-primary"></i>So
+                        wird der Endwert berechnet
+                      </button>
+                    </h3>
+                    <div
+                      id="collapseFactors"
+                      class="accordion-collapse collapse hidden"
+                      data-bs-parent="#readingHelpAccordion"
+                    >
+                      <div class="accordion-body">
+                        <p class="mb-2">
+                          SCENIC startet mit einem <strong>Basiswert</strong>,
+                          der sich aus der erwarteten Besuchendenzahl ergibt.
+                          Dieser Wert wird anschließend Schritt für Schritt mit
+                          den Einzelfaktoren zu Veranstaltungsgelände (VG-F,
+                          VG-V, VG-S, VG-W, VG-E), Grundform der
+                          Veranstaltungsfläche (G), Beschaffenheit (B-E, B-B,
+                          B-W) und Veranstaltungsverlauf (V-EK, V-Z, V-A)
+                          multipliziert. Jeder Faktor beschreibt, ob eine
+                          bestimmte Eigenschaft der Veranstaltung das Risiko
+                          eher senkt, unverändert lässt oder erhöht:
+                        </p>
+                        <ul class="factor-legend">
+                          <li>
+                            <span class="badge-value badge-reduce"
+                              >0,8 – 0,9</span
+                            >
+                            <span>Faktor senkt den Wert</span>
+                          </li>
+                          <li>
+                            <span class="badge-value badge-neutral">1,0</span>
+                            <span>neutraler Faktor, keine Auswirkung</span>
+                          </li>
+                          <li>
+                            <span class="badge-value badge-increase"
+                              >1,1 – 1,2</span
+                            >
+                            <span>Faktor erhöht den Wert</span>
+                          </li>
+                          <li>
+                            <span class="badge-value badge-increase-strong"
+                              >1,3</span
+                            >
+                            <span>Faktor erhöht den Wert stark</span>
+                          </li>
+                          <li>
+                            <span class="badge-value badge-add">+1 … +10</span>
+                            <span>Zusatzpunkte (Erfahrung, Wiederkehr)</span>
+                          </li>
+                        </ul>
+                        <p class="mt-3 mb-0 small text-muted">
+                          Die genaue Bedeutung jedes einzelnen Faktors sowie die
+                          zugehörigen Ausprägungen sind in der
+                          <a
+                            href="sites/procedure-description.html"
+                            target="_blank"
+                            rel="noopener"
+                            >Verfahrensbeschreibung</a
                           >
-                          <span>Faktor senkt den Wert</span>
-                        </li>
-                        <li>
-                          <span class="badge-value badge-neutral">1,0</span>
-                          <span>neutraler Faktor, keine Auswirkung</span>
-                        </li>
-                        <li>
-                          <span class="badge-value badge-increase"
-                            >1,1 – 1,2</span
-                          >
-                          <span>Faktor erhöht den Wert</span>
-                        </li>
-                        <li>
-                          <span class="badge-value badge-increase-strong"
-                            >1,3</span
-                          >
-                          <span>Faktor erhöht den Wert stark</span>
-                        </li>
-                        <li>
-                          <span class="badge-value badge-add">+1 … +10</span>
-                          <span>Zusatzpunkte (Erfahrung, Wiederkehr)</span>
-                        </li>
-                      </ul>
-                      <p class="mt-3 mb-0 small text-muted">
-                        Die genaue Bedeutung jedes einzelnen Faktors sowie die
-                        zugehörigen Ausprägungen sind in der
-                        <a
-                          href="sites/procedure-description.html"
-                          target="_blank"
-                          rel="noopener"
-                          >Verfahrensbeschreibung</a
-                        >
-                        nachzulesen.
-                      </p>
+                          nachzulesen.
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <h2 class="mt-5 mb-2">Zusammensetzung Ihres Ergebnisses</h2>
+                <h2 class="mt-5 mb-2">Zusammensetzung Ihres Ergebnisses</h2>
 
-              <p>
-                Die Grafik zeigt den Werteverlauf der von Ihnen beschriebenen
-                Veranstaltung im Vergleich zu den anderen mit SCENIC bewerteten
-                Veranstaltungen. Jeder Punkt entspricht dem
-                <strong>kumulierten Zwischenergebnis</strong>, nachdem der
-                jeweilige Faktor einbezogen wurde. Starke Steigungen sind ein
-                Kennzeichen für sich gegenseitig verstärkende Einflüsse. Ein
-                großer Unterschied zwischen dem Basiswert, der sich aus der
-                Besucherzahl ergibt, und dem Endwert kann ein Kennzeichen für
-                Veranstaltungsprozesse sein, die genauer zu prüfen sind. Eine
-                große Abweichung bedeutet mehr als das 3,5-Fache des Basiswerts.
-              </p>
-              <p>
-                Bei starken Steigungen über die einzelnen Kategorien (Schritte
-                der Eingabe) hinweg und einer großen Abweichung besteht die
-                Gefahr, dass Besucherströme allein auf Basis von
-                Erfahrungswerten nicht mehr beherrscht werden können. Eine
-                Prüfung der Planung oder eine Simulation der Veranstaltung
-                gesamt oder von Teilen der Veranstaltung zur Prüfung
-                gefährlicher Personenverkehrsstärken ist dann zu empfehlen. Die
-                grün gestrichelte
-                <strong>„Nulllinie“</strong> zeigt, welchen Wert Ihre
-                Veranstaltung bei gleicher Besucherzahl erreichen würde, wenn
-                durchgehend die bestmöglichen, das Risiko am stärksten senkenden
-                Faktorausprägungen vorlägen.
-              </p>
+                <p>
+                  Die Grafik zeigt den Werteverlauf der von Ihnen beschriebenen
+                  Veranstaltung im Vergleich zu den anderen mit SCENIC
+                  bewerteten Veranstaltungen. Jeder Punkt entspricht dem
+                  <strong>kumulierten Zwischenergebnis</strong>, nachdem der
+                  jeweilige Faktor einbezogen wurde. Starke Steigungen sind ein
+                  Kennzeichen für sich gegenseitig verstärkende Einflüsse. Ein
+                  großer Unterschied zwischen dem Basiswert, der sich aus der
+                  Besucherzahl ergibt, und dem Endwert kann ein Kennzeichen für
+                  Veranstaltungsprozesse sein, die genauer zu prüfen sind. Eine
+                  große Abweichung bedeutet mehr als das 3,5-Fache des
+                  Basiswerts.
+                </p>
+                <p>
+                  Bei starken Steigungen über die einzelnen Kategorien (Schritte
+                  der Eingabe) hinweg und einer großen Abweichung besteht die
+                  Gefahr, dass Besucherströme allein auf Basis von
+                  Erfahrungswerten nicht mehr beherrscht werden können. Eine
+                  Prüfung der Planung oder eine Simulation der Veranstaltung
+                  gesamt oder von Teilen der Veranstaltung zur Prüfung
+                  gefährlicher Personenverkehrsstärken ist dann zu empfehlen.
+                  Die grün gestrichelte
+                  <strong>„Nulllinie“</strong> zeigt, welchen Wert Ihre
+                  Veranstaltung bei gleicher Besucherzahl erreichen würde, wenn
+                  durchgehend die bestmöglichen, das Risiko am stärksten
+                  senkenden Faktorausprägungen vorlägen.
+                </p>
 
-              <div class="card step-card">
-                <canvas
-                  id="progressionChart"
-                  style="width: 100%; height: 500px"
-                ></canvas>
-              </div>
+                <div class="card step-card">
+                  <canvas
+                    id="progressionChart"
+                    style="width: 100%; height: 500px"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Liniendiagramm: Kumulativer Wert Ihrer Veranstaltung je Berechnungsschritt, im Vergleich zu bisher erfassten Veranstaltungen und zur Nulllinie. Mit den Pfeiltasten wechseln Sie zwischen den Schritten."
+                    aria-describedby="progressionChart-desc"
+                  ></canvas>
+                  <p class="visually-hidden" id="progressionChart-desc"></p>
+                </div>
 
-              <h2 class="mt-5 mb-2">Ihre gewählten Faktoren</h2>
+                <h2 class="mt-5 mb-2">Ihre gewählten Faktoren</h2>
 
-              <p class="mb-0">
-                Die absoluten Zahlenwerte der Einzelfaktor-Produkte lassen sich
-                schwer einordnen, da sie stark von der Zahl und Ausprägung der
-                jeweils einbezogenen Faktoren abhängen. Aussagekräftiger ist
-                daher der
-                <strong
-                  >Vergleich mit anderen, bereits erfassten
-                  Veranstaltungen</strong
-                >: Die grafische „Hügel"-Form unten zeigt, wie sich
-                vergleichbare Veranstaltungen entlang dieser Kennzahl verteilen
-                – ein hoher Hügel bedeutet, dass sich dort besonders viele
-                Veranstaltungen ähneln. Die graue gestrichelte Linie markiert
-                den <strong>Median</strong> (den mittleren Wert) aller
-                vergleichbaren Veranstaltungen, die blaue Linie mit der
-                Sprechblase markiert <strong>Ihren Wert</strong>. Ein Pfeil
-                zwischen beiden Linien zeigt, ob und wie weit Ihr Wert nach
-                rechts (höher) oder links (niedriger) vom Median abweicht. Der
-                Text unter der Grafik ordnet diese Abweichung inhaltlich ein.
-              </p>
+                <p class="mb-0">
+                  Die absoluten Zahlenwerte der Einzelfaktor-Produkte lassen
+                  sich schwer einordnen, da sie stark von der Zahl und
+                  Ausprägung der jeweils einbezogenen Faktoren abhängen.
+                  Aussagekräftiger ist daher der
+                  <strong
+                    >Vergleich mit anderen, bereits erfassten
+                    Veranstaltungen</strong
+                  >: Die grafische „Hügel"-Form unten zeigt, wie sich
+                  vergleichbare Veranstaltungen entlang dieser Kennzahl
+                  verteilen – ein hoher Hügel bedeutet, dass sich dort besonders
+                  viele Veranstaltungen ähneln. Die graue gestrichelte Linie
+                  markiert den <strong>Median</strong> (den mittleren Wert)
+                  aller vergleichbaren Veranstaltungen, die blaue Linie mit der
+                  Sprechblase markiert <strong>Ihren Wert</strong>. Ein Pfeil
+                  zwischen beiden Linien zeigt, ob und wie weit Ihr Wert nach
+                  rechts (höher) oder links (niedriger) vom Median abweicht. Der
+                  Text unter der Grafik ordnet diese Abweichung inhaltlich ein.
+                </p>
 
-              <h3 class="mb-2">Einordnung des Veranstaltungsgeländes</h3>
-              <p class="text-muted mb-4">
-                Das Produkt der Verkehrsgrößen (VG-F: Flächenverhältnis, VG-V:
-                Personenverkehrsstärke, VG-S: Störungen auf Flucht- und
-                Rettungswegen, VG-W: Wegführung, VG-E: Einlass/Auslass, G:
-                Grundform der Veranstaltungsfläche) zeigt, wie stark sich diese
-                Faktoren insgesamt auswirken. Die Grafik zeigt, wo Ihre
-                Veranstaltung
-                <strong style="color: var(--brand)">im Vergleich</strong>
-                zu bisher im Tool erfassten Veranstaltungen einzuordnen ist.
-              </p>
-              <div class="card step-card">
-                <div class="kde-card-body">
-                  <div class="kde-wrap">
-                    <canvas
-                      id="distributionChart"
-                      style="width: 100%; height: 200px"
-                    ></canvas>
-                    <div class="kde-bubble" id="distributionChart-bubble"></div>
+                <h3 class="mb-2">Einordnung des Veranstaltungsgeländes</h3>
+                <p class="text-muted mb-4">
+                  Das Produkt der Verkehrsgrößen (VG-F: Flächenverhältnis, VG-V:
+                  Personenverkehrsstärke, VG-S: Störungen auf Flucht- und
+                  Rettungswegen, VG-W: Wegführung, VG-E: Einlass/Auslass, G:
+                  Grundform der Veranstaltungsfläche) zeigt, wie stark sich
+                  diese Faktoren insgesamt auswirken. Die Grafik zeigt, wo Ihre
+                  Veranstaltung
+                  <strong class="text-primary">im Vergleich</strong>
+                  zu bisher im Tool erfassten Veranstaltungen einzuordnen ist.
+                </p>
+                <div class="card step-card">
+                  <div class="kde-card-body">
+                    <div class="kde-wrap">
+                      <canvas
+                        id="distributionChart"
+                        style="width: 100%; height: 200px"
+                      ></canvas>
+                      <div
+                        class="kde-bubble"
+                        id="distributionChart-bubble"
+                      ></div>
+                    </div>
+                    <p
+                      class="kde-subtext text-muted small mb-0"
+                      id="distributionChart-subtext"
+                    ></p>
                   </div>
-                  <p
-                    class="kde-subtext text-muted small mb-0"
-                    id="distributionChart-subtext"
-                  ></p>
+                </div>
+
+                <h3 class="mb-2">Einordnung der Beschaffenheitsfaktoren</h3>
+                <p class="text-muted mb-4">
+                  Das Produkt der Beschaffenheitsfaktoren (B-E:
+                  Entlastungsflächen, B-B: Befestigter Grund, B-W: Wetterlage)
+                  zeigt, wie stark sich diese insgesamt auswirken. Die Grafik
+                  zeigt, wo Ihre Veranstaltung
+                  <strong class="text-primary">im Vergleich</strong>
+                  zu bisher im Tool erfassten Veranstaltungen einzuordnen ist.
+                </p>
+                <div class="card step-card">
+                  <div class="kde-card-body">
+                    <div class="kde-wrap">
+                      <canvas
+                        id="distributionChart2"
+                        style="width: 100%; height: 200px"
+                      ></canvas>
+                      <div
+                        class="kde-bubble"
+                        id="distributionChart2-bubble"
+                      ></div>
+                    </div>
+                    <p
+                      class="kde-subtext text-muted small mb-0"
+                      id="distributionChart2-subtext"
+                    ></p>
+                  </div>
+                </div>
+
+                <h3 class="mb-2">Einordnung des Veranstaltungsverlaufs</h3>
+                <p class="text-muted mb-4">
+                  Das Produkt der Veranstaltungsfaktoren (V-EK:
+                  Einlasskontrolle, V-Z: Zu- und Ablauf bei Ein-/Auslass, V-A:
+                  Attraktionen/Bühnen) zeigt, wie stark sich diese insgesamt
+                  auswirken. Die Grafik zeigt, wo Ihre Veranstaltung
+                  <strong class="text-primary">im Vergleich</strong>
+                  zu bisher im Tool erfassten Veranstaltungen einzuordnen ist.
+                </p>
+                <div class="card step-card">
+                  <div class="kde-card-body">
+                    <div class="kde-wrap">
+                      <canvas
+                        id="distributionChart3"
+                        style="width: 100%; height: 200px"
+                      ></canvas>
+                      <div
+                        class="kde-bubble"
+                        id="distributionChart3-bubble"
+                      ></div>
+                    </div>
+                    <p
+                      class="kde-subtext text-muted small mb-0"
+                      id="distributionChart3-subtext"
+                    ></p>
+                  </div>
+                </div>
+
+                <!-- Inputs table: only shown when printing -->
+                <section id="inputsSection" class="d-none mt-5">
+                  <h2 class="mb-2">Ihre Eingaben</h2>
+                  <table class="table table-sm align-top" id="inputsTable">
+                    <thead>
+                      <tr>
+                        <th style="width: 11%">Kürzel</th>
+                        <th style="width: 26%">Merkmal</th>
+                        <th>Ihre Angabe</th>
+                        <th class="text-end" style="width: 8%">Faktor</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </section>
+
+                <div class="d-flex gap-2 mt-4 no-print">
+                  <a href="index.html" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Zurück zum Formular
+                  </a>
+                  <button
+                    type="button"
+                    class="btn btn-primary no-print"
+                    onclick="window.print()"
+                  >
+                    <i class="bi bi-printer me-1"></i>Drucken / PDF
+                  </button>
                 </div>
               </div>
-
-              <h3 class="mb-2">Einordnung der Beschaffenheitsfaktoren</h3>
-              <p class="text-muted mb-4">
-                Das Produkt der Beschaffenheitsfaktoren (B-E:
-                Entlastungsflächen, B-B: Befestigter Grund, B-W: Wetterlage)
-                zeigt, wie stark sich diese insgesamt auswirken. Die Grafik
-                zeigt, wo Ihre Veranstaltung
-                <strong style="color: var(--brand)">im Vergleich</strong>
-                zu bisher im Tool erfassten Veranstaltungen einzuordnen ist.
-              </p>
-              <div class="card step-card">
-                <div class="kde-card-body">
-                  <div class="kde-wrap">
-                    <canvas
-                      id="distributionChart2"
-                      style="width: 100%; height: 200px"
-                    ></canvas>
-                    <div
-                      class="kde-bubble"
-                      id="distributionChart2-bubble"
-                    ></div>
-                  </div>
-                  <p
-                    class="kde-subtext text-muted small mb-0"
-                    id="distributionChart2-subtext"
-                  ></p>
-                </div>
-              </div>
-
-              <h3 class="mb-2">Einordnung des Veranstaltungsverlaufs</h3>
-              <p class="text-muted mb-4">
-                Das Produkt der Veranstaltungsfaktoren (V-EK: Einlasskontrolle,
-                V-Z: Zu- und Ablauf bei Ein-/Auslass, V-A: Attraktionen/Bühnen)
-                zeigt, wie stark sich diese insgesamt auswirken. Die Grafik
-                zeigt, wo Ihre Veranstaltung
-                <strong style="color: var(--brand)">im Vergleich</strong>
-                zu bisher im Tool erfassten Veranstaltungen einzuordnen ist.
-              </p>
-              <div class="card step-card">
-                <div class="kde-card-body">
-                  <div class="kde-wrap">
-                    <canvas
-                      id="distributionChart3"
-                      style="width: 100%; height: 200px"
-                    ></canvas>
-                    <div
-                      class="kde-bubble"
-                      id="distributionChart3-bubble"
-                    ></div>
-                  </div>
-                  <p
-                    class="kde-subtext text-muted small mb-0"
-                    id="distributionChart3-subtext"
-                  ></p>
-                </div>
-              </div>
-
-              <!-- Inputs table: only shown when printing -->
-              <section id="inputsSection" class="d-none mt-5">
-                <h2 class="mb-2">Ihre Eingaben</h2>
-                <table class="table table-sm align-top" id="inputsTable">
-                  <thead>
-                    <tr>
-                      <th style="width: 11%">Kürzel</th>
-                      <th style="width: 26%">Merkmal</th>
-                      <th>Ihre Angabe</th>
-                      <th class="text-end" style="width: 8%">Faktor</th>
-                    </tr>
-                  </thead>
-                  <tbody></tbody>
-                </table>
-              </section>
-
-              <div class="d-flex gap-2 mt-4 no-print">
-                <a href="index.html" class="btn btn-outline-secondary">
-                  <i class="bi bi-arrow-left me-1"></i>Zurück zum Formular
-                </a>
-                <button
-                  type="button"
-                  class="btn btn-primary no-print"
-                  onclick="window.print()"
-                >
-                  <i class="bi bi-printer me-1"></i>Drucken / PDF
-                </button>
-              </div>
-            </div>
+            </main>
           </td>
         </tr>
       </tbody>
@@ -628,8 +617,10 @@
 
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="chart-utils.js"></script>
     <script>
       Chart.defaults.font.family = "'Lato', system-ui, sans-serif";
+      Chart.defaults.color = theme.get('--muted');
       Chart.register({
         id: 'redraw-after-font-load',
         afterInit(chart) {
@@ -1150,6 +1141,14 @@
           const canvas = document.getElementById(canvasId);
           const bubble = document.getElementById(`${canvasId}-bubble`);
           const subtext = document.getElementById(`${canvasId}-subtext`);
+          // The bubble repeats the value that the subtext states in words.
+          bubble?.setAttribute('aria-hidden', 'true');
+          makeChartAccessible(canvas, {
+            label: `${xLabel}: Verteilung der bisher erfassten Veranstaltungen mit Median und Ihrem Wert.`,
+            describedBy: `${canvasId}-subtext`,
+            count: () => 1,
+            elementsAt: () => [{ datasetIndex: 1, index: 0 }],
+          });
 
           const allProducts = historicalData
             .map((e) => e.v[endIdx] / e.v[startIdx])
@@ -1232,7 +1231,7 @@
 
               // Track
               ctx.save();
-              ctx.fillStyle = '#eceff3';
+              ctx.fillStyle = theme.get('--border');
               ctx.beginPath();
               if (ctx.roundRect) {
                 ctx.roundRect(
@@ -1257,7 +1256,7 @@
               // above the chart serves as its label.
               const currentX = scales.x.getPixelForValue(currentProduct);
               ctx.save();
-              ctx.strokeStyle = 'rgba(11, 79, 208, 0.9)';
+              ctx.strokeStyle = theme.rgba('--brand-rgb', 0.9);
               ctx.lineWidth = 2;
               ctx.beginPath();
               ctx.moveTo(currentX, chartArea.top + 18);
@@ -1270,11 +1269,11 @@
               // Median label + line (dashed, gray)
               const medianX = scales.x.getPixelForValue(median);
               ctx.save();
-              ctx.fillStyle = '#6c757d';
+              ctx.fillStyle = theme.get('--muted');
               ctx.font = "11px 'Lato', sans-serif";
               ctx.textAlign = 'center';
               ctx.fillText('Median', medianX, chartArea.top + 10);
-              ctx.strokeStyle = '#6c757d';
+              ctx.strokeStyle = theme.get('--muted');
               ctx.setLineDash([3, 3]);
               ctx.lineWidth = 1.5;
               ctx.beginPath();
@@ -1293,8 +1292,8 @@
                 // deviation).
                 if (Math.abs(currentX - medianX) > 24) {
                   ctx.save();
-                  ctx.strokeStyle = 'rgba(11, 79, 208, 0.85)';
-                  ctx.fillStyle = 'rgba(11, 79, 208, 0.85)';
+                  ctx.strokeStyle = theme.rgba('--brand-rgb', 0.85);
+                  ctx.fillStyle = theme.rgba('--brand-rgb', 0.85);
                   ctx.lineWidth = 2;
                   ctx.beginPath();
                   ctx.moveTo(medianX, arrowY);
@@ -1328,8 +1327,8 @@
                 {
                   label: 'Verteilung',
                   data: hillPoints,
-                  borderColor: 'rgba(150, 170, 200, 0.6)',
-                  backgroundColor: 'rgba(150, 170, 200, 0.35)',
+                  borderColor: theme.rgba('--chart-history-rgb', 0.9),
+                  backgroundColor: theme.rgba('--chart-history-rgb', 0.25),
                   borderWidth: 1.5,
                   pointRadius: 0,
                   fill: 'origin',
@@ -1375,7 +1374,7 @@
                     axis.ticks = [{ value: domainMin }, { value: domainMax }];
                   },
                   ticks: {
-                    color: '#8a94a6',
+                    color: theme.get('--muted'),
                     font: { size: 11 },
                     callback: (value) =>
                       value === domainMin
@@ -1411,8 +1410,8 @@
             datasets.push({
               label: `${entry.p.toLocaleString('de-DE')} Pers.`,
               data: entry.v,
-              borderColor: 'rgba(150, 170, 200, 0.25)',
-              backgroundColor: 'rgba(150, 170, 200, 0.05)',
+              borderColor: theme.rgba('--chart-history-rgb', 0.25),
+              backgroundColor: theme.rgba('--chart-history-rgb', 0.05),
               borderWidth: 1.5,
               pointRadius: 0,
               pointHoverRadius: 4,
@@ -1428,7 +1427,7 @@
           datasets.push({
             label: 'Nulllinie (bestmögliche Faktoren)',
             data: computeBestCaseCurve(current.v[0]),
-            borderColor: 'rgba(25, 135, 84, 0.9)',
+            borderColor: theme.rgba('--success-rgb', 0.9),
             backgroundColor: 'transparent',
             borderWidth: 2,
             borderDash: [6, 4],
@@ -1443,21 +1442,40 @@
           datasets.push({
             label: `Ihre Veranstaltung`,
             data: current.v,
-            borderColor: 'rgba(11, 79, 208, 1)',
-            backgroundColor: 'rgba(11, 79, 208, 0.1)',
+            borderColor: theme.get('--brand'),
+            backgroundColor: theme.rgba('--brand-rgb', 0.1),
             borderWidth: 3.5,
             pointRadius: 5,
-            pointBackgroundColor: 'rgba(11, 79, 208, 1)',
-            pointBorderColor: '#fff',
+            pointBackgroundColor: theme.get('--brand'),
+            pointBorderColor: theme.get('--card-bg'),
             pointBorderWidth: 2,
             pointHoverRadius: 7,
             tension: 0.3,
             order: 1,
           });
 
-          const ctx = document
-            .getElementById('progressionChart')
-            .getContext('2d');
+          const progressionCanvas = document.getElementById('progressionChart');
+          const ctx = progressionCanvas.getContext('2d');
+
+          const progressionDesc = document.getElementById(
+            'progressionChart-desc',
+          );
+          if (progressionDesc) {
+            progressionDesc.textContent =
+              'Ihr kumulativer Wert je Schritt: ' +
+              STEP_LABELS.map(
+                (l, i) => `${l} ${Number(current.v[i]).toFixed(2)}`,
+              ).join(', ') +
+              '.';
+          }
+          makeChartAccessible(progressionCanvas, {
+            label: progressionCanvas.getAttribute('aria-label'),
+            describedBy: 'progressionChart-desc',
+            count: (chart) => chart.data.labels.length,
+            elementsAt: (i, chart) => [
+              { datasetIndex: chart.data.datasets.length - 1, index: i },
+            ],
+          });
 
           new Chart(ctx, {
             type: 'line',
@@ -1495,14 +1513,14 @@
                           pointStyle: 'line',
                           lineWidth: 2,
                           ...(item.datasetIndex === currentIdx && {
-                            strokeStyle: 'rgba(11, 79, 208, 1)',
+                            strokeStyle: theme.get('--brand'),
                           }),
                         }));
                       // Prepend a single synthetic entry for all grey historical datasets
                       filtered.unshift({
                         text: 'Bisher erfasste Veranstaltungen',
-                        strokeStyle: 'rgba(150, 170, 200, 0.6)',
-                        fillStyle: 'rgba(150, 170, 200, 0.6)',
+                        strokeStyle: theme.rgba('--chart-history-rgb', 1),
+                        fillStyle: theme.rgba('--chart-history-rgb', 1),
                         lineWidth: 2,
                         pointStyle: 'line',
                         hidden: false,
@@ -1560,7 +1578,7 @@
                     font: { weight: 'bold' },
                   },
                   grid: {
-                    color: 'rgba(0, 0, 0, 0.04)',
+                    color: theme.get('--border'),
                   },
                 },
                 y: {
@@ -1571,7 +1589,7 @@
                   },
                   beginAtZero: true,
                   grid: {
-                    color: 'rgba(0, 0, 0, 0.06)',
+                    color: theme.get('--border'),
                   },
                 },
               },

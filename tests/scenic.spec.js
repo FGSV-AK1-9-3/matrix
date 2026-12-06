@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright'; // 1
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Helpers
@@ -306,6 +307,28 @@ async function fillCalculationCase(page, testCase) {
   // Final tab
   await goToTab(page, '#tab-donate');
 }
+
+test.describe('Accessibility', () => {
+  test('form should not have any automatically detectable issues', async ({
+    page,
+  }) => {
+    await page.goto('/index.html');
+
+    const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
+
+    expect(accessibilityScanResults.violations).toEqual([]);
+  });
+
+  test('chart not have any automatically detectable issues', async ({
+    page,
+  }) => {
+    await openResultPage(page);
+
+    const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
+
+    expect(accessibilityScanResults.violations).toEqual([]);
+  });
+});
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 1. Page load
