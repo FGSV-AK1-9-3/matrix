@@ -1,10 +1,202 @@
+/* ── Source Sans 3 + DINish (self-hosted) ───────────────────────────────── */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/source-sans-3-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/source-sans-3-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/source-sans-3-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('fonts/source-sans-3-latin-ext-900-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/source-sans-3-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/source-sans-3-latin-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/source-sans-3-latin-700-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('fonts/source-sans-3-latin-900-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'DINish';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/DINish-Light.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DINish';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/DINish-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DINish';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/DINish-Medium.woff2') format('woff2');
+}
+
+/* ── Design tokens ─────────────────────────────────────────────────────────
+   SINGLE SOURCE OF TRUTH for every colour. HTML and JS must reference these
+   (var(--x) in CSS; theme.get('--x') / theme.rgba('--x-rgb', a) in canvas
+   code) and never declare their own hex/rgb values.                          */
 :root {
-  --brand: #0d6efd;
-  --bg: #eef1f5;
+  /* Brand */
+  --brand: #15337a; /* FGSV Navy – buttons, headings, active step */
+  --brand-dark: #04204e; /* Hover / pressed state */
+  --brand-rgb: 21, 51, 122;
+  --brand-bright: #d2ebf8; /* Light tint; text/borders on navy surfaces */
+  --brand-soft: #eef6fa; /* Badge / hover backgrounds */
+  --ink: var(--brand); /* Alias used in legacy rules */
+
+  /* Accent. --accent (FGSV-Hellblau) is only 2.95:1 on white: use it for
+     fills, rules and borders. For TEXT and LINKS use --accent-mid (5.7:1). */
+  --accent: #00a0e1;
+  --accent-rgb: 0, 160, 225;
+  --accent-mid: #0069b4;
+  --accent-mid-rgb: 0, 105, 180;
+
+  /* Surfaces & text */
+  --bg: #f6f8fb; /* Page background */
+  --bg-subtle: #eff1f4; /* Hint boxes, neutral badges, table group rows */
   --card-bg: #fff;
-  --text: #223047;
-  --muted: #6b7a90;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --surface-dark: #17233f; /* Tooltips */
+  --text: #30343f; /* Body text */
+  --text-bright: #f6f8fb; /* Text on dark backgrounds */
+  --on-dark: #fff; /* Text/icons on brand or accent fills */
+  --on-dark-rgb: 255, 255, 255;
+  --muted: #45535f; /* Secondary text */
+  --border: #dce4ec; /* Decorative dividers */
+  --border-strong: #8391a0; /* Form controls / UI boundaries (3:1 on white) */
+
+  /* Status */
+  --danger: #b02a37;
+  --danger-rgb: 176, 42, 55;
+  --danger-bg: #ffd6d6;
+  --success: #146c43;
+  --success-rgb: 20, 108, 67;
+  --success-bg: #d9eee9;
+  --warning-text: #8f4a00;
+  --warning-bg: #ffe6cc;
+
+  /* Risk matrix scale (low → high) */
+  --risk-1: #e7f4e4;
+  --risk-2: #dcefc9;
+  --risk-3: #fbe9b0;
+  --risk-4: #f7c98d;
+  --risk-5: #f0a598;
+  --risk-6: #e8836f;
+
+  /* Charts */
+  --chart-history-rgb: 100, 116, 139; /* Previously recorded events */
+
+  --radius: 10px;
+  --radius-card: 18px; /* Larger radius for step cards */
+  --shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+
+  /* Bootstrap overrides (all derived from the tokens above) */
+  --bs-primary: var(--brand);
+  --bs-primary-rgb: var(--brand-rgb);
+  --bs-link-color: var(--accent-mid);
+  --bs-link-color-rgb: var(--accent-mid-rgb);
+  --bs-link-hover-color: var(--brand);
+  --bs-link-hover-color-rgb: var(--brand-rgb);
+  --bs-body-color: var(--text);
+  --bs-secondary-color: var(--muted); /* .text-muted */
+  --bs-tertiary-bg: var(--bg-subtle);
+  --bs-border-color: var(--border);
+  --bs-danger: var(--danger); /* .text-danger */
+  --bs-danger-rgb: var(--danger-rgb);
+  --bs-success: var(--success);
+  --bs-success-rgb: var(--success-rgb);
+  --bs-body-font-family:
+    'Source Sans 3', Arial, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --bs-body-line-height: 1.6;
+  --font-heading: 'DINish', Arial, sans-serif;
 }
 
 html,
@@ -15,43 +207,84 @@ body {
 body {
   background: var(--bg);
   color: var(--text);
+  font-size: 1.125rem;
+  -webkit-font-smoothing: antialiased;
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 1040px;
 }
 
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn {
+  --bs-btn-border-radius: 999px; /* pill shape */
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-x: 1.25rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
+  --bs-btn-focus-shadow-rgb: var(--brand-rgb);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: rgba(var(--brand-rgb), 0.07);
+  --bs-btn-hover-color: var(--brand);
+  --bs-btn-hover-border-color: var(--brand);
+  --bs-btn-active-bg: rgba(var(--brand-rgb), 0.13);
+  --bs-btn-active-color: var(--brand);
+  --bs-btn-active-border-color: var(--brand);
+  /* Disabled: no opacity fade (it dropped the label to 3.2:1). Text stays
+     --muted (7.9:1); the grey fill and border mark it as inactive. */
+  --bs-btn-disabled-color: var(--muted);
+  --bs-btn-disabled-bg: var(--bg-subtle);
+  --bs-btn-disabled-border-color: var(--border);
+  --bs-btn-disabled-opacity: 1;
+}
+
+.btn:disabled,
+.btn.disabled {
+  cursor: not-allowed;
+}
+
+/* Charts are keyboard-focusable (see chart.html) */
+canvas:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── Forms ───────────────────────────────────────────────────────────────── */
 .form-label {
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
 }
 
-.app-title {
-  font-weight: 800;
-  letter-spacing: 0.2px;
+.form-control,
+.form-select {
+  border-color: var(--border-strong);
+  border-radius: 8px;
 }
 
-.card {
-  border: 0;
-  border-radius: 16px;
-  background: var(--card-bg);
-  box-shadow: var(--shadow);
-}
-
-.step-card {
-  padding: 1.5rem;
-}
-
-.nav-tabs .nav-link {
-  font-weight: 600;
-}
-
-.nav-tabs .nav-link:not(.active) {
-  color: var(--muted);
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 0.2rem rgba(var(--brand-rgb), 0.18);
 }
 
 .required::after {
   content: ' *';
-  color: #d00;
+  color: var(--danger);
   font-weight: 700;
 }
 
@@ -59,27 +292,323 @@ body {
   margin-bottom: 1rem;
 }
 
-.result-hero {
+.field-error {
+  color: var(--danger);
+  font-size: 0.875rem;
+  margin-top: 0.3rem;
+}
+
+.alert {
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.help-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  border: 1px solid var(--accent-mid);
+  color: var(--accent-mid);
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: help;
+  margin-left: 6px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  flex-shrink: 0;
+}
+
+.help-icon:hover,
+.help-icon:focus-visible {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-dark);
+}
+
+.help-icon:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.tooltip {
+  --bs-tooltip-bg: var(--surface-dark);
+  --bs-tooltip-max-width: 320px;
+  --bs-tooltip-font-size: 0.85rem;
+  --bs-tooltip-border-radius: 8px;
+  text-align: left;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+
+.step-card {
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+
+.card p {
+  max-width: none;
+}
+
+/* ── Page heading ────────────────────────────────────────────────────────── */
+.app-title {
+  font-weight: 300; /* DINish Light */
+  font-size: 2.4rem;
+  letter-spacing: -0.01em;
+  color: var(--accent-mid);
+}
+
+.app-title .badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  margin-left: 0.4rem;
+  padding: 0.3em 0.75em;
+  border-radius: 999px;
+  background: var(--brand-soft) !important;
+  color: var(--accent-mid) !important;
+  border: 1px solid var(--accent-mid);
+}
+
+/* ── Navigation & footer ─────────────────────────────────────────────────── */
+.navbar,
+.navbar.bg-light {
+  --bs-navbar-color: var(--muted);
+  --bs-navbar-hover-color: var(--brand);
+  --bs-navbar-active-color: var(--brand);
+  --bs-navbar-brand-color: var(--brand);
+  --bs-navbar-brand-hover-color: var(--brand);
+  background: var(--card-bg) !important;
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  padding: 0.6rem 0;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brand);
+  font-size: 1.2rem;
+}
+
+.navbar .nav-link {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--muted);
+  padding: 0.5rem 0.85rem;
+}
+
+.navbar .nav-link:hover {
+  color: var(--brand);
+}
+
+.navbar .nav-link.active {
+  color: var(--brand);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.navbar-toggler {
+  border: 0;
+  padding: 0.4rem;
+}
+
+.navbar-toggler-icon {
+  filter: none;
+}
+
+@media (max-width: 991.98px) {
+  .navbar .nav-link.active {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+}
+
+.dropdown-menu {
+  border-color: var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+
+footer.border-top {
+  background: var(--ink);
+  color: rgba(var(--on-dark-rgb), 0.78) !important;
+  border-top: 0 !important;
+}
+
+footer.border-top .text-muted,
+footer.border-top a {
+  color: inherit !important;
+}
+
+footer.border-top a:hover {
+  color: var(--on-dark) !important;
+  text-decoration: underline !important;
+}
+
+/* The results page wraps its content in a table for printing; on screen it must not add its own padding */
+.print-frame {
+  border-spacing: 0;
+}
+
+.print-frame td {
+  padding: 0;
+}
+
+/* ── Page hero ───────────────────────────────────────────────────────────── */
+.page-hero {
+  background: linear-gradient(to right, var(--brand), var(--accent-mid));
+  color: var(--text-bright);
+  padding: 2.5rem 0 2.75rem;
+}
+
+.page-hero .container h1 {
+  color: var(--text-bright);
+}
+
+.page-hero .container h2.app-subtitle {
+  color: var(--text-bright);
+  opacity: 1;
+}
+
+.page-hero .text-muted,
+.page-hero p {
+  color: var(--text-bright) !important;
+}
+
+.page-hero a {
+  color: var(--text-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-hero a:hover {
+  color: var(--brand-bright);
+}
+
+@media print {
+  .page-hero {
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+  .page-hero .container h1 {
+    color: #000 !important;
+  }
+  .page-hero .text-muted,
+  .page-hero p {
+    color: var(--muted) !important;
+  }
+}
+
+/* ── Step indicator ──────────────────────────────────────────────────────── */
+#mobileStepper > .small {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+#stepTitle {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 1.1rem 0 0.75rem !important;
+}
+
+.wizard-steps {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Background track */
+.wizard-steps::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  top: 50%;
+  height: 2px;
+  background-color: var(--border);
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+/* Accent fill up to the active step (width set via --wizard-fill in JS) */
+.wizard-steps::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  height: 2px;
+  background-color: var(--accent);
+  transform: translateY(-50%);
+  width: var(--wizard-fill, 0%);
+  transition: width 0.3s ease;
+  z-index: 0;
+}
+
+.wizard-step {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3rem 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--card-bg);
+  border: 2px solid var(--border-strong);
+  color: var(--muted);
+}
+
+.wizard-step.completed {
+  background: var(--brand-soft);
+  border-color: var(--accent-mid);
+  color: var(--accent-mid);
+}
+
+.wizard-step.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-dark);
+  box-shadow: none;
+}
+
+/* ── Last form step ──────────────────────────────────────────────────────── */
+.result-hero {
+  display: block;
+  padding: 0;
 }
 
 .result-box {
-  width: min(420px, 90%);
-  border-radius: 20px;
-  padding: 2.5rem;
-  background: linear-gradient(135deg, #ffffff 0%, #f5f8ff 100%);
-  border: 2px solid #0d6efd1f;
+  max-width: 580px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
-  text-align: center;
+  padding: 1.75rem;
 }
 
-.result-value {
-  font-size: 3.25rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+.result-box h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
 }
 
 .result-sub {
@@ -96,7 +625,7 @@ body {
   display: inline-block;
   width: 8px;
   height: 8px;
-  background: #dc3545;
+  background: var(--danger);
   border-radius: 50%;
   margin-left: 6px;
   vertical-align: middle;
@@ -106,62 +635,159 @@ body {
 
 .tab-complete::after {
   content: '\2713';
-  color: #198754;
+  color: var(--success);
   font-weight: 700;
   margin-left: 5px;
   font-size: 0.85em;
 }
 
-.navbar {
-  background: var(--card-bg);
-  box-shadow: var(--shadow);
-}
-
-.navbar-brand {
+.nav-tabs .nav-link {
   font-weight: 700;
-  color: var(--brand);
 }
 
-.nav-link {
-  font-weight: 600;
+#mainTabs {
+  display: none;
 }
 
-.nav-link:hover {
-  color: var(--brand);
+/* ── Result page ─────────────────────────────────────────────────────────── */
+.score-card {
+  padding: 1.4rem 1.75rem;
 }
 
-.footer {
-  background: var(--card-bg);
-  padding: 1rem 0;
-  margin-top: 2rem;
+.score-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-.help-icon {
+.score-value {
+  font-size: 3.75rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--accent-mid);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-context {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.donate-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.75rem 2rem;
+  background: var(--brand);
+  border-radius: var(--radius-card);
+  color: var(--on-dark);
+}
+
+.donate-body {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.container .donate-card #donateTitle {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--on-dark);
+}
+
+.donate-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(var(--on-dark-rgb), 0.78);
+}
+
+.donate-opt {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-bright);
+  border: 1px solid var(--brand-bright);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+.donate-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.6rem;
+  flex-shrink: 0;
+  min-width: 200px;
+}
+
+.donate-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: var(--brand);
-  color: #fff;
-  font-size: 0.68rem;
+  gap: 0.4rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
   font-weight: 700;
-  line-height: 1;
-  cursor: help;
-  margin-left: 5px;
-  vertical-align: middle;
-  position: relative;
-  top: -1px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  background: var(--brand-bright);
+  color: var(--brand);
+  border: 2px solid var(--brand-bright);
   text-decoration: none;
-  flex-shrink: 0;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 }
 
-.help-icon:hover {
-  background: #0a58ca;
-  color: #fff;
+.donate-btn-primary:hover,
+.donate-btn-primary:focus-visible {
+  background: var(--card-bg);
+  border-color: var(--card-bg);
+  color: var(--brand);
 }
 
+.donate-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  background: transparent;
+  color: rgba(var(--on-dark-rgb), 0.9);
+  border: 2px solid rgba(var(--on-dark-rgb), 0.45);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.donate-btn-secondary:hover,
+.donate-btn-secondary:focus-visible {
+  background: rgba(var(--on-dark-rgb), 0.1);
+  border-color: rgba(var(--on-dark-rgb), 0.75);
+  color: var(--on-dark);
+}
+
+.donate-status {
+  color: rgba(var(--on-dark-rgb), 0.65);
+  text-align: center;
+  min-height: 1.2em;
+  font-size: 0.85rem;
+}
+
+/* ── Content pages ───────────────────────────────────────────────────────── */
 img {
   max-width: 100%;
   height: auto;
@@ -253,21 +879,20 @@ figure.content-figure .fig-row img {
 }
 
 .definition-quote {
-  border-left: 3px solid var(--brand);
-  background: rgba(13, 110, 253, 0.05);
-  padding: 0.85rem 1.1rem;
+  background: var(--brand-soft);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  padding: 0.9rem 1.15rem;
   margin: 1.25rem 0;
-  border-radius: 0 12px 12px 0;
-  font-style: italic;
+  border-radius: var(--radius);
   color: var(--text);
 }
 
 .hint-box {
-  border-left: 3px solid var(--muted);
-  background: var(--bg);
-  padding: 0.85rem 1.1rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 0.9rem 1.15rem;
   margin: 1.25rem 0;
-  border-radius: 0 12px 12px 0;
+  border-radius: var(--radius);
   font-size: 0.95rem;
   color: var(--text);
 }
@@ -340,7 +965,7 @@ figure.content-figure .fig-row img {
 .risk-matrix tbody th {
   background: var(--bg);
   color: var(--text);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .risk-matrix tbody th {
@@ -352,23 +977,23 @@ figure.content-figure .fig-row img {
 }
 
 .risk-1 {
-  background: #e7f4e4;
+  background: var(--risk-1);
 }
 .risk-2 {
-  background: #dcefc9;
+  background: var(--risk-2);
 }
 .risk-3 {
-  background: #fbe9b0;
+  background: var(--risk-3);
 }
 .risk-4 {
-  background: #f7c98d;
+  background: var(--risk-4);
 }
 .risk-5 {
-  background: #f0a598;
+  background: var(--risk-5);
 }
 .risk-6 {
-  background: #e8836f;
-  color: #fff;
+  background: var(--risk-6);
+  color: var(--text);
 }
 
 .risk-matrix-legend {
@@ -459,13 +1084,13 @@ figure.content-figure .fig-row img {
 .data-table thead th {
   background: var(--bg);
   color: var(--text);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .data-table tbody th {
   background: var(--bg);
   color: var(--text);
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -475,136 +1100,89 @@ figure.content-figure .fig-row img {
   border-top: 2px solid rgba(0, 0, 0, 0.15);
 }
 
+/* Typography rhythm for long-form content */
+.container h1,
+.container h2,
+.container h3 {
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.container h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+.container h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.container h2.app-subtitle {
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--brand);
+  margin: 0 0 1.1rem;
+}
+
+.container p,
+.container li {
+  max-width: 80ch;
+}
+
+.compare-card,
+figure.content-figure img,
+figure.content-figure video {
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.accordion {
+  --bs-accordion-border-color: var(--border);
+  --bs-accordion-border-radius: var(--radius);
+  --bs-accordion-inner-border-radius: calc(var(--radius) - 1px);
+  --bs-accordion-active-bg: var(--brand-soft);
+  --bs-accordion-active-color: var(--text);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(var(--brand-rgb), 0.18);
+}
+
+.accordion-button {
+  font-weight: 700;
+}
+
 @media (max-width: 768px) {
   .container {
     padding: 0 1rem;
   }
 
   .app-title {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     line-height: 1.2;
     margin-bottom: 0.5rem;
   }
 
-  .navbar-brand {
-    font-size: 1.8rem;
-  }
-
   .step-card {
-    padding: 1rem;
+    padding: 1.1rem;
   }
 
-  .result-hero {
+  .score-value {
+    font-size: 2.6rem;
+  }
+
+  .donate-card {
     flex-direction: column;
-    padding: 2rem 0;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding: 1.25rem 1.25rem;
+  }
+
+  .donate-actions {
+    min-width: 0;
   }
 
   .result-box {
-    width: 100%;
-    padding: 1.5rem;
+    padding: 1.25rem;
   }
-
-  .result-value {
-    font-size: 2.25rem;
-  }
-
-  .nav-tabs {
-    flex-direction: column;
-    align-items: flex-start;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-  }
-
-  .nav-link {
-    margin-bottom: 0.5rem;
-  }
-  #mainTabs {
-    display: none;
-  }
-}
-.wizard-steps {
-  position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.wizard-steps::before {
-  content: '';
-
-  position: absolute;
-
-  left: 16px;
-  right: 16px;
-  top: 50%;
-
-  height: 3px;
-
-  background-color: #dee2e6;
-
-  transform: translateY(-50%);
-  z-index: 0;
-}
-
-.wizard-step {
-  position: relative;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background-color: #dee2e6;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: white;
-}
-
-.wizard-step.active {
-  background-color: #0d6efd;
-  transform: scale(1.15);
-}
-
-.wizard-step.completed {
-  background-color: #198754;
-}
-
-.wizard-step.completed::after {
-  background-color: #198754;
-}
-
-.wizard-step.upcoming {
-  background-color: white;
-  border: 2px solid #dee2e6;
-}
-
-.wizard-step.completed {
-  background-color: #198754;
-  color: white;
-}
-
-.wizard-step.completed::after {
-  background-color: #198754;
-}
-
-.wizard-step.active {
-  background-color: #0d6efd;
-  color: white;
-
-  transform: scale(1.1);
-}
-
-.wizard-step.upcoming {
-  background-color: white;
-  border: 2px solid #dee2e6;
-  color: #6c757d;
-}
-#mainTabs {
-  display: none;
 }
 
 /* ── Custom multiline dropdown (see custom-select.js) ───────────────────── */
@@ -674,9 +1252,9 @@ figure.content-figure .fig-row img {
   max-height: 360px;
   overflow-y: auto;
   background: var(--card-bg);
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-strong);
   border-radius: 0.5rem;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14);
 }
 
 .cs-list[hidden] {
@@ -706,14 +1284,136 @@ figure.content-figure .fig-row img {
 }
 
 .cs-option.cs-active {
-  background: rgba(13, 110, 253, 0.08);
+  background: rgba(var(--brand-rgb), 0.08);
 }
 
 .cs-option.cs-selected {
-  background: rgba(13, 110, 253, 0.14);
-  font-weight: 600;
+  background: rgba(var(--brand-rgb), 0.14);
+  font-weight: 700;
 }
 
 .cs-option.cs-selected.cs-active {
-  background: rgba(13, 110, 253, 0.2);
+  background: rgba(var(--brand-rgb), 0.2);
+}
+
+/* ── Factor badges (Werteverlauf) ────────────────────────────────────────── */
+.badge-reduce {
+  background: var(--brand-bright);
+  color: var(--brand);
+}
+
+.badge-neutral {
+  background: var(--bg-subtle);
+  color: var(--muted);
+}
+
+.badge-increase {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.badge-increase-strong {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.badge-add {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+/* ── Tables ──────────────────────────────────────────────────────────────── */
+.table-light {
+  --bs-table-color: var(--text);
+  --bs-table-bg: var(--bg-subtle);
+  --bs-table-border-color: var(--border);
+}
+
+/* ── Headings: DINish, heavier as the size gets smaller ─────────────────── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.app-title,
+#stepTitle {
+  font-family: var(--font-heading);
+}
+
+h1,
+.h1,
+.app-title,
+.page-hero .container h1 {
+  font-weight: 300;
+}
+
+h2,
+.h2,
+.container h2,
+.container h2.app-subtitle,
+.page-hero .container h2.app-subtitle {
+  font-weight: 400;
+}
+
+h3,
+h4,
+h5,
+h6,
+.h3,
+.h4,
+.h5,
+.h6,
+#stepTitle,
+.container h3,
+.result-box h3,
+.compare-card h4 {
+  font-weight: 500;
+}
+
+/* Badge and accordion buttons sit inside headings but use the body font */
+.app-title .badge,
+.accordion-button {
+  font-family: var(--bs-body-font-family);
+}
+
+/* ── Hero text ──────────────────────────────────────────────────────────── */
+.page-hero .container h2.app-subtitle {
+  font-size: 1.35rem;
+}
+
+.page-hero p {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  max-width: 72ch;
+}
+
+@media (max-width: 768px) {
+  .page-hero .container h2.app-subtitle {
+    font-size: 1.15rem;
+  }
+}
+
+/* ── Dropdown text: smaller than body, long options stay readable ───────── */
+.cs-trigger,
+.cs-option {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* ── Print: text uses the full page width ───────────────────────────────── */
+@media print {
+  .container p,
+  .container li,
+  .page-hero p,
+  .print-frame p,
+  .print-frame li {
+    max-width: none !important;
+  }
 }

@@ -1,7 +1,12 @@
 # Was ist SCENIC?
 
-„Simulation Check for Events and Infrastructure Complexity” ist ein webbasiertes Werkzeug zur Bewertung von Veranstaltungen.
-Mit wenigen Klicks und in kaum mehr als fünf Minuten könnt ihr eine Veranstaltung erfassen und einschätzen, ob der Einsatz einer Besuchersimulation sinnvoll gewesen wäre.
+SCENIC steht für „Simulation Check for Events and Infrastructure Complexity". Es ist ein kostenloses, webbasiertes Werkzeug, mit dem sich in wenigen Minuten einschätzen lässt, ob für eine geplante Veranstaltung eine simulationsgestützte Analyse der Besucherströme empfehlenswert ist bzw. einen Mehrwert für die Planung bietet. Das Tool wird ergänzt um Informationen zum entwickelten Verfahren und Grundlagenwissen zu Simulationen.
+
+Das Verfahren wurde vom Arbeitskreis 1.9.3 „Einsatz von Simulationen bei der Planung für und Steuerung von Menschenmengen“ der FGSV (Forschungsgesellschaft für Straßen- und Verkehrswesen e. V.) entwickelt, einem Gremium des Arbeitsausschusses 1.9 „Planung für und Steuerung von Menschenmengen".
+
+![SCENIC](scenic.png)
+
+Der Gesamtwert ergibt sich aus der Besuchendenzahl, die mit den Faktoren der Bereiche Veranstaltungsgelände, Gestalt, Beschaffenheit und Veranstaltungsverlauf multipliziert wird. Hinzu addiert wird ein Term aus den Zusatzpunkten zur Erfahrung, der mit den Faktoren des Besuchendenverhaltens multipliziert wird.
 
 # Weiterentwicklen
 
