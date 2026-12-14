@@ -41,8 +41,10 @@
 
     const label = document.querySelector(`label[for="${select.id}"]`);
     if (label) {
-      if (!label.id) label.id = `${id}-label`;
-      trigger.setAttribute('aria-labelledby', label.id);
+      // Name the control from the label text only, without the help button.
+      const copy = label.cloneNode(true);
+      copy.querySelectorAll('.help-icon').forEach((n) => n.remove());
+      trigger.setAttribute('aria-label', clean(copy.textContent));
     }
 
     const triggerText = document.createElement('span');

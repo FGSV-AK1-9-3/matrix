@@ -31,6 +31,23 @@
         transform: translateY(-2px);
         border-color: var(--brand);
       }
+      .quiz-choice:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+      /* Locked after answering: no hover lift, and no opacity fade (it
+         dropped the text below readable contrast) */
+      .quiz-choice[aria-disabled='true'] {
+        cursor: default;
+      }
+      .quiz-choice[aria-disabled='true']:hover {
+        transform: none;
+        border-color: transparent;
+      }
+      .quiz-choice.answer-dimmed {
+        background: var(--bg-subtle);
+        color: var(--muted);
+      }
       .quiz-choice .choice-badge {
         display: inline-flex;
         align-items: center;
@@ -39,27 +56,27 @@
         height: 2.25rem;
         border-radius: 50%;
         background: var(--brand);
-        color: #fff;
+        color: var(--on-dark);
         font-weight: 700;
         margin-right: 0.75rem;
       }
       .quiz-choice.answer-correct {
-        border-color: #198754 !important;
-        background-color: #d1e7dd;
+        border-color: var(--success) !important;
+        background-color: var(--success-bg);
       }
       .quiz-choice.answer-incorrect {
-        border-color: #dc3545 !important;
-        background-color: #f8d7da;
+        border-color: var(--danger) !important;
+        background-color: var(--danger-bg);
       }
       .quiz-choice .result-icon {
         margin-left: auto;
         font-size: 1.4rem;
       }
       .quiz-choice .result-icon.bi-check-circle-fill {
-        color: #198754;
+        color: var(--success);
       }
       .quiz-choice .result-icon.bi-x-circle-fill {
-        color: #dc3545;
+        color: var(--danger);
       }
       .quiz-video-wrapper {
         position: relative;
@@ -69,10 +86,10 @@
         transition: border-color 0.2s ease;
       }
       .quiz-video-wrapper.correct {
-        border-color: #198754;
+        border-color: var(--success);
       }
       .quiz-video-wrapper.incorrect {
-        border-color: #dc3545;
+        border-color: var(--danger);
       }
       .quiz-video-wrapper video {
         display: block;
@@ -83,8 +100,8 @@
         position: absolute;
         top: 0.75rem;
         left: 0.75rem;
-        background: rgba(13, 51, 89, 0.85);
-        color: #fff;
+        background: rgba(var(--brand-rgb), 0.9);
+        color: var(--on-dark);
         padding: 0.35rem 0.75rem;
         border-radius: 999px;
         font-weight: 700;
@@ -92,10 +109,10 @@
         z-index: 2;
       }
       .quiz-video-wrapper.correct .quiz-video-label {
-        background: #198754;
+        background: var(--success);
       }
       .quiz-video-wrapper.incorrect .quiz-video-label {
-        background: #dc3545;
+        background: var(--danger);
       }
       .quiz-reveal {
         margin-top: 1.5rem;
@@ -117,250 +134,260 @@
 
   <body>
     <script src="../navbar.js"></script>
-    <div class="container py-5">
-      <h1>Simulationen Quiz</h1>
-      <p class="lead">
-        Personenstromsimulationen liefern oft Ergebnisse, die der Intuition
-        widersprechen. Anhand von drei Beispielen können Sie selbst prüfen, wie
-        gut sich das Verhalten von Menschenmengen abschätzen lässt – und wo eine
-        Simulation neue Erkenntnisse liefert.
-      </p>
-      <p>
-        Klicken Sie auf die Antwortmöglichkeit, die Sie für richtig halten. Die
-        Simulationsvideos und die Auflösung werden anschließend eingeblendet.
-      </p>
-
-      <!-- ==================== Beispiel I ==================== -->
-      <section class="quiz-question mt-5" data-correct="B">
-        <h2>Beispiel I – Notausgang</h2>
+    <main id="main-content">
+      <div class="container py-5">
+        <h1>Simulationen Quiz</h1>
+        <p class="lead">
+          Personenstromsimulationen liefern oft Ergebnisse, die der Intuition
+          widersprechen. Anhand von drei Beispielen können Sie selbst prüfen,
+          wie gut sich das Verhalten von Menschenmengen abschätzen lässt – und
+          wo eine Simulation neue Erkenntnisse liefert.
+        </p>
         <p>
-          Zwei baugleiche Gänge werden geräumt. In einem Fall stehen beide
-          Fluchtwege zur Verfügung, im anderen Fall ist der näherliegende
-          Fluchtweg blockiert.
-        </p>
-        <p class="fw-bold">
-          In welchem Fall kommen die Personen schneller aus dem Gang?
+          Klicken Sie auf die Antwortmöglichkeit, die Sie für richtig halten.
+          Die Simulationsvideos und die Auflösung werden anschließend
+          eingeblendet.
         </p>
 
-        <img
-          src="../resources/simulations-quiz/quiz-1-image.png"
-          alt="Skizze zu Beispiel I"
-          class="quiz-image"
-        />
+        <!-- ==================== Beispiel I ==================== -->
+        <section class="quiz-question mt-5" data-correct="B">
+          <h2>Beispiel I – Notausgang</h2>
+          <p>
+            Zwei baugleiche Gänge werden geräumt. In einem Fall stehen beide
+            Fluchtwege zur Verfügung, im anderen Fall ist der näherliegende
+            Fluchtweg blockiert.
+          </p>
+          <p class="fw-bold">
+            In welchem Fall kommen die Personen schneller aus dem Gang?
+          </p>
 
-        <div class="row g-3 quiz-choices">
-          <div class="col-md-6">
-            <div class="card quiz-choice p-3" data-answer="A">
-              <div class="d-flex align-items-center">
-                <span class="choice-badge">A</span>
-                <span>Notausgang <b>geöffnet</b></span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="card quiz-choice p-3" data-answer="B">
-              <div class="d-flex align-items-center">
-                <span class="choice-badge">B</span>
-                <span>Notausgang <b>geschlossen</b></span>
-              </div>
-            </div>
-          </div>
-        </div>
+          <img
+            src="../resources/simulations-quiz/quiz-1-image.png"
+            alt="Skizze zu Beispiel I"
+            class="quiz-image"
+          />
 
-        <div class="quiz-reveal" hidden>
-          <div class="row g-4 mt-1">
-            <div class="col-12">
-              <div class="quiz-video-wrapper" data-video="A">
-                <span class="quiz-video-label">A – Notausgang geöffnet</span>
-                <video
-                  src="../resources/simulations-quiz/media1.mp4"
-                  controls
-                ></video>
-              </div>
-            </div>
-            <div class="col-12">
-              <div class="quiz-video-wrapper" data-video="B">
-                <span class="quiz-video-label">B – Notausgang geschlossen</span>
-                <video
-                  src="../resources/simulations-quiz/media2.mp4"
-                  controls
-                ></video>
-              </div>
-            </div>
-          </div>
-          <div class="alert alert-success mt-4">
-            <b>Auflösung:</b> Antwort <b>B</b> ist richtig. Obwohl lt. MVStättVO
-            mehr Fluchtwegsbreite zu einer schnelleren Entfluchtung führt, ist
-            es in diesem Beispiel aufgrund der Anordnung der Fluchtwege nicht
-            so. Durch die geringe Kapazität des nähergelegenen Fluchtwegs gibt
-            es einen Rückstau, der den Gang blockiert, sodass Personen den
-            weiter entfernten, aber mit hoher Kapazität ausgestatteten Fluchtweg
-            gar nicht erreichen können. Bei der Anordnung der Fluchtwege ist
-            also darauf zu achten, dass der Rückstau eines Fluchtwegs keinen
-            anderen Fluchtweg blockiert. Um das zu prüfen, eignen sich
-            Simulationen.
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== Beispiel II ==================== -->
-      <section class="quiz-question mt-5" data-correct="B">
-        <h2>Beispiel II – Gangbreite und Personendichte</h2>
-        <p>
-          In der Abbildung ist ein Zuschauerrang in zwei Varianten zu sehen.
-          Links (Zustand <b>IST</b>) hat der Rang eine Kapazität von 1214
-          Personen, mit einer Gangbreite von 1,0 m. Rechts (Zustand <b>SOLL</b>)
-          wurde die Kapazität des oberen Bereichs des Ranges erhöht und der Gang
-          im unteren Bereich auf 1,2 m verbreitert.
-        </p>
-        <p class="fw-bold">In welchem Fall sind die Leute schneller draußen?</p>
-
-        <img
-          src="../resources/simulations-quiz/quiz-2-image.png"
-          alt="Skizze zu Beispiel II"
-          class="quiz-image"
-        />
-
-        <div class="row g-3 quiz-choices">
-          <div class="col-md-6">
-            <div class="card quiz-choice p-3" data-answer="A">
-              <div class="d-flex align-items-center">
-                <span class="choice-badge">A</span>
-                <span> <b>IST</b> – 1214 Personen, 1&nbsp;m Gangbreite </span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="card quiz-choice p-3" data-answer="B">
-              <div class="d-flex align-items-center">
-                <span class="choice-badge">B</span>
-                <span>
-                  <b>SOLL</b> – 1416 Personen, 1,2&nbsp;m Gangbreite
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="quiz-reveal" hidden>
-          <div class="row g-4 mt-1">
+          <div class="row g-3 quiz-choices">
             <div class="col-md-6">
-              <div class="quiz-video-wrapper" data-video="A">
-                <span class="quiz-video-label">A – IST (1214 P, 1&nbsp;m)</span>
-                <video
-                  src="../resources/simulations-quiz/media4.mp4"
-                  controls
-                ></video>
+              <div class="card quiz-choice p-3" data-answer="A">
+                <div class="d-flex align-items-center">
+                  <span class="choice-badge">A</span>
+                  <span>Notausgang <b>geöffnet</b></span>
+                </div>
               </div>
             </div>
             <div class="col-md-6">
-              <div class="quiz-video-wrapper" data-video="B">
-                <span class="quiz-video-label"
-                  >B – SOLL (1416 P, 1,2&nbsp;m)</span
-                >
-                <video
-                  src="../resources/simulations-quiz/media3.mp4"
-                  controls
-                ></video>
+              <div class="card quiz-choice p-3" data-answer="B">
+                <div class="d-flex align-items-center">
+                  <span class="choice-badge">B</span>
+                  <span>Notausgang <b>geschlossen</b></span>
+                </div>
               </div>
             </div>
           </div>
-          <div class="alert alert-success mt-4">
-            <b>Auflösung:</b> Antwort <b>B</b> (SOLL) ist richtig. Obwohl im
-            SOLL-Zustand mehr Personen unterwegs sind, sorgt die zusätzliche
-            Gangbreite dafür, dass die maximale Verkehrsstärke höher ausfällt
-            und die Räumung insgesamt schneller abgeschlossen ist. Die 20&nbsp;%
-            größere Breite kompensiert die höhere Personenzahl – ein
-            Zusammenspiel, das per Handrechnung nur schwer abzuschätzen ist und
-            durch die Simulation quantifiziert wird. Die Erhöhung im oberen
-            Bereich des Rangs ist nicht ausschlaggebend für die
-            Gesamtfluchtzeit, da die größten Stauungen im unteren Bereich
-            auftreten.
-          </div>
-        </div>
-      </section>
 
-      <!-- ==================== Beispiel III ==================== -->
-      <section class="quiz-question mt-5">
-        <h2>Beispiel III – Einlassschleusen</h2>
-        <p>
-          Bei einer Veranstaltung wird der Einlass über 38 parallele
-          Sicherheitsschleusen abgewickelt. Jede Schleuse benötigt für den
-          Security Check pro Person <b>12 Sekunden</b>.
-        </p>
-        <p class="fw-bold">
-          Wie viele Personen können 38 Schleusen in der Minute passieren?
-        </p>
-
-        <img
-          src="../resources/simulations-quiz/quiz-3-image.png"
-          alt="Skizze zu Beispiel III"
-          class="quiz-image"
-        />
-
-        <div class="card p-4 my-3">
-          <div class="mb-2 text-muted">Handrechnung:</div>
-          <div class="fs-5">
-            38 Schleusen × (60&nbsp;s / 12&nbsp;s Security Check) = 38 Schleusen
-            × 5 Personen/Minute =
-            <b>190 Personen/Minute</b>
-          </div>
-        </div>
-
-        <p>
-          So weit die Theorie. Aber stimmt das auch im tatsächlichen Ablauf? Wir
-          überprüfen die Rechnung mit einer Simulation.
-        </p>
-        <button
-          class="btn btn-primary reveal-btn"
-          id="reveal-sim3"
-          type="button"
-        >
-          <i class="bi bi-play-circle me-1"></i> Simulation anzeigen
-        </button>
-
-        <div id="sim3-result" class="quiz-reveal" hidden>
-          <video
-            src="../resources/simulations-quiz/media5.mp4"
-            controls
-            class="w-100 mt-3"
-            style="border-radius: 12px"
-          ></video>
-          <div class="alert alert-warning mt-3">
-            <b>Die Simulation kommt zu anderen Ergebnissen:</b>
-            <div class="fs-5 mt-1">
-              190 Personen/Minute&nbsp; <b>≠</b> &nbsp;150 Personen/Minute
+          <div class="quiz-reveal" hidden>
+            <div class="row g-4 mt-1">
+              <div class="col-12">
+                <div class="quiz-video-wrapper" data-video="A">
+                  <span class="quiz-video-label">A – Notausgang geöffnet</span>
+                  <video
+                    src="../resources/simulations-quiz/media1.mp4"
+                    controls
+                  ></video>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="quiz-video-wrapper" data-video="B">
+                  <span class="quiz-video-label"
+                    >B – Notausgang geschlossen</span
+                  >
+                  <video
+                    src="../resources/simulations-quiz/media2.mp4"
+                    controls
+                  ></video>
+                </div>
+              </div>
             </div>
-            <div class="mt-2">Warum?</div>
+            <div class="alert alert-success mt-4">
+              <b>Auflösung:</b> Antwort <b>B</b> ist richtig. Obwohl lt.
+              MVStättVO mehr Fluchtwegsbreite zu einer schnelleren Entfluchtung
+              führt, ist es in diesem Beispiel aufgrund der Anordnung der
+              Fluchtwege nicht so. Durch die geringe Kapazität des
+              nähergelegenen Fluchtwegs gibt es einen Rückstau, der den Gang
+              blockiert, sodass Personen den weiter entfernten, aber mit hoher
+              Kapazität ausgestatteten Fluchtweg gar nicht erreichen können. Bei
+              der Anordnung der Fluchtwege ist also darauf zu achten, dass der
+              Rückstau eines Fluchtwegs keinen anderen Fluchtweg blockiert. Um
+              das zu prüfen, eignen sich Simulationen.
+            </div>
           </div>
+        </section>
+
+        <!-- ==================== Beispiel II ==================== -->
+        <section class="quiz-question mt-5" data-correct="B">
+          <h2>Beispiel II – Gangbreite und Personendichte</h2>
+          <p>
+            In der Abbildung ist ein Zuschauerrang in zwei Varianten zu sehen.
+            Links (Zustand <b>IST</b>) hat der Rang eine Kapazität von 1214
+            Personen, mit einer Gangbreite von 1,0 m. Rechts (Zustand
+            <b>SOLL</b>) wurde die Kapazität des oberen Bereichs des Ranges
+            erhöht und der Gang im unteren Bereich auf 1,2 m verbreitert.
+          </p>
+          <p class="fw-bold">
+            In welchem Fall sind die Leute schneller draußen?
+          </p>
+
+          <img
+            src="../resources/simulations-quiz/quiz-2-image.png"
+            alt="Skizze zu Beispiel II"
+            class="quiz-image"
+          />
+
+          <div class="row g-3 quiz-choices">
+            <div class="col-md-6">
+              <div class="card quiz-choice p-3" data-answer="A">
+                <div class="d-flex align-items-center">
+                  <span class="choice-badge">A</span>
+                  <span> <b>IST</b> – 1214 Personen, 1&nbsp;m Gangbreite </span>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card quiz-choice p-3" data-answer="B">
+                <div class="d-flex align-items-center">
+                  <span class="choice-badge">B</span>
+                  <span>
+                    <b>SOLL</b> – 1416 Personen, 1,2&nbsp;m Gangbreite
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-reveal" hidden>
+            <div class="row g-4 mt-1">
+              <div class="col-md-6">
+                <div class="quiz-video-wrapper" data-video="A">
+                  <span class="quiz-video-label"
+                    >A – IST (1214 P, 1&nbsp;m)</span
+                  >
+                  <video
+                    src="../resources/simulations-quiz/media4.mp4"
+                    controls
+                  ></video>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="quiz-video-wrapper" data-video="B">
+                  <span class="quiz-video-label"
+                    >B – SOLL (1416 P, 1,2&nbsp;m)</span
+                  >
+                  <video
+                    src="../resources/simulations-quiz/media3.mp4"
+                    controls
+                  ></video>
+                </div>
+              </div>
+            </div>
+            <div class="alert alert-success mt-4">
+              <b>Auflösung:</b> Antwort <b>B</b> (SOLL) ist richtig. Obwohl im
+              SOLL-Zustand mehr Personen unterwegs sind, sorgt die zusätzliche
+              Gangbreite dafür, dass die maximale Verkehrsstärke höher ausfällt
+              und die Räumung insgesamt schneller abgeschlossen ist. Die
+              20&nbsp;% größere Breite kompensiert die höhere Personenzahl – ein
+              Zusammenspiel, das per Handrechnung nur schwer abzuschätzen ist
+              und durch die Simulation quantifiziert wird. Die Erhöhung im
+              oberen Bereich des Rangs ist nicht ausschlaggebend für die
+              Gesamtfluchtzeit, da die größten Stauungen im unteren Bereich
+              auftreten.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Beispiel III ==================== -->
+        <section class="quiz-question mt-5">
+          <h2>Beispiel III – Einlassschleusen</h2>
+          <p>
+            Bei einer Veranstaltung wird der Einlass über 38 parallele
+            Sicherheitsschleusen abgewickelt. Jede Schleuse benötigt für den
+            Security Check pro Person <b>12 Sekunden</b>.
+          </p>
+          <p class="fw-bold">
+            Wie viele Personen können 38 Schleusen in der Minute passieren?
+          </p>
+
+          <img
+            src="../resources/simulations-quiz/quiz-3-image.png"
+            alt="Skizze zu Beispiel III"
+            class="quiz-image"
+          />
+
+          <div class="card p-4 my-3">
+            <div class="mb-2 text-muted">Handrechnung:</div>
+            <div class="fs-5">
+              38 Schleusen × (60&nbsp;s / 12&nbsp;s Security Check) = 38
+              Schleusen × 5 Personen/Minute =
+              <b>190 Personen/Minute</b>
+            </div>
+          </div>
+
+          <p>
+            So weit die Theorie. Aber stimmt das auch im tatsächlichen Ablauf?
+            Wir überprüfen die Rechnung mit einer Simulation.
+          </p>
           <button
-            class="btn btn-outline-primary reveal-btn"
-            id="reveal-sim3-expl"
+            class="btn btn-primary reveal-btn"
+            id="reveal-sim3"
             type="button"
           >
-            Auflösung anzeigen
+            <i class="bi bi-play-circle me-1"></i> Simulation anzeigen
           </button>
-          <div id="sim3-explanation" hidden>
-            <h3 class="mt-4">Sehen wir uns die Schleusen genauer an</h3>
-            <p><b>Es fehlen die Wechselzeiten.</b></p>
+
+          <div id="sim3-result" class="quiz-reveal" hidden>
             <video
-              src="../resources/simulations-quiz/media6.mp4"
+              src="../resources/simulations-quiz/media5.mp4"
               controls
-              class="w-100"
+              class="w-100 mt-3"
               style="border-radius: 12px"
             ></video>
-            <p class="mt-3">
-              Rechnet man die Wechselzeiten hinzu – also die Zeit, die zwischen
-              zwei Kontrollvorgängen an einer Schleuse für Vor- und Nachrücken
-              benötigt wird – kommt man im Durchschnitt auf eine gesamte
-              Interaktionszeit von ca. <b>15 Sekunden statt 12 Sekunden</b>.
-              Solche Details werden in einfachen Handrechnungen leicht
-              übersehen; die Simulation macht sie sichtbar.
-            </p>
+            <div class="alert alert-warning mt-3">
+              <b>Die Simulation kommt zu anderen Ergebnissen:</b>
+              <div class="fs-5 mt-1">
+                190 Personen/Minute&nbsp; <b>≠</b> &nbsp;150 Personen/Minute
+              </div>
+              <div class="mt-2">Warum?</div>
+            </div>
+            <button
+              class="btn btn-outline-primary reveal-btn"
+              id="reveal-sim3-expl"
+              type="button"
+            >
+              Auflösung anzeigen
+            </button>
+            <div id="sim3-explanation" hidden>
+              <h3 class="mt-4">Sehen wir uns die Schleusen genauer an</h3>
+              <p><b>Es fehlen die Wechselzeiten.</b></p>
+              <video
+                src="../resources/simulations-quiz/media6.mp4"
+                controls
+                class="w-100"
+                style="border-radius: 12px"
+              ></video>
+              <p class="mt-3">
+                Rechnet man die Wechselzeiten hinzu – also die Zeit, die
+                zwischen zwei Kontrollvorgängen an einer Schleuse für Vor- und
+                Nachrücken benötigt wird – kommt man im Durchschnitt auf eine
+                gesamte Interaktionszeit von ca.
+                <b>15 Sekunden statt 12 Sekunden</b>. Solche Details werden in
+                einfachen Handrechnungen leicht übersehen; die Simulation macht
+                sie sichtbar.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </main>
 
     <script>
       // Interaktive A/B Antwortlogik
@@ -369,27 +396,45 @@
         const reveal = q.querySelector('.quiz-reveal');
 
         q.querySelectorAll('.quiz-choice').forEach((choice) => {
+          // Cards are custom controls: make them reachable and operable by keyboard
+          choice.tabIndex = 0;
+          choice.setAttribute('role', 'button');
+          choice.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              choice.click();
+            }
+          });
           choice.addEventListener('click', () => {
+            if (choice.getAttribute('aria-disabled') === 'true') return;
             const picked = choice.dataset.answer;
             const wasCorrect = picked === correct;
 
             // Choices sperren und deutlich markieren
             q.querySelectorAll('.quiz-choice').forEach((c) => {
-              c.style.pointerEvents = 'none';
+              c.setAttribute('aria-disabled', 'true');
               const row = c.querySelector('.d-flex');
 
               if (c.dataset.answer === correct) {
                 c.classList.add('answer-correct');
                 const icon = document.createElement('i');
                 icon.className = 'bi bi-check-circle-fill result-icon';
-                row.appendChild(icon);
+                icon.setAttribute('aria-hidden', 'true');
+                const label = document.createElement('span');
+                label.className = 'visually-hidden';
+                label.textContent = 'Richtige Antwort';
+                row.append(icon, label);
               } else if (c.dataset.answer === picked) {
                 c.classList.add('answer-incorrect');
                 const icon = document.createElement('i');
                 icon.className = 'bi bi-x-circle-fill result-icon';
-                row.appendChild(icon);
+                icon.setAttribute('aria-hidden', 'true');
+                const label = document.createElement('span');
+                label.className = 'visually-hidden';
+                label.textContent = 'Ihre Antwort, falsch';
+                row.append(icon, label);
               } else {
-                c.style.opacity = '0.5';
+                c.classList.add('answer-dimmed');
               }
             });
 

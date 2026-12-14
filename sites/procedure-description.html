@@ -39,7 +39,7 @@
         left: 0.5rem;
         z-index: 2000;
         padding: 0.5rem 1rem;
-        background: #fff;
+        background: var(--card-bg);
         border-radius: 0.375rem;
         box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.25);
       }
@@ -93,7 +93,7 @@
       /* Jump target feedback */
       @keyframes target-flash {
         from {
-          background-color: rgb(173 197 247 / 0.5);
+          background-color: rgba(var(--accent-rgb), 0.25);
         }
         to {
           background-color: transparent;
@@ -106,7 +106,7 @@
       @media (prefers-reduced-motion: reduce) {
         .content li:target {
           animation: none;
-          background-color: rgb(173 197 247 / 0.5);
+          background-color: rgba(var(--accent-rgb), 0.25);
         }
       }
 
@@ -156,20 +156,20 @@
         gap: 0.35rem;
       }
       .f-group {
-        border: 1.2px dashed #aaa;
+        border: 1.2px dashed var(--border-strong);
         border-radius: 0.5rem;
         padding: 0.5rem;
       }
       .f-term {
-        border: 1px solid #555;
+        border: 1px solid var(--muted);
         border-radius: 0.4rem;
-        background: #fff;
+        background: var(--card-bg);
         padding: 0.6rem 0.75rem;
       }
       .f-title {
         display: block;
         font-weight: 700;
-        color: #212529;
+        color: var(--text);
         text-decoration: none;
         padding-bottom: 0.4rem;
       }
@@ -177,7 +177,7 @@
         padding-bottom: 0.1rem;
       }
       .f-title:hover {
-        color: #0a58ca;
+        color: var(--accent-mid);
         text-decoration: underline;
       }
       .f-chips {
@@ -185,8 +185,8 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 0.35rem 0.45rem;
-        background: #eef3ff;
-        border: 1px solid #adc5f7;
+        background: var(--brand-soft);
+        border: 1px solid var(--brand-bright);
         border-radius: 0.375rem;
         padding: 0.5rem;
       }
@@ -196,21 +196,21 @@
         justify-content: center;
         min-height: 2.25rem;
         padding: 0.2rem 0.6rem;
-        background: #fff;
-        border: 1px solid #adc5f7;
+        background: var(--card-bg);
+        border: 1px solid var(--brand-bright);
         border-radius: 0.375rem;
-        color: #0a58ca;
+        color: var(--accent-mid);
         font-weight: 600;
         text-decoration: none;
         white-space: nowrap;
       }
       .f-chip:hover {
-        background: #0a58ca;
-        border-color: #0a58ca;
-        color: #fff;
+        background: var(--accent-mid);
+        border-color: var(--accent-mid);
+        color: var(--on-dark);
       }
       .f-x {
-        color: #0a58ca;
+        color: var(--accent-mid);
       }
       .f-op {
         align-self: center;
@@ -218,10 +218,10 @@
         place-items: center;
         width: 1.7rem;
         height: 1.7rem;
-        border: 1.2px solid #555;
+        border: 1.2px solid var(--muted);
         border-radius: 50%;
-        background: #fff;
-        color: #333;
+        background: var(--card-bg);
+        color: var(--text);
         line-height: 1;
       }
 
@@ -433,12 +433,12 @@
                   text-decoration: none;
                 }
                 .svg-link:hover text {
-                  fill: #052c65;
+                  fill: var(--brand);
                   text-decoration: underline;
                 }
                 .svg-link:hover rect,
                 .svg-link:focus-visible rect {
-                  stroke: #0a58ca;
+                  stroke: var(--accent-mid);
                   stroke-width: 2;
                 }
                 .svg-chip rect {
@@ -447,7 +447,7 @@
                 }
                 .svg-chip:hover rect,
                 .svg-chip:focus-visible rect {
-                  fill: #dbe7ff;
+                  fill: var(--brand-bright);
                 }
               </style>
               <defs>
@@ -460,15 +460,15 @@
                 >
                   <circle
                     r="11"
-                    fill="white"
-                    stroke="#555"
+                    fill="var(--card-bg)"
+                    stroke="var(--muted)"
                     stroke-width="1.2"
                   />
                   <text
                     text-anchor="middle"
                     y="5.4"
                     style="font-size: 15px; font-weight: normal"
-                    fill="#333"
+                    fill="var(--text)"
                   >
                     ×
                   </text>
@@ -482,15 +482,15 @@
                 >
                   <circle
                     r="10"
-                    fill="white"
-                    stroke="#555"
+                    fill="var(--card-bg)"
+                    stroke="var(--muted)"
                     stroke-width="1.2"
                   />
                   <text
                     text-anchor="middle"
                     y="5.0"
                     style="font-size: 14px; font-weight: normal"
-                    fill="#333"
+                    fill="var(--text)"
                   >
                     ×
                   </text>
@@ -504,15 +504,15 @@
                 >
                   <circle
                     r="10"
-                    fill="white"
-                    stroke="#555"
+                    fill="var(--card-bg)"
+                    stroke="var(--muted)"
                     stroke-width="1.2"
                   />
                   <text
                     text-anchor="middle"
                     y="5.0"
                     style="font-size: 14px; font-weight: normal"
-                    fill="#333"
+                    fill="var(--text)"
                   >
                     +
                   </text>
@@ -526,15 +526,15 @@
                 >
                   <circle
                     r="11"
-                    fill="white"
-                    stroke="#555"
+                    fill="var(--card-bg)"
+                    stroke="var(--muted)"
                     stroke-width="1.2"
                   />
                   <text
                     text-anchor="middle"
                     y="5.4"
                     style="font-size: 15px; font-weight: normal"
-                    fill="#333"
+                    fill="var(--text)"
                   >
                     +
                   </text>
@@ -544,7 +544,7 @@
                     text-anchor="middle"
                     dominant-baseline="central"
                     style="font-size: 12px; font-weight: normal"
-                    fill="#0a58ca"
+                    fill="var(--accent-mid)"
                   >
                     ×
                   </text>
@@ -556,11 +556,17 @@
                 width="842"
                 height="330"
                 rx="8"
-                fill="white"
-                stroke="#555"
+                fill="var(--card-bg)"
+                stroke="var(--muted)"
                 stroke-width="1.5"
               />
-              <rect x="370" y="9" width="110" height="18" fill="white" />
+              <rect
+                x="370"
+                y="9"
+                width="110"
+                height="18"
+                fill="var(--card-bg)"
+              />
               <a href="#gesamtwert" class="svg-link svg-chip">
                 <title>Gesamtwert</title>
                 <rect x="375" y="7" width="100" height="22" rx="4" />
@@ -570,7 +576,7 @@
                   text-anchor="middle"
                   dominant-baseline="central"
                   font-size="13"
-                  fill="#333"
+                  fill="var(--text)"
                 >
                   Gesamtwert
                 </text>
@@ -582,8 +588,8 @@
                   width="126"
                   height="52"
                   rx="5"
-                  fill="white"
-                  stroke="#555"
+                  fill="var(--card-bg)"
+                  stroke="var(--muted)"
                   stroke-width="1.2"
                 />
                 <text
@@ -591,7 +597,7 @@
                   y="175"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#333"
+                  fill="var(--text)"
                 >
                   Besuchendenzahl
                 </text>
@@ -600,7 +606,7 @@
                   y="192"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#333"
+                  fill="var(--text)"
                 >
                   (n)
                 </text>
@@ -613,7 +619,7 @@
                 height="298"
                 rx="8"
                 fill="none"
-                stroke="#aaa"
+                stroke="var(--border-strong)"
                 stroke-width="1.2"
                 stroke-dasharray="5,3"
               />
@@ -624,8 +630,8 @@
                   width="192"
                   height="92"
                   rx="5"
-                  fill="white"
-                  stroke="#555"
+                  fill="var(--card-bg)"
+                  stroke="var(--muted)"
                   stroke-width="1.2"
                 />
                 <text
@@ -633,7 +639,7 @@
                   y="60"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#333"
+                  fill="var(--text)"
                 >
                   Veranstaltungsgelände (VG)
                 </text>
@@ -644,8 +650,8 @@
                 width="176"
                 height="54"
                 rx="4"
-                fill="#eef3ff"
-                stroke="#adc5f7"
+                fill="var(--brand-soft)"
+                stroke="var(--brand-bright)"
                 stroke-width="1"
               />
               <a href="#vg-f" class="svg-link svg-chip">
@@ -656,7 +662,7 @@
                   y="89"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   VG-F
                 </text>
@@ -669,7 +675,7 @@
                   y="89"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   VG-V
                 </text>
@@ -682,7 +688,7 @@
                   y="89"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   VG-S
                 </text>
@@ -697,7 +703,7 @@
                   y="109"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   VG-W
                 </text>
@@ -710,7 +716,7 @@
                   y="109"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   VG-E
                 </text>
@@ -724,8 +730,8 @@
                   width="150"
                   height="32"
                   rx="5"
-                  fill="white"
-                  stroke="#555"
+                  fill="var(--card-bg)"
+                  stroke="var(--muted)"
                   stroke-width="1.2"
                 />
                 <text
@@ -733,7 +739,7 @@
                   y="190"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#333"
+                  fill="var(--text)"
                 >
                   Gestalt (G)
                 </text>
@@ -746,8 +752,8 @@
                   width="192"
                   height="78"
                   rx="5"
-                  fill="white"
-                  stroke="#555"
+                  fill="var(--card-bg)"
+                  stroke="var(--muted)"
                   stroke-width="1.2"
                 />
                 <text
@@ -755,7 +761,7 @@
                   y="264"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#333"
+                  fill="var(--text)"
                 >
                   Beschaffenheit (B)
                 </text>
@@ -766,8 +772,8 @@
                 width="176"
                 height="40"
                 rx="4"
-                fill="#eef3ff"
-                stroke="#adc5f7"
+                fill="var(--brand-soft)"
+                stroke="var(--brand-bright)"
                 stroke-width="1"
               />
               <a href="#b-e" class="svg-link svg-chip">
@@ -778,7 +784,7 @@
                   y="296"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   B-E
                 </text>
@@ -791,7 +797,7 @@
                   y="296"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   B-B
                 </text>
@@ -804,7 +810,7 @@
                   y="296"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   B-W
                 </text>
@@ -819,8 +825,8 @@
                   width="180"
                   height="92"
                   rx="5"
-                  fill="white"
-                  stroke="#555"
+                  fill="var(--card-bg)"
+                  stroke="var(--muted)"
                   stroke-width="1.2"
                 />
                 <text
@@ -828,7 +834,7 @@
                   y="153"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#333"
+                  fill="var(--text)"
                 >
                   Veranstaltungs-
                 </text>
@@ -837,7 +843,7 @@
                   y="168"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#333"
+                  fill="var(--text)"
                 >
                   verlauf (VV)
                 </text>
@@ -848,8 +854,8 @@
                 width="164"
                 height="40"
                 rx="4"
-                fill="#eef3ff"
-                stroke="#adc5f7"
+                fill="var(--brand-soft)"
+                stroke="var(--brand-bright)"
                 stroke-width="1"
               />
               <a href="#v-ek" class="svg-link svg-chip">
@@ -860,7 +866,7 @@
                   y="201"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   V-EK
                 </text>
@@ -873,7 +879,7 @@
                   y="201"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   V-Z
                 </text>
@@ -886,7 +892,7 @@
                   y="201"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   V-A
                 </text>
@@ -901,7 +907,7 @@
                 height="132"
                 rx="8"
                 fill="none"
-                stroke="#aaa"
+                stroke="var(--border-strong)"
                 stroke-width="1.2"
                 stroke-dasharray="5,3"
               />
@@ -913,8 +919,8 @@
                   width="148"
                   height="38"
                   rx="5"
-                  fill="white"
-                  stroke="#555"
+                  fill="var(--card-bg)"
+                  stroke="var(--muted)"
                   stroke-width="1.2"
                 />
                 <text
@@ -922,7 +928,7 @@
                   y="78"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#333"
+                  fill="var(--text)"
                 >
                   Erfahrung (E)
                 </text>
@@ -936,8 +942,8 @@
                   width="148"
                   height="38"
                   rx="5"
-                  fill="white"
-                  stroke="#555"
+                  fill="var(--card-bg)"
+                  stroke="var(--muted)"
                   stroke-width="1.2"
                 />
                 <text
@@ -945,7 +951,7 @@
                   y="156"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#333"
+                  fill="var(--text)"
                 >
                   Wiederkehrend (W)
                 </text>
@@ -958,8 +964,8 @@
                   width="148"
                   height="92"
                   rx="5"
-                  fill="white"
-                  stroke="#555"
+                  fill="var(--card-bg)"
+                  stroke="var(--muted)"
                   stroke-width="1.2"
                 />
                 <text
@@ -967,7 +973,7 @@
                   y="239"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#333"
+                  fill="var(--text)"
                 >
                   Besuchenden-
                 </text>
@@ -976,7 +982,7 @@
                   y="254"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#333"
+                  fill="var(--text)"
                 >
                   verhalten (BV)
                 </text>
@@ -987,8 +993,8 @@
                 width="136"
                 height="40"
                 rx="4"
-                fill="#eef3ff"
-                stroke="#adc5f7"
+                fill="var(--brand-soft)"
+                stroke="var(--brand-bright)"
                 stroke-width="1"
               />
               <a href="#bv" class="svg-link svg-chip">
@@ -999,7 +1005,7 @@
                   y="287"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   BV
                 </text>
@@ -1012,7 +1018,7 @@
                   y="287"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   I
                 </text>
@@ -1025,7 +1031,7 @@
                   y="287"
                   text-anchor="middle"
                   dominant-baseline="central"
-                  fill="#0a58ca"
+                  fill="var(--accent-mid)"
                 >
                   S
                 </text>
@@ -1046,26 +1052,26 @@
             <h3 class="h6 mb-3 mt-0" id="legende-title">Legende Faktorwerte</h3>
             <ul class="list-unstyled row row-cols-1 row-cols-sm-2 g-2 mb-0">
               <li class="col">
-                <span class="badge bg-success me-1">0,8 / 0,9</span> Faktor
+                <span class="badge badge-reduce me-1">0,8 / 0,9</span> Faktor
                 verringert den Wert
               </li>
               <li class="col">
-                <span class="badge bg-secondary me-1">1,0</span> Neutraler
+                <span class="badge badge-neutral me-1">1,0</span> Neutraler
                 Faktor
               </li>
               <li class="col">
-                <span class="badge bg-warning text-dark me-1">1,1 / 1,2</span>
+                <span class="badge badge-increase me-1">1,1 / 1,2</span>
                 Faktor erhöht den Wert
               </li>
               <li class="col">
-                <span class="badge bg-danger me-1">1,3</span> Faktor erhöht den
-                Wert stark
+                <span class="badge badge-increase-strong me-1">1,3</span> Faktor
+                erhöht den Wert stark
               </li>
               <li class="col">
-                <span class="badge bg-success me-1">+ 0</span
-                ><span class="badge bg-secondary me-1">+ 1</span
-                ><span class="badge bg-warning text-dark me-1">+ 5</span
-                ><span class="badge bg-danger me-1">+ 10</span>
+                <span class="badge badge-reduce me-1">+ 0</span
+                ><span class="badge badge-neutral me-1">+ 1</span
+                ><span class="badge badge-increase me-1">+ 5</span
+                ><span class="badge badge-increase-strong me-1">+ 10</span>
                 Zusatzpunkte (addiert)
               </li>
             </ul>
@@ -1158,7 +1164,7 @@
                   erwarteten Besuchendenzahl bei 2&nbsp;Pers./qm.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
               <tr>
@@ -1168,7 +1174,7 @@
                   2&nbsp;Pers./qm.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-success">Faktor: 0,9</span>
+                  <span class="badge badge-reduce">Faktor: 0,9</span>
                 </td>
               </tr>
             </tbody>
@@ -1196,7 +1202,7 @@
                   ≤&nbsp;0,7&nbsp;Pers./ms.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-success">Faktor: 0,9</span>
+                  <span class="badge badge-reduce">Faktor: 0,9</span>
                 </td>
               </tr>
               <tr>
@@ -1207,7 +1213,7 @@
                   ≤&nbsp;1,3&nbsp;Pers./ms.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
               <tr>
@@ -1218,7 +1224,7 @@
                   &gt;&nbsp;1,3&nbsp;Pers./ms.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">Faktor: 1,1</span>
+                  <span class="badge badge-increase">Faktor: 1,1</span>
                 </td>
               </tr>
             </tbody>
@@ -1251,7 +1257,7 @@
                   Veranstaltungsverlauf sind wahrscheinlich.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">Faktor: 1,2</span>
+                  <span class="badge badge-increase">Faktor: 1,2</span>
                 </td>
               </tr>
               <tr>
@@ -1260,7 +1266,7 @@
                   unwahrscheinlich.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
             </tbody>
@@ -1286,7 +1292,7 @@
                   bedingen eine unübersichtliche Wegführung.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">Faktor: 1,2</span>
+                  <span class="badge badge-increase">Faktor: 1,2</span>
                 </td>
               </tr>
               <tr>
@@ -1295,7 +1301,7 @@
                   erlauben eine übersichtliche Wegführung.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
             </tbody>
@@ -1318,13 +1324,13 @@
               <tr>
                 <td>Einlass und Auslass sind räumlich nicht getrennt.</td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">Faktor: 1,1</span>
+                  <span class="badge badge-increase">Faktor: 1,1</span>
                 </td>
               </tr>
               <tr>
                 <td>Einlass und Auslass sind räumlich getrennt.</td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
             </tbody>
@@ -1359,13 +1365,13 @@
               <tr>
                 <td>Es erfolgt keine Einlasskontrolle.</td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-danger">Faktor: 1,3</span>
+                  <span class="badge badge-increase-strong">Faktor: 1,3</span>
                 </td>
               </tr>
               <tr>
                 <td>Es erfolgt eine Einlasskontrolle.</td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
             </tbody>
@@ -1391,7 +1397,7 @@
                   kontinuierlich.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
               <tr>
@@ -1400,7 +1406,7 @@
                   mehreren Schüben.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-danger">Faktor: 1,3</span>
+                  <span class="badge badge-increase-strong">Faktor: 1,3</span>
                 </td>
               </tr>
             </tbody>
@@ -1423,13 +1429,13 @@
               <tr>
                 <td>Es existieren mehrere Attraktionen bzw. Bühnen.</td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">Faktor: 1,2</span>
+                  <span class="badge badge-increase">Faktor: 1,2</span>
                 </td>
               </tr>
               <tr>
                 <td>Es existiert nur eine Attraktion bzw. Bühne.</td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
             </tbody>
@@ -1461,7 +1467,7 @@
                   Publikumsfläche sind getrennt.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
               <tr>
@@ -1470,7 +1476,7 @@
                   Attraktionen mit wechselnden Besuchendenströmen.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">Faktor: 1,1</span>
+                  <span class="badge badge-increase">Faktor: 1,1</span>
                 </td>
               </tr>
               <tr>
@@ -1479,7 +1485,7 @@
                   Attraktion bei statischer Publikumsfläche.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">Faktor: 1,2</span>
+                  <span class="badge badge-increase">Faktor: 1,2</span>
                 </td>
               </tr>
               <tr>
@@ -1488,7 +1494,7 @@
                   bzw. Attraktionen und Publikumsfläche.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-danger">Faktor: 1,3</span>
+                  <span class="badge badge-increase-strong">Faktor: 1,3</span>
                 </td>
               </tr>
             </tbody>
@@ -1530,7 +1536,7 @@
                   vorhanden.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
               <tr>
@@ -1538,7 +1544,7 @@
                   Keine Möglichkeit zur Einrichtung von Entlastungsflächen.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">Faktor: 1,1</span>
+                  <span class="badge badge-increase">Faktor: 1,1</span>
                 </td>
               </tr>
             </tbody>
@@ -1561,13 +1567,13 @@
               <tr>
                 <td>Befestigter Grund mit befahrbaren Wegen.</td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
               <tr>
                 <td>Kein befestigter Grund mit befahrbaren Wegen.</td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">Faktor: 1,1</span>
+                  <span class="badge badge-increase">Faktor: 1,1</span>
                 </td>
               </tr>
             </tbody>
@@ -1593,7 +1599,7 @@
                   beeinflussen.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-danger">Faktor: 1,3</span>
+                  <span class="badge badge-increase-strong">Faktor: 1,3</span>
                 </td>
               </tr>
               <tr>
@@ -1601,7 +1607,7 @@
                   Die Wetterlage beeinflusst die Nutzbarkeit des Geländes nicht.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
             </tbody>
@@ -1638,7 +1644,7 @@
                   gleichbleibend.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">+ 1</span>
+                  <span class="badge badge-neutral">+ 1</span>
                 </td>
               </tr>
               <tr>
@@ -1648,7 +1654,7 @@
                   mit vergleichbaren Veranstaltungen vertraut.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">+ 5</span>
+                  <span class="badge badge-increase">+ 5</span>
                 </td>
               </tr>
               <tr>
@@ -1658,7 +1664,7 @@
                   bislang nicht vertraut.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-danger">+ 10</span>
+                  <span class="badge badge-increase-strong">+ 10</span>
                 </td>
               </tr>
             </tbody>
@@ -1683,7 +1689,7 @@
                   der BOS entsprachen den gängigen Einsatzzahlen.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-success">+ 0</span>
+                  <span class="badge badge-reduce">+ 0</span>
                 </td>
               </tr>
               <tr>
@@ -1694,7 +1700,7 @@
                   der BOS entsprachen nicht den gängigen Einsatzzahlen.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">+ 5</span>
+                  <span class="badge badge-increase">+ 5</span>
                 </td>
               </tr>
             </tbody>
@@ -1733,7 +1739,7 @@
                   Veranstaltungsablauf ist den Besuchenden bekannt.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-success">Faktor: 0,8</span>
+                  <span class="badge badge-reduce">Faktor: 0,8</span>
                 </td>
               </tr>
               <tr>
@@ -1741,7 +1747,7 @@
                   Die Mehrheit der erwarteten Besuchenden sind ortsunkundig.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">Faktor: 1,2</span>
+                  <span class="badge badge-increase">Faktor: 1,2</span>
                 </td>
               </tr>
               <tr>
@@ -1750,7 +1756,7 @@
                   Veranstaltungsablauf ist den Besuchenden unbekannt.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-danger">Faktor: 1,3</span>
+                  <span class="badge badge-increase-strong">Faktor: 1,3</span>
                 </td>
               </tr>
             </tbody>
@@ -1773,7 +1779,7 @@
                   Involvement.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">Faktor: 1,2</span>
+                  <span class="badge badge-increase">Faktor: 1,2</span>
                 </td>
               </tr>
               <tr>
@@ -1782,7 +1788,7 @@
                   hohes Involvement.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
             </tbody>
@@ -1806,13 +1812,13 @@
                   z.&nbsp;B. Jugendgruppen, Senior:innen bzw. Familien.
                 </td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-warning text-dark">Faktor: 1,2</span>
+                  <span class="badge badge-increase">Faktor: 1,2</span>
                 </td>
               </tr>
               <tr>
                 <td>Keine besonderen sozialen Gruppen sind zu erwarten.</td>
                 <td class="text-end text-nowrap align-middle">
-                  <span class="badge bg-secondary">Faktor: 1,0</span>
+                  <span class="badge badge-neutral">Faktor: 1,0</span>
                 </td>
               </tr>
             </tbody>
@@ -1911,6 +1917,7 @@
     ></script>
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="../chart-utils.js"></script>
     <script>
       (() => {
         const personCounts = [
@@ -1924,6 +1931,12 @@
           maximumFractionDigits: 2,
         });
         Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+        Chart.defaults.color = theme.get('--muted');
+        makeChartAccessible(canvas, {
+          label: canvas.getAttribute('aria-label'),
+          count: (chart) => chart.data.labels.length,
+          elementsAt: (i) => [{ datasetIndex: 0, index: i }],
+        });
         new Chart(canvas, {
           type: 'line',
           data: {
@@ -1932,12 +1945,12 @@
               {
                 label: 'Basiswert log\u2082(n)',
                 data: log2Values,
-                borderColor: 'rgb(13, 110, 253)',
+                borderColor: theme.get('--accent-mid'),
                 fill: false,
                 tension: 0.3,
                 pointRadius: 4,
                 pointHoverRadius: 6,
-                pointBackgroundColor: 'rgb(13, 110, 253)',
+                pointBackgroundColor: theme.get('--accent-mid'),
               },
             ],
           },

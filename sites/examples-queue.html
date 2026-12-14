@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>Dokumentation - SCENIC</title>
+    <title>Warteschlangen - SCENIC</title>
     <!-- Bootstrap 5 CSS -->
     <link
       crossorigin="anonymous"
@@ -21,243 +21,251 @@
 
   <body>
     <script src="../navbar.js"></script>
-    <div class="container py-5">
-      <h1>
-        Anwendungsbeispiel für Besuchersimulationen: Warteschlangensysteme
-      </h1>
-      <h2>Warum reichen einfache Berechnungen nicht aus?</h2>
-      <p>
-        Simulationen dienen grundsätzlich dazu, zu bewerten, ob ein bekanntes
-        Angebot ausreicht, um eine bekannte Nachfrage zu bedienen. „Angebot“ ist
-        dabei üblicherweise eine Fläche, ein Querschnitt oder eine Zeit,
-        wohingegen „Nachfrage“ Personen sind, z. B. Besuchende, Fußgänger:innen,
-        Radfahrende, Autofahrende.
-      </p>
-      <p>
-        Aber ist das nicht trivial? Nehmen wir als einfaches Beispiel eines
-        Angebots eine Kontrollstelle. Wenn eine Kontrolle 60 Sekunden benötigt,
-        dann können in einer Stunde 60 Personen kontrolliert werden. Ist die
-        Nachfrage höher, dann wächst die Warteschlange. Wenn die Nachfrage viel
-        höher ist, dann würde man mehrere Kontrollstellen parallel anbieten. 10
-        Kontrollstellen ermöglichen die Passage von 600 Personen pro Stunde. So
-        weit, so einfach.
-      </p>
-      <p>
-        Solche einfachen Berechnungen sind in vielen Fällen sicherlich
-        ausreichend. Realistisch und präzise sind sie allerdings nicht:
-      </p>
-      <ul>
-        <li>
-          Nicht alle Kontrollvorgänge dauern gleich lange. In manchen Stunden
-          können deswegen mehr, in anderen weniger als 60 Personen kontrolliert
-          werden.
-        </li>
-        <li>
-          Auch das Herantreten an die Kontrolle benötigt Zeit. Für eine einzelne
-          Kontrolle wird dies wenig sein. Werden Kontrollstellen allerdings
-          kombiniert, können relevante Zeitverluste entstehen.
-        </li>
-        <li>
-          Der Zulauf zu einer Kontrollstelle kann im Zeitverlauf stark
-          schwanken, insbesondere, wenn viele Besuchende mit öffentlichen
-          Verkehrsmitteln anreisen. Zeitweise strömen dann sehr viel mehr
-          Besuchende zur Kontrollstelle, als dort bedient werden können. Das
-          Angebot ist dann eine Kombination aus der Bearbeitungs­kapazität und
-          der verfügbaren Wartefläche.
-        </li>
-      </ul>
-      <h2>Vorteile der Simulation gegenüber Handrechnungen</h2>
-      <p>
-        Hinter diesen konkreten Beispielen stehen allgemeine Vorzüge der
-        Simulation gegenüber überschlägigen Handrechnungen – sie machen die
-        Simulation zum hilfreichen Werkzeug für Planer:
-      </p>
-      <ul>
-        <li>
-          Heterogene Verhaltensweisen: Einfache überschlägige Berechnungen
-          müssen zwangsläufig annehmen, dass alle Personen gleich sind und sich
-          gleich verhalten – gerechnet wird mit Mittelwerten. Für Simulationen
-          bedeuten Heterogenitäten keinen grundsätzlichen Mehraufwand; sie
-          müssen allerdings als Eingabedaten definiert werden.
-        </li>
-        <li>
-          Zeitlich variierende Vorgänge: Für einfache überschlägige Berechnungen
-          muss mit zeitlichen Mittelwerten gerechnet werden. Für Simulationen
-          bedeuten zeitlich variierende Vorgänge keine zusätzliche
-          Herausforderung.
-        </li>
-        <li>
-          Komplexität: Während die Auswirkung einer Änderung häufig gut
-          abschätzbar ist, ist eine Kombination mehrerer Herausforderungen und
-          mehrerer Maßnahmen schwieriger zu überblicken Die Simulation arbeitet
-          hingegen ohne Weiteres die Kombination zahlreicher bekannter Elemente
-          ab.
-        </li>
-      </ul>
-      <h2>Beispiel: Eine einzelne Kontrollstelle</h2>
-      <p>
-        Kehren wir zum konkreten Beispiel der Warteschlangen an einer
-        Kontrollstelle zurück und beginnen mit der einfachsten Konfiguration,
-        bei der die Servicedauer für alle Personen identisch ist und 60 Sekunden
-        beträgt. 100 Simulationsläufe, bei denen u. a. die Startzeitpunkte der
-        simulierten Personen und deren Wunschgeschwindigkeiten variiert werden,
-        ergeben in der Mehrzahl der Fälle eine Kapazität von 59, in einer
-        Minderzahl von 58 Personen pro Stunde.
-      </p>
-      <figure class="content-figure">
-        <div class="fig-row">
+    <main id="main-content">
+      <div class="container py-5">
+        <h1>
+          Anwendungsbeispiel für Besuchersimulationen: Warteschlangensysteme
+        </h1>
+        <h2>Warum reichen einfache Berechnungen nicht aus?</h2>
+        <p>
+          Simulationen dienen grundsätzlich dazu, zu bewerten, ob ein bekanntes
+          Angebot ausreicht, um eine bekannte Nachfrage zu bedienen. „Angebot“
+          ist dabei üblicherweise eine Fläche, ein Querschnitt oder eine Zeit,
+          wohingegen „Nachfrage“ Personen sind, z. B. Besuchende,
+          Fußgänger:innen, Radfahrende, Autofahrende.
+        </p>
+        <p>
+          Aber ist das nicht trivial? Nehmen wir als einfaches Beispiel eines
+          Angebots eine Kontrollstelle. Wenn eine Kontrolle 60 Sekunden
+          benötigt, dann können in einer Stunde 60 Personen kontrolliert werden.
+          Ist die Nachfrage höher, dann wächst die Warteschlange. Wenn die
+          Nachfrage viel höher ist, dann würde man mehrere Kontrollstellen
+          parallel anbieten. 10 Kontrollstellen ermöglichen die Passage von 600
+          Personen pro Stunde. So weit, so einfach.
+        </p>
+        <p>
+          Solche einfachen Berechnungen sind in vielen Fällen sicherlich
+          ausreichend. Realistisch und präzise sind sie allerdings nicht:
+        </p>
+        <ul>
+          <li>
+            Nicht alle Kontrollvorgänge dauern gleich lange. In manchen Stunden
+            können deswegen mehr, in anderen weniger als 60 Personen
+            kontrolliert werden.
+          </li>
+          <li>
+            Auch das Herantreten an die Kontrolle benötigt Zeit. Für eine
+            einzelne Kontrolle wird dies wenig sein. Werden Kontrollstellen
+            allerdings kombiniert, können relevante Zeitverluste entstehen.
+          </li>
+          <li>
+            Der Zulauf zu einer Kontrollstelle kann im Zeitverlauf stark
+            schwanken, insbesondere, wenn viele Besuchende mit öffentlichen
+            Verkehrsmitteln anreisen. Zeitweise strömen dann sehr viel mehr
+            Besuchende zur Kontrollstelle, als dort bedient werden können. Das
+            Angebot ist dann eine Kombination aus der Bearbeitungs­kapazität und
+            der verfügbaren Wartefläche.
+          </li>
+        </ul>
+        <h2>Vorteile der Simulation gegenüber Handrechnungen</h2>
+        <p>
+          Hinter diesen konkreten Beispielen stehen allgemeine Vorzüge der
+          Simulation gegenüber überschlägigen Handrechnungen – sie machen die
+          Simulation zum hilfreichen Werkzeug für Planer:
+        </p>
+        <ul>
+          <li>
+            Heterogene Verhaltensweisen: Einfache überschlägige Berechnungen
+            müssen zwangsläufig annehmen, dass alle Personen gleich sind und
+            sich gleich verhalten – gerechnet wird mit Mittelwerten. Für
+            Simulationen bedeuten Heterogenitäten keinen grundsätzlichen
+            Mehraufwand; sie müssen allerdings als Eingabedaten definiert
+            werden.
+          </li>
+          <li>
+            Zeitlich variierende Vorgänge: Für einfache überschlägige
+            Berechnungen muss mit zeitlichen Mittelwerten gerechnet werden. Für
+            Simulationen bedeuten zeitlich variierende Vorgänge keine
+            zusätzliche Herausforderung.
+          </li>
+          <li>
+            Komplexität: Während die Auswirkung einer Änderung häufig gut
+            abschätzbar ist, ist eine Kombination mehrerer Herausforderungen und
+            mehrerer Maßnahmen schwieriger zu überblicken Die Simulation
+            arbeitet hingegen ohne Weiteres die Kombination zahlreicher
+            bekannter Elemente ab.
+          </li>
+        </ul>
+        <h2>Beispiel: Eine einzelne Kontrollstelle</h2>
+        <p>
+          Kehren wir zum konkreten Beispiel der Warteschlangen an einer
+          Kontrollstelle zurück und beginnen mit der einfachsten Konfiguration,
+          bei der die Servicedauer für alle Personen identisch ist und 60
+          Sekunden beträgt. 100 Simulationsläufe, bei denen u. a. die
+          Startzeitpunkte der simulierten Personen und deren
+          Wunschgeschwindigkeiten variiert werden, ergeben in der Mehrzahl der
+          Fälle eine Kapazität von 59, in einer Minderzahl von 58 Personen pro
+          Stunde.
+        </p>
+        <figure class="content-figure">
+          <div class="fig-row">
+            <img
+              src="../resources/simulation/image002.jpg"
+              alt="Simulationsszenario der einzelnen Kontrollstelle"
+            />
+            <img
+              src="../resources/simulation/image004.png"
+              alt="Verteilung der simulierten Kapazität bei konstanter Servicezeit von 60 Sekunden"
+            />
+          </div>
+          <figcaption>
+            <b>Abbildung 1:</b> Simulationsszenario und Kapazitätsverteilung
+            einer einzelnen Kontrollstelle bei konstanter Servicezeit (60
+            Sekunden).
+          </figcaption>
+        </figure>
+        <p>
+          Dieses Ergebnis ist erwartbar und ließe sich auch überschlägig aus der
+          Servicedauer und der zusätzlichen Wechselzeit zwischen zwei
+          Besuchenden von rund einer Sekunde berechnen. Schon mit dem nächsten
+          Schritt wird die analytische Berechnung der Häufigkeitsverteilung
+          schwieriger. Schwierig genug, dass es deutlich einfacher ist ein
+          Simulationsmodell zu erstellen und die Simulationen auszuführen: Nimmt
+          man an, dass die Servicezeit nur im Mittel 60 Sekunden beträgt, die
+          einzelnen Vorgänge aber gleichmäßig zwischen 45 und 75 Sekunden
+          verteilt dauern, ergibt sich die folgende Verteilung für die
+          Kapazitäten.
+        </p>
+        <figure class="content-figure">
           <img
-            src="../resources/simulation/image002.jpg"
-            alt="Simulationsszenario der einzelnen Kontrollstelle"
+            src="../resources/simulation/image006.png"
+            alt="Verteilung der simulierten Kapazität bei variabler Servicezeit zwischen 45 und 75 Sekunden"
           />
+          <figcaption>
+            <b>Abbildung 2:</b> Verteilung der Kapazität bei variabler
+            Servicezeit (gleichverteilt zwischen 45 und 75 Sekunden).
+          </figcaption>
+        </figure>
+        <p>
+          Ob dieser Unterschied relevant ist, ist eine Frage der
+          Risikobewertung: Mit einer Wahrscheinlichkeit von rund 1 % – also an
+          einer von 100 Kontrollstellen oder an einem von 100 Tagen – passieren
+          nur 56 Personen pro Stunde die Kontrollstelle.
+        </p>
+        <h2>Beispiel: Zehn Kontrollstellen im Parallelbetrieb</h2>
+        <p>
+          Nehmen wir nun an, dass ein Zustrom von rund 600 Personen pro Stunde
+          erwartet wird. Wir planen deshalb mit 10 parallelen Kontrollstellen.
+        </p>
+        <figure class="content-figure">
           <img
-            src="../resources/simulation/image004.png"
-            alt="Verteilung der simulierten Kapazität bei konstanter Servicezeit von 60 Sekunden"
+            src="../resources/simulation/image008.png"
+            alt="Simulationsszenario mit zehn parallelen Kontrollstellen und zentraler Warteschlange"
           />
-        </div>
-        <figcaption>
-          <b>Abbildung 1:</b> Simulationsszenario und Kapazitätsverteilung einer
-          einzelnen Kontrollstelle bei konstanter Servicezeit (60 Sekunden).
-        </figcaption>
-      </figure>
-      <p>
-        Dieses Ergebnis ist erwartbar und ließe sich auch überschlägig aus der
-        Servicedauer und der zusätzlichen Wechselzeit zwischen zwei Besuchenden
-        von rund einer Sekunde berechnen. Schon mit dem nächsten Schritt wird
-        die analytische Berechnung der Häufigkeitsverteilung schwieriger.
-        Schwierig genug, dass es deutlich einfacher ist ein Simulationsmodell zu
-        erstellen und die Simulationen auszuführen: Nimmt man an, dass die
-        Servicezeit nur im Mittel 60 Sekunden beträgt, die einzelnen Vorgänge
-        aber gleichmäßig zwischen 45 und 75 Sekunden verteilt dauern, ergibt
-        sich die folgende Verteilung für die Kapazitäten.
-      </p>
-      <figure class="content-figure">
-        <img
-          src="../resources/simulation/image006.png"
-          alt="Verteilung der simulierten Kapazität bei variabler Servicezeit zwischen 45 und 75 Sekunden"
-        />
-        <figcaption>
-          <b>Abbildung 2:</b> Verteilung der Kapazität bei variabler Servicezeit
-          (gleichverteilt zwischen 45 und 75 Sekunden).
-        </figcaption>
-      </figure>
-      <p>
-        Ob dieser Unterschied relevant ist, ist eine Frage der Risikobewertung:
-        Mit einer Wahrscheinlichkeit von rund 1 % – also an einer von 100
-        Kontrollstellen oder an einem von 100 Tagen – passieren nur 56 Personen
-        pro Stunde die Kontrollstelle.
-      </p>
-      <h2>Beispiel: Zehn Kontrollstellen im Parallelbetrieb</h2>
-      <p>
-        Nehmen wir nun an, dass ein Zustrom von rund 600 Personen pro Stunde
-        erwartet wird. Wir planen deshalb mit 10 parallelen Kontrollstellen.
-      </p>
-      <figure class="content-figure">
-        <img
-          src="../resources/simulation/image008.png"
-          alt="Simulationsszenario mit zehn parallelen Kontrollstellen und zentraler Warteschlange"
-        />
-        <figcaption>
-          <b>Abbildung 3:</b> Simulationsszenario mit zehn parallelen
-          Kontrollstellen und zentraler Warteschlange.
-        </figcaption>
-      </figure>
-      <p>
-        Sobald eine Kontrollstelle frei wird, begibt sich die nächste Person aus
-        der zentralen Warteschlange dorthin. Durch den längeren Zugangsweg
-        entsteht ein größerer Zeitverlust, den die Simulation quantifiziert
-      </p>
-      <figure class="content-figure">
-        <img
-          src="../resources/simulation/image010.png"
-          alt="Verteilung der Kapazität unter Berücksichtigung des Zugangswegs zu den Kontrollstellen"
-        />
-        <figcaption>
-          <b>Abbildung 4:</b> Verteilung der Kapazität unter Berücksichtigung
-          des Zeitverlusts durch den Zugangsweg zu den Kontrollstellen.
-        </figcaption>
-      </figure>
-      <p>
-        Obwohl die Kapazität des Systems nun deutlich unter den vereinfacht
-        erwarteten 600 Personen pro Stunde liegt, wird sie unter Umständen immer
-        noch überschätzt. Ein hilfreicher und häufig übersehener Nutzen von
-        Simulationen ist, dass sich beim Betrachten der resultierenden Animation
-        das Gefühl einstellt, unrealistisches Verhalten zu beobachten, weil
-        dieser oder jener Verhaltensaspekt bislang nicht berücksichtigt wird. In
-        diesem Fall wäre dies, dass die erste Person in der zentralen
-        Warteschlange sofort startet, wenn eine Kontrollstelle frei wird,
-        während realistischerweise einige Zeit vergeht, selbst wenn hohe
-        Aufmerksamkeit unterstellt wird.
-      </p>
-      <p>
-        Fügt man dieses Zögern hinzu (konkret hier: 50 % zögern nicht, einige
-        wenige bis zu 10 Sekunden), fällt die erwartete Kapazität weiter und die
-        Simulationsergebnisse erstrecken sich über einen noch größeren Bereich.
-      </p>
-      <figure class="content-figure">
-        <img
-          src="../resources/simulation/image012.png"
-          alt="Verteilung der Kapazität unter zusätzlicher Berücksichtigung von Zögern beim Wechsel der Kontrollstelle"
-        />
-        <figcaption>
-          <b>Abbildung 5:</b> Verteilung der Kapazität unter zusätzlicher
-          Berücksichtigung von Zögern beim Wechsel der Kontrollstelle.
-        </figcaption>
-      </figure>
-      <h2>Wirksame Maßnahmen zur Kapazitätssteigerung</h2>
-      <p>
-        Selbstverständlich beschränkt sich die Arbeit mit Simulationsmodellen
-        nicht auf die Reproduktion von Verhaltensaspekten und deren
-        Konsequenzen. Mindestens ebenso bedeutsam ist die quantitative Bewertung
-        der Auswirkungen möglicher Maßnahmen. Eine naheliegende Maßnahme in
-        diesem Beispielfall ist, an den Kontrollstellen mindestens eine weitere
-        Person warten zu lassen. Dies erweist sich – erwartungsgemäß – als
-        nützliche Maßnahme, denn die Kapazität steigt im Vergleich zur vorigen
-        Konfiguration von durchschnittlich 511 auf 580 Personen pro Stunde.
-      </p>
-      <figure class="content-figure">
-        <div class="fig-row">
+          <figcaption>
+            <b>Abbildung 3:</b> Simulationsszenario mit zehn parallelen
+            Kontrollstellen und zentraler Warteschlange.
+          </figcaption>
+        </figure>
+        <p>
+          Sobald eine Kontrollstelle frei wird, begibt sich die nächste Person
+          aus der zentralen Warteschlange dorthin. Durch den längeren Zugangsweg
+          entsteht ein größerer Zeitverlust, den die Simulation quantifiziert
+        </p>
+        <figure class="content-figure">
           <img
-            src="../resources/simulation/image014.png"
-            alt="Simulationsszenario mit zusätzlicher wartender Person je Kontrollstelle"
+            src="../resources/simulation/image010.png"
+            alt="Verteilung der Kapazität unter Berücksichtigung des Zugangswegs zu den Kontrollstellen"
           />
+          <figcaption>
+            <b>Abbildung 4:</b> Verteilung der Kapazität unter Berücksichtigung
+            des Zeitverlusts durch den Zugangsweg zu den Kontrollstellen.
+          </figcaption>
+        </figure>
+        <p>
+          Obwohl die Kapazität des Systems nun deutlich unter den vereinfacht
+          erwarteten 600 Personen pro Stunde liegt, wird sie unter Umständen
+          immer noch überschätzt. Ein hilfreicher und häufig übersehener Nutzen
+          von Simulationen ist, dass sich beim Betrachten der resultierenden
+          Animation das Gefühl einstellt, unrealistisches Verhalten zu
+          beobachten, weil dieser oder jener Verhaltensaspekt bislang nicht
+          berücksichtigt wird. In diesem Fall wäre dies, dass die erste Person
+          in der zentralen Warteschlange sofort startet, wenn eine
+          Kontrollstelle frei wird, während realistischerweise einige Zeit
+          vergeht, selbst wenn hohe Aufmerksamkeit unterstellt wird.
+        </p>
+        <p>
+          Fügt man dieses Zögern hinzu (konkret hier: 50 % zögern nicht, einige
+          wenige bis zu 10 Sekunden), fällt die erwartete Kapazität weiter und
+          die Simulationsergebnisse erstrecken sich über einen noch größeren
+          Bereich.
+        </p>
+        <figure class="content-figure">
           <img
-            src="../resources/simulation/image016.png"
-            alt="Verteilung der Kapazität mit zusätzlicher wartender Person je Kontrollstelle"
+            src="../resources/simulation/image012.png"
+            alt="Verteilung der Kapazität unter zusätzlicher Berücksichtigung von Zögern beim Wechsel der Kontrollstelle"
           />
-          <img
-            src="../resources/simulation/image018.png"
-            alt="Vergleich der Kapazitätsverteilung vor und nach der Maßnahme"
-          />
-        </div>
-        <figcaption>
-          <b>Abbildung 6:</b> Simulationsszenario und Kapazitätsverteilung mit
-          einer zusätzlichen wartenden Person je Kontrollstelle im Vergleich zur
-          vorigen Konfiguration.
-        </figcaption>
-      </figure>
-      <p>
-        Dagegen bringt es keine nennenswerte Verbesserung mehr, den Auslass der
-        Warteschlange mittig vor den Kontrollstellen zu platzieren.
-      </p>
-      <figure class="content-figure">
-        <div class="fig-row">
-          <img
-            src="../resources/simulation/image020.png"
-            alt="Simulationsszenario mit zentral platziertem Warteschlangenauslass"
-          />
-          <img
-            src="../resources/simulation/image022.png"
-            alt="Verteilung der Kapazität bei zentral platziertem Warteschlangenauslass"
-          />
-        </div>
-        <figcaption>
-          <b>Abbildung 7:</b> Simulationsszenario und Kapazitätsverteilung bei
-          zentraler Positionierung des Warteschlangenauslasses vor den
-          Kontrollstellen.
-        </figcaption>
-      </figure>
-    </div>
+          <figcaption>
+            <b>Abbildung 5:</b> Verteilung der Kapazität unter zusätzlicher
+            Berücksichtigung von Zögern beim Wechsel der Kontrollstelle.
+          </figcaption>
+        </figure>
+        <h2>Wirksame Maßnahmen zur Kapazitätssteigerung</h2>
+        <p>
+          Selbstverständlich beschränkt sich die Arbeit mit Simulationsmodellen
+          nicht auf die Reproduktion von Verhaltensaspekten und deren
+          Konsequenzen. Mindestens ebenso bedeutsam ist die quantitative
+          Bewertung der Auswirkungen möglicher Maßnahmen. Eine naheliegende
+          Maßnahme in diesem Beispielfall ist, an den Kontrollstellen mindestens
+          eine weitere Person warten zu lassen. Dies erweist sich –
+          erwartungsgemäß – als nützliche Maßnahme, denn die Kapazität steigt im
+          Vergleich zur vorigen Konfiguration von durchschnittlich 511 auf 580
+          Personen pro Stunde.
+        </p>
+        <figure class="content-figure">
+          <div class="fig-row">
+            <img
+              src="../resources/simulation/image014.png"
+              alt="Simulationsszenario mit zusätzlicher wartender Person je Kontrollstelle"
+            />
+            <img
+              src="../resources/simulation/image016.png"
+              alt="Verteilung der Kapazität mit zusätzlicher wartender Person je Kontrollstelle"
+            />
+            <img
+              src="../resources/simulation/image018.png"
+              alt="Vergleich der Kapazitätsverteilung vor und nach der Maßnahme"
+            />
+          </div>
+          <figcaption>
+            <b>Abbildung 6:</b> Simulationsszenario und Kapazitätsverteilung mit
+            einer zusätzlichen wartenden Person je Kontrollstelle im Vergleich
+            zur vorigen Konfiguration.
+          </figcaption>
+        </figure>
+        <p>
+          Dagegen bringt es keine nennenswerte Verbesserung mehr, den Auslass
+          der Warteschlange mittig vor den Kontrollstellen zu platzieren.
+        </p>
+        <figure class="content-figure">
+          <div class="fig-row">
+            <img
+              src="../resources/simulation/image020.png"
+              alt="Simulationsszenario mit zentral platziertem Warteschlangenauslass"
+            />
+            <img
+              src="../resources/simulation/image022.png"
+              alt="Verteilung der Kapazität bei zentral platziertem Warteschlangenauslass"
+            />
+          </div>
+          <figcaption>
+            <b>Abbildung 7:</b> Simulationsszenario und Kapazitätsverteilung bei
+            zentraler Positionierung des Warteschlangenauslasses vor den
+            Kontrollstellen.
+          </figcaption>
+        </figure>
+      </div>
+    </main>
 
     <!-- Bootstrap 5 JS Bundle with Popper -->
     <script
