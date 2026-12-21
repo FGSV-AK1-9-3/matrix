@@ -144,7 +144,7 @@
                   >
                   behandelt vorrangig Räumungssimulationen im Brandfall in
                   genehmigten baulichen Anlagen.
-                  <a href="www.rimea.de">RiMEA</a> legt die Methodik für
+                  <a href="https://rimea.de/">RiMEA</a> legt die Methodik für
                   simulationsgestützte Entfluchtungsanalysen fest (für bauliche
                   Anlagen und Freiflächen) und bildet damit zugleich die
                   Grundlage für die von SCENIC empfohlenen
@@ -369,7 +369,9 @@
         </div>
 
         <!-- Fachliche Begriffe -->
-        <h2 class="mt-5">Fachliche Begriffe in den Eingabefeldern</h2>
+        <h2 class="mt-5" id="fachliche-begriffe">
+          Fachliche Begriffe in den Eingabefeldern
+        </h2>
         <div class="accordion mb-4" id="faqBegriffe">
           <div class="accordion-item">
             <h3 class="accordion-header">
@@ -426,7 +428,7 @@
             </div>
           </div>
 
-          <div class="accordion-item">
+          <div class="accordion-item" id="personenverkehrsstaerke">
             <h3 class="accordion-header">
               <button
                 class="accordion-button collapsed"
@@ -434,7 +436,7 @@
                 data-bs-toggle="collapse"
                 data-bs-target="#faq15"
               >
-                Was ist die „Personenverkehrsstärke (q<sub>s</sub>)"?
+                Was beschreibt die „Personenverkehrsstärke“?
               </button>
             </h3>
             <div
@@ -443,14 +445,36 @@
               data-bs-parent="#faqBegriffe"
             >
               <div class="accordion-body">
-                Die Personenverkehrsstärke ist die Anzahl der sich bewegenden
-                Personen je Zeiteinheit an einer messbaren Wegbreite der
-                Strecke, bewertet in Personen/(m&middot;s). Die spezifische
-                Personenverkehrsstärke q<sub>s</sub>
-                (in&nbsp;Personen/(m&middot;s)) wird auf Fußwegetappen oder
-                Teilbereichen der Publikumsfläche betrachtet; die Berechnung
-                folgt der Beispielrechnung in Anhang&nbsp;C der
-                FGSV-Empfehlungen zum Verkehrs- und Crowdmanagement (EVC, 2022).
+                <p>
+                  Die <strong>Personenverkehrsstärke</strong>, auch Fluss
+                  genannt, beschreibt die Anzahl der Personen, die einen
+                  Querschnitt je Zeiteinheit passieren, beispielsweise einen
+                  Wegquerschnitt. Sie wird beispielsweise in Personen pro
+                  Sekunde angegeben.
+                </p>
+                <p>
+                  Die
+                  <strong
+                    >spezifische Personenverkehrsstärke q<sub>s</sub></strong
+                  >
+                  bezieht diese Anzahl zusätzlich auf die Breite des
+                  Querschnitts. Ihre Einheit ist Personen/(m&middot;s), also
+                  Personen pro Meter Breite und Sekunde.
+                </p>
+                <p>
+                  Passieren beispielsweise 60 Personen in einer Minute einen
+                  zwei Meter breiten Querschnitt, beträgt die
+                  Personenverkehrsstärke eine Person pro Sekunde. Die
+                  spezifische Personenverkehrsstärke beträgt 0,5
+                  Personen/(m&middot;s).
+                </p>
+                <p>
+                  Im Formular wird die erwartete spezifische
+                  Personenverkehrsstärke auf An- und Abreisewegen oder in
+                  Teilbereichen der Publikumsfläche betrachtet. Eine
+                  Beispielrechnung enthält Anhang C der FGSV-Empfehlungen zum
+                  Verkehrs- und Crowdmanagement (EVC, 2022).
+                </p>
               </div>
             </div>
           </div>
@@ -534,6 +558,58 @@
                 die eigenen und das Miteinander als erstrebenswerte Gemeinschaft
                 betrachten – vereinfacht: wie aktiv/emotional beteiligt das
                 Publikum ist (z.&nbsp;B. Konzert vs. Informationsveranstaltung).
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" id="soziale-gruppen">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqSozialeGruppen"
+              >
+                Wie beeinflussen soziale Gruppen die Bewegungsgeschwindigkeit?
+              </button>
+            </h3>
+            <div
+              id="faqSozialeGruppen"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqBegriffe"
+            >
+              <div class="accordion-body">
+                <p>
+                  Die <strong>freie Gehgeschwindigkeit</strong> ist die
+                  Geschwindigkeit, mit der sich eine Person ohne Behinderung
+                  durch andere Personen bewegt. Sie hängt unter anderem vom
+                  Alter ab.
+                </p>
+                <p>
+                  Weidmann beschreibt die höchsten Gehgeschwindigkeiten um das
+                  20. Lebensjahr. Bei Jugendgruppen ist daher aufgrund ihrer
+                  Alterszusammensetzung eine höhere freie Gehgeschwindigkeit als
+                  im altersgemischten Durchschnitt zu erwarten.
+                </p>
+                <p>
+                  Das bedeutet nicht, dass Jugendgruppen in jeder Situation
+                  schneller gehen. Die tatsächlich erreichte Gehgeschwindigkeit
+                  hängt auch von den Bedingungen vor Ort ab, etwa von der
+                  Personendichte. Im Formular werden unter „Besondere soziale
+                  Gruppen“ deshalb Gruppen berücksichtigt, deren erwartete
+                  Gehgeschwindigkeit die Bewegung des Publikums beeinflusst.
+                  Dazu zählen auch Senior:innen und Familien.
+                </p>
+                <p class="small mb-0">
+                  Quelle: Weidmann, U. (1993).
+                  <a href="https://doi.org/10.3929/ethz-b-000242008"
+                    >Transporttechnik der Fussgänger. Transporttechnische
+                    Eigenschaften des Fussgängerverkehrs,
+                    Literaturauswertung.</a
+                  >
+                  2., ergänzte Auflage, IVT-Schriftenreihe Nr. 90, ETH Zürich,
+                  Abschnitt 3.22.2, S. 44–45, und Abschnitt 5.12.2, S. 87.
+                </p>
               </div>
             </div>
           </div>
