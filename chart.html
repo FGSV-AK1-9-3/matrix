@@ -473,11 +473,11 @@
                 <h3 class="mb-2">Einordnung des Veranstaltungsgeländes</h3>
                 <p class="text-muted mb-4">
                   Das Produkt der Verkehrsgrößen (VG-F: Flächenverhältnis, VG-V:
-                  Personenverkehrsstärke, VG-S: Störungen auf Flucht- und
-                  Rettungswegen, VG-W: Wegführung, VG-E: Einlass/Auslass, G:
-                  Grundform der Veranstaltungsfläche) zeigt, wie stark sich
-                  diese Faktoren insgesamt auswirken. Die Grafik zeigt, wo Ihre
-                  Veranstaltung
+                  spezifische Personenverkehrsstärke, VG-S: Störungen auf
+                  Flucht- und Rettungswegen, VG-W: Wegführung, VG-E:
+                  Einlass/Auslass, G: Grundform der Veranstaltungsfläche) zeigt,
+                  wie stark sich diese Faktoren insgesamt auswirken. Die Grafik
+                  zeigt, wo Ihre Veranstaltung
                   <strong class="text-primary">im Vergleich</strong>
                   zu bisher im Tool erfassten Veranstaltungen einzuordnen ist.
                 </p>
@@ -646,7 +646,7 @@
         const STEPS = [
           { label: 'Basiswert', desc: 'log\u2082 der Personenzahl' },
           { label: 'VG-F', desc: 'Flächenverhältnis' },
-          { label: 'VG-V', desc: 'Personenverkehrsstärke' },
+          { label: 'VG-V', desc: 'Spezifische Personenverkehrsstärke' },
           { label: 'VG-S', desc: 'Störungen auf Flucht- und Rettungswegen' },
           { label: 'VG-W', desc: 'Wegführung' },
           { label: 'VG-E', desc: 'Einlass / Auslass' },
@@ -781,12 +781,12 @@
             id: 'veranstaltungsgelaende_verkehrsstaerke',
             group: 'Veranstaltungsgelände',
             ref: 'VG-V',
-            label: 'Personenverkehrsstärke (qs)',
+            label: 'Spezifische Personenverkehrsstärke',
             options: {
-              0.9: 'Die erwartete spezifische Personenverkehrsstärke (qs) beträgt ≤ 0,7 Pers./ms (z. B. auf An-/Abreisewegen oder Teilflächen). Überwiegend störungsfrei.',
+              0.9: 'Die erwartete spezifische Personenverkehrsstärke (qₛ) beträgt ≤ 0,7 Personen/(m·s) (z. B. auf An-/Abreisewegen oder Teilflächen). Überwiegend störungsfrei.',
               '1.0':
-                'Die erwartete spezifische Personenverkehrsstärke (qs) beträgt ≤ 1,3 Pers./ms. Normale bis leicht erhöhte Auslastung.',
-              1.1: 'Die erwartete spezifische Personenverkehrsstärke (qs) überschreitet 1,3 Pers./ms. Temporäre Verdichtungen möglich.',
+                'Die erwartete spezifische Personenverkehrsstärke (qₛ) beträgt > 0,7 bis ≤ 1,3 Personen/(m·s). Normale bis leicht erhöhte Auslastung.',
+              1.1: 'Die erwartete spezifische Personenverkehrsstärke (qₛ) überschreitet 1,3 Personen/(m·s). Erhöhte Auslastung.',
             },
           },
           {
@@ -957,9 +957,9 @@
             ref: 'S',
             label: 'Besondere soziale Gruppen',
             options: {
-              1.2: 'Besondere soziale Gruppen sind zu erwarten, die die durchschnittliche Bewegungsgeschwindigkeit verändern (z. B. Jugendgruppen, Senior:innen, Familien).',
+              1.2: 'Besondere soziale Gruppen sind zu erwarten, die die durchschnittliche Gehgeschwindigkeit verändern (z. B. Jugendgruppen, Senior:innen, Familien).',
               '1.0':
-                'Es sind keine besonderen sozialen Gruppen zu erwarten; die durchschnittliche Bewegungsgeschwindigkeit bleibt voraussichtlich normal.',
+                'Es sind keine besonderen sozialen Gruppen zu erwarten; die durchschnittliche Gehgeschwindigkeit bleibt voraussichtlich normal.',
             },
           },
         ];
